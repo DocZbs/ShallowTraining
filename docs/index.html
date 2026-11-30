@@ -14,7 +14,7 @@
     <meta property="og:description" content="Scaling Reward Fine-Tuning Across Depths in Looped Models" />
     <meta property="og:image" content="https://doczbs.github.io/ShallowTraining/media/poster.jpg" />
     <title>Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models</title>
-    <link rel="stylesheet" href="style.css?v=20" />
+    <link rel="stylesheet" href="style.css?v=21" />
     <link
       rel="preload"
       href="fonts/barlow-condensed-bold.ttf"
@@ -31,7 +31,7 @@
         ><i></i><i></i><i></i><i></i
       ></a>
       <nav aria-label="Project">
-        <a href="#figures">Experiments</a>
+        <a href="#depth-run">Experiments</a>
         <a class="repo-link" href="https://github.com/DocZbs/ShallowTraining">GitHub <span aria-hidden="true">↗</span></a>
         <a class="paper-link" href="paper.pdf" aria-label="Read the paper (PDF)">Paper <span class="pdf-label">PDF</span><span aria-hidden="true">↗</span></a>
       </nav>
@@ -51,14 +51,14 @@
             playsinline
             preload="metadata"
             poster="media/poster.jpg?v=plates"
-            aria-label="Two-minute narrated film: how shallow reward training transfers across depth"
+            aria-label="Two-minute film on learning at shallow depth and reusing the trained weights at deployment"
           >
-            <source src="media/overview.mp4?v=method-fig1-seek" type="video/mp4" />
+            <source src="media/overview.mp4?v=shared-core-21" type="video/mp4" />
             <track
               kind="captions"
               srclang="en"
               label="English"
-              src="media/captions.vtt?v=recut"
+              src="media/captions.vtt?v=shared-core-21"
             />
           </video>
           <button class="film-start" type="button" aria-label="Play the research film" disabled hidden>
@@ -93,7 +93,8 @@
           <span class="contents-label">Contents</span>
           <button class="contents-toggle" type="button" aria-expanded="false" aria-controls="chapter-list" disabled hidden>Contents <span aria-hidden="true">+</span></button>
           <ol id="chapter-list">
-            <li><a href="#depth-run" aria-current="location">One training pass, four at inference</a></li>
+            <li class="abstract-entry"><a href="#abstract" aria-current="location">Abstract</a></li>
+            <li><a href="#depth-run">One training pass, four at inference</a></li>
             <li><a href="#samples">GenEval samples</a></li>
             <li><a href="#long-prompts">Following a longer prompt</a></li>
             <li><a href="#figure-3">Does the gain survive another pass?</a></li>
@@ -102,6 +103,11 @@
           </ol>
         </nav>
         <div class="story">
+        <section class="reading-abstract" id="abstract" tabindex="-1" aria-labelledby="abstract-heading">
+          <h2 id="abstract-heading">Abstract</h2>
+          <p>Looped models scale computation by repeatedly applying shared weights across depths, but reward fine-tuning typically pays for every pass used at deployment. We investigate whether improving a deep computation requires learning from equally deep rollouts. We evaluate mainstream open-weight looped models—including Looped-DiT, Ouro, Dory, Huginn, SenseNova-Loop, and LoopVL—across image generation, language reasoning, and vision–language understanding. Under matched training-time budgets, <strong>shallow training outperforms full-depth training</strong> in almost all primary image and language comparisons and remains competitive across additional seeds and rewards.</p>
+          <p>Training at shallow depths with informative reward signals can unlock improvements at greater recurrent depths through shared weights. The effective training depth depends on whether shallow outputs provide informative reward signals. At deployment, reusing the trained core across all passes outperforms every single-position substitution on both image backbones. These gains extend across deployment depths and generalize beyond the training reward. Shallow reward fine-tuning thus offers a <strong>plug-and-play approach to depth-scalable improvement</strong>, without architectural changes or additional training objectives.</p>
+        </section>
         <div class="depth-run" id="depth-run" tabindex="-1">
           <div class="depth-stage">
             <div class="study-copy">

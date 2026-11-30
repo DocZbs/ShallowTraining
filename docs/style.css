@@ -402,6 +402,22 @@ footer {
 .contents-label { display: block; margin-bottom: 13px; font: 600 15px/1.4 var(--sans); }
 .study-menu ol { counter-reset: entry; list-style: none; padding: 0; margin: 0; }
 .study-menu li { counter-increment: entry; }
+.study-menu .abstract-entry { counter-increment: none; }
+.study-menu .abstract-entry a::before { content: ""; }
+.reading-abstract {
+  margin-bottom: clamp(38px,4.2vw,62px);
+  padding-bottom: clamp(36px,4vw,58px);
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 42px;
+}
+.reading-abstract h2 { font: 470 clamp(31px,2.85vw,43px)/1.12 var(--serif); letter-spacing: -.032em; }
+.reading-abstract p {
+  max-width: 62ch;
+  margin-top: 14px;
+  font: 430 clamp(19px,1.45vw,21px)/1.55 var(--serif);
+  color: var(--secondary);
+}
+.reading-abstract strong { color: var(--ink); font-weight: 600; }
 .study-menu a {
   display: grid;
   grid-template-columns: 1.35em minmax(0,1fr);
