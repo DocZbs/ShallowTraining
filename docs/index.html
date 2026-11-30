@@ -14,7 +14,7 @@
     <meta property="og:description" content="Scaling Reward Fine-Tuning Across Depths in Looped Models" />
     <meta property="og:image" content="https://doczbs.github.io/ShallowTraining/media/poster.jpg" />
     <title>Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models</title>
-    <link rel="stylesheet" href="style.css?v=21" />
+    <link rel="stylesheet" href="style.css?v=22" />
     <link
       rel="preload"
       href="fonts/barlow-condensed-bold.ttf"
@@ -23,7 +23,7 @@
       crossorigin
     />
     <script defer src="page.js?v=19"></script>
-    <script defer src="experiments.js?v=20"></script>
+    <script defer src="experiments.js?v=22"></script>
   </head>
   <body>
     <header class="bar">
@@ -670,24 +670,114 @@
           <div class="study-copy">
             <h2 id="long-prompt-title" class="chapter-heading" data-chapter="3">Following a longer prompt</h2>
             <p>
-              DPG-Bench scores the details of a scene across four samples. In these selected examples, look for
-              the requested objects, their colors and their positions.
+              Each prompt specifies objects, colors and spatial relationships. These twelve examples from DPG-Bench all
+              scored higher with Shallow. Each method generated four images per prompt.
             </p>
-            <div class="choices" data-choices="dpg" role="group" aria-label="DPG-Bench prompt" hidden>
-              <button type="button" disabled data-value="briefcases" aria-pressed="true">
-                Green briefcases
-              </button>
-              <button type="button" disabled data-value="towels" aria-pressed="false">Red towels</button>
-            </div>
             <div class="source-links">
-              <a href="figures/figure-7.webp">More scenes <span aria-hidden="true">↗</span></a>
-              <a href="figures/figure-8.webp">More object comparisons <span aria-hidden="true">↗</span></a>
+              <a href="figures/figure-7.webp">Scene comparisons <span aria-hidden="true">↗</span></a>
+              <a href="figures/figure-8.webp">Object comparisons <span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <div class="dpg-plate">
-            <p class="dpg-description">
-              Two green briefcases sit side by side on an oak desk. Each has silver clasps.
-            </p>
+            <div class="prompt-selector" role="group" data-choices="dpg" aria-label="DPG-Bench prompt" hidden>
+              <button type="button" disabled data-value="erasers" aria-pressed="false">
+                <span
+                  class="prompt-thumbnail"
+                  aria-hidden="true"
+                  style="background-image: url(figures/long-prompts/erasers-shallow.webp)"
+                ></span
+                ><span>Pink erasers</span>
+              </button>
+              <button type="button" disabled data-value="briefcases" aria-pressed="true">
+                <span
+                  class="prompt-thumbnail"
+                  aria-hidden="true"
+                  style="background-image: url(figures/long-prompts/briefcases-shallow.webp)"
+                ></span
+                ><span>Green briefcases</span>
+              </button>
+              <button type="button" disabled data-value="paintbrush" aria-pressed="false">
+                <span
+                  class="prompt-thumbnail"
+                  aria-hidden="true"
+                  style="background-image: url(figures/long-prompts/paintbrush-shallow.webp)"
+                ></span
+                ><span>Paintbrush &amp; pliers</span>
+              </button>
+              <button type="button" disabled data-value="raccoon" aria-pressed="false">
+                <span
+                  class="prompt-thumbnail"
+                  aria-hidden="true"
+                  style="background-image: url(figures/long-prompts/raccoon-shallow.webp)"
+                ></span
+                ><span>Raccoon portrait</span>
+              </button>
+              <button type="button" disabled data-value="tiger" aria-pressed="false">
+                <span
+                  class="prompt-thumbnail"
+                  aria-hidden="true"
+                  style="background-image: url(figures/long-prompts/tiger-shallow.webp)"
+                ></span
+                ><span>Tiger painting</span>
+              </button>
+              <button type="button" disabled data-value="helmet" aria-pressed="false">
+                <span
+                  class="prompt-thumbnail"
+                  aria-hidden="true"
+                  style="background-image: url(figures/long-prompts/helmet-shallow.webp)"
+                ></span
+                ><span>Helmet &amp; backpack</span>
+              </button>
+              <button type="button" disabled data-value="ac" aria-pressed="false">
+                <span
+                  class="prompt-thumbnail"
+                  aria-hidden="true"
+                  style="background-image: url(figures/long-prompts/ac-shallow.webp)"
+                ></span
+                ><span>Air conditioner</span>
+              </button>
+              <button type="button" disabled data-value="oven" aria-pressed="false">
+                <span
+                  class="prompt-thumbnail"
+                  aria-hidden="true"
+                  style="background-image: url(figures/long-prompts/oven-shallow.webp)"
+                ></span
+                ><span>Crimson oven</span>
+              </button>
+              <button type="button" disabled data-value="towels" aria-pressed="false">
+                <span
+                  class="prompt-thumbnail"
+                  aria-hidden="true"
+                  style="background-image: url(figures/long-prompts/towels-shallow.webp)"
+                ></span
+                ><span>Red towels</span>
+              </button>
+              <button type="button" disabled data-value="anubis" aria-pressed="false">
+                <span
+                  class="prompt-thumbnail"
+                  aria-hidden="true"
+                  style="background-image: url(figures/long-prompts/anubis-shallow.webp)"
+                ></span
+                ><span>Anubis statue</span>
+              </button>
+              <button type="button" disabled data-value="monkey" aria-pressed="false">
+                <span
+                  class="prompt-thumbnail"
+                  aria-hidden="true"
+                  style="background-image: url(figures/long-prompts/monkey-shallow.webp)"
+                ></span
+                ><span>Toy monkey</span>
+              </button>
+              <button type="button" disabled data-value="cups" aria-pressed="false">
+                <span
+                  class="prompt-thumbnail"
+                  aria-hidden="true"
+                  style="background-image: url(figures/long-prompts/cups-shallow.webp)"
+                ></span
+                ><span>Ceramic cups</span>
+              </button>
+            </div>
+            <p class="dpg-description">Two green briefcases sit side by side on an oak desk. Each has silver clasps.</p>
             <div class="dpg-triptych">
               <figure>
                 <img
@@ -727,11 +817,11 @@
             <details class="prompt-detail">
               <summary>Read the full prompt</summary>
               <p>
-                Two emerald green briefcases, both with a finish that&#x27;s smooth to the touch, rest side by
-                side upon the polished surface of an aged oak desk. The wood grain detailing on the desk is
-                prominently displayed in the soft, diffused light of the afternoon sun that filters through a
-                nearby window. Each briefcase is adorned with silver clasps that catch the light, creating a
-                subtle but striking contrast against the dark, rich tones of the wood beneath them.
+                Two emerald green briefcases, both with a finish that&#x27;s smooth to the touch, rest side by side upon
+                the polished surface of an aged oak desk. The wood grain detailing on the desk is prominently displayed
+                in the soft, diffused light of the afternoon sun that filters through a nearby window. Each briefcase is
+                adorned with silver clasps that catch the light, creating a subtle but striking contrast against the
+                dark, rich tones of the wood beneath them.
               </p>
             </details>
           </div>
@@ -741,88 +831,152 @@
           <div class="study-copy">
             <h2 id="gain-title" class="chapter-heading" data-chapter="4">Does the gain survive another pass?</h2>
             <p>
-              Across 400 prompts, the median gain over Base stays positive from one to eight passes. HPSv2.1
-              finds the same pattern even though the models trained on PickScore.
+              Across 400 prompts, both training depths improve the median reward over Base at every tested inference
+              depth. On B/16, Shallow has the larger median gain on both metrics. On B/32, the PickScore gains converge
+              as inference gets deeper.
             </p>
             <div class="source-links">
-              <a href="figures/figure-3.webp">Full distributions <span aria-hidden="true">↗</span></a>
+              <a href="figures/figure-3.webp">Original reward distributions <span aria-hidden="true">↗</span></a>
               <a href="figures/figure-5.webp">Depth sweeps <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <figure class="measure gain-chart" aria-labelledby="gain-caption">
-            <figcaption id="gain-caption">Median gain over Base</figcaption>
-            <div class="chart-controls">
-              <div
-                class="choices"
-                data-choices="backbone"
-                role="group"
-                aria-label="Looped-DiT backbone"
-                hidden
-              >
+          <figure class="evidence-plate distribution-plate" aria-labelledby="gain-caption">
+            <figcaption class="plate-heading">
+              <h3 id="gain-caption">Reward gains across prompts</h3>
+              <div class="choices" data-choices="backbone" role="group" aria-label="Looped-DiT backbone" hidden>
                 <button type="button" disabled data-value="B/16" aria-pressed="true">B/16</button>
                 <button type="button" disabled data-value="B/32" aria-pressed="false">B/32</button>
               </div>
-              <div class="choices" data-choices="metric" role="group" aria-label="Evaluation metric" hidden>
+            </figcaption>
+            <div class="plot-key">
+              <span><i class="full-key"></i>Full</span><span><i class="shallow-key"></i>Shallow</span
+              ><span class="median-key">Median</span>
+            </div>
+            <div class="distributions">
+              <figure>
+                <figcaption>PickScore</figcaption>
+                <p>Training reward · score change</p>
+                <img
+                  data-density="pickscore"
+                  src="figures/evidence/b16-pickscore.webp"
+                  width="777"
+                  height="577"
+                  loading="lazy"
+                  alt="B/16 PickScore gains over Base across 400 prompts at each of four inference depths"
+                />
+              </figure>
+              <figure>
+                <figcaption>HPSv2.1</figcaption>
+                <p>Independent reward · score change × 100</p>
+                <img
+                  data-density="hps"
+                  src="figures/evidence/b16-hps.webp"
+                  width="777"
+                  height="577"
+                  loading="lazy"
+                  alt="B/16 HPSv2.1 gains over Base across 400 prompts at each of four inference depths"
+                />
+              </figure>
+            </div>
+            <p class="plot-note">
+              Each half shows 400 prompts. Wider regions contain more prompts with a similar gain over Base. The dashed
+              line marks zero gain.
+            </p>
+            <div class="numbers-heading">
+              <h3>Median gain and prompts above Base</h3>
+              <div
+                class="choices"
+                data-choices="metric"
+                role="group"
+                aria-label="Metric for the numerical results"
+                hidden
+              >
                 <button type="button" disabled data-value="PickScore" aria-pressed="true">PickScore</button>
                 <button type="button" disabled data-value="HPSv2.1" aria-pressed="false">HPSv2.1</button>
               </div>
             </div>
             <p class="units" id="gain-units">B/16 · PickScore points</p>
-            <div class="bar-legend"><span>Full</span><span>Shallow</span></div>
-            <div class="bars" id="gain-bars">
-              <div class="bar-group">
-                <span class="bar-group-name">1 pass</span>
-                <div class="bar-pair">
-                  <div class="bar-lane">
-                    <div class="bar-track" aria-hidden="true"><i style="--fraction: 0.2789"></i></div>
-                    <span class="bar-value"><span class="sr-only">Full </span><b>+0.279</b></span>
-                  </div>
-                  <div class="bar-lane">
-                    <div class="bar-track" aria-hidden="true"><i style="--fraction: 0.6161"></i></div>
-                    <span class="bar-value"><span class="sr-only">Shallow </span><b>+0.616</b></span>
-                  </div>
-                </div>
-              </div>
-              <div class="bar-group">
-                <span class="bar-group-name">2 passes</span>
-                <div class="bar-pair">
-                  <div class="bar-lane">
-                    <div class="bar-track" aria-hidden="true"><i style="--fraction: 0.4402"></i></div>
-                    <span class="bar-value"><span class="sr-only">Full </span><b>+0.440</b></span>
-                  </div>
-                  <div class="bar-lane">
-                    <div class="bar-track" aria-hidden="true"><i style="--fraction: 0.6959"></i></div>
-                    <span class="bar-value"><span class="sr-only">Shallow </span><b>+0.696</b></span>
-                  </div>
-                </div>
-              </div>
-              <div class="bar-group">
-                <span class="bar-group-name">4 passes</span>
-                <div class="bar-pair">
-                  <div class="bar-lane">
-                    <div class="bar-track" aria-hidden="true"><i style="--fraction: 0.5242"></i></div>
-                    <span class="bar-value"><span class="sr-only">Full </span><b>+0.524</b></span>
-                  </div>
-                  <div class="bar-lane">
-                    <div class="bar-track" aria-hidden="true"><i style="--fraction: 0.8193"></i></div>
-                    <span class="bar-value"><span class="sr-only">Shallow </span><b>+0.819</b></span>
-                  </div>
-                </div>
-              </div>
-              <div class="bar-group">
-                <span class="bar-group-name">8 passes</span>
-                <div class="bar-pair">
-                  <div class="bar-lane">
-                    <div class="bar-track" aria-hidden="true"><i style="--fraction: 0.4385"></i></div>
-                    <span class="bar-value"><span class="sr-only">Full </span><b>+0.439</b></span>
-                  </div>
-                  <div class="bar-lane">
-                    <div class="bar-track" aria-hidden="true"><i style="--fraction: 0.7027"></i></div>
-                    <span class="bar-value"><span class="sr-only">Shallow </span><b>+0.703</b></span>
-                  </div>
-                </div>
-              </div>
+            <table class="results-table gain-table" aria-label="Median reward gains and counts of prompts above Base">
+              <thead>
+                <tr>
+                  <th scope="col" rowspan="2">Passes</th>
+                  <th scope="colgroup" colspan="2">Median gain</th>
+                  <th scope="colgroup" colspan="2">Above Base (of 400)</th>
+                </tr>
+                <tr>
+                  <th scope="col">Full</th>
+                  <th scope="col">Shallow</th>
+                  <th scope="col">Full</th>
+                  <th scope="col">Shallow</th>
+                </tr>
+              </thead>
+              <tbody id="gain-rows">
+                <tr>
+                  <th scope="row">1</th>
+                  <td class="full-value">+0.279</td>
+                  <td class="shallow-value">+0.616</td>
+                  <td>363</td>
+                  <td>384</td>
+                </tr>
+                <tr>
+                  <th scope="row">2</th>
+                  <td class="full-value">+0.440</td>
+                  <td class="shallow-value">+0.696</td>
+                  <td>376</td>
+                  <td>387</td>
+                </tr>
+                <tr>
+                  <th scope="row">4</th>
+                  <td class="full-value">+0.524</td>
+                  <td class="shallow-value">+0.819</td>
+                  <td>367</td>
+                  <td>380</td>
+                </tr>
+                <tr>
+                  <th scope="row">8</th>
+                  <td class="full-value">+0.439</td>
+                  <td class="shallow-value">+0.703</td>
+                  <td>358</td>
+                  <td>377</td>
+                </tr>
+              </tbody>
+            </table>
+          </figure>
+          <figure class="language-sweeps" aria-labelledby="language-sweeps-caption">
+            <figcaption>
+              <h3 id="language-sweeps-caption">How far does a shallow update carry in language models?</h3>
+              <p>
+                Ouro trains at two passes and Huginn at sixteen. At their deepest evaluation depths, four and thirty-two
+                passes respectively, both shallow checkpoints retain an accuracy gain over Base.
+              </p>
+            </figcaption>
+            <div class="curve-key">
+              <span class="curve-base">Base</span><span class="curve-full">Full</span
+              ><span class="curve-shallow">Shallow</span>
             </div>
+            <div class="language-plots">
+              <figure>
+                <img
+                  src="figures/evidence/ouro-depth.webp"
+                  width="690"
+                  height="346"
+                  loading="lazy"
+                  alt="Ouro accuracy rises with evaluation depth. Base trails both trained checkpoints at four passes."
+                />
+                <figcaption>Ouro · Seven-task mean accuracy</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="figures/evidence/huginn-depth.webp"
+                  width="673"
+                  height="346"
+                  loading="lazy"
+                  alt="Huginn accuracy rises through sixteen passes. Shallow remains above Full and Base at thirty-two passes."
+                />
+                <figcaption>Huginn · Five-task mean accuracy</figcaption>
+              </figure>
+            </div>
+            <p class="plot-note">Horizontal axis · Inference passes</p>
           </figure>
         </section>
 
@@ -830,39 +984,366 @@
           <figure class="prediction-sequence">
             <figcaption>
               <h2 id="prediction-title" class="chapter-heading" data-chapter="5">Where the prediction changes</h2>
-              <p>On the same noisy input, the one-pass update still changes the prediction at four and eight passes. Brighter regions show a larger difference from Base.</p>
+              <p>
+                On identical noisy inputs, both checkpoints change the denoising prediction as inference depth grows.
+                Brighter regions show a larger difference from Base. Follow each scene across the three inference
+                depths.
+              </p>
             </figcaption>
-            <div class="prediction-images">
-              <figure><img src="figures/prediction-reference.png" alt="A colorful kite above a wooden chair" width="280" height="280" loading="lazy" /><figcaption>Reference image</figcaption></figure>
-              <figure><img src="figures/prediction-one.png" alt="Prediction difference around the kite and chair at one pass" width="280" height="280" loading="lazy" /><figcaption>1 pass</figcaption></figure>
-              <figure><img src="figures/prediction-four.png" alt="Prediction difference at the kite, chair and floor at four passes" width="280" height="280" loading="lazy" /><figcaption>4 passes</figcaption></figure>
-              <figure><img src="figures/prediction-eight.png" alt="Prediction difference around the kite and chair at eight passes" width="280" height="280" loading="lazy" /><figcaption>8 passes</figcaption></figure>
+            <div
+              class="map-atlas"
+              role="group"
+              aria-label="Four scenes compared at three inference depths for each training depth"
+            >
+              <div class="atlas-head">
+                <span>Reference</span>
+                <div>
+                  <strong>One-pass training</strong><span>1 pass</span><span>4 passes</span><span>8 passes</span>
+                </div>
+                <div>
+                  <strong>Eight-pass training</strong><span>1 pass</span><span>4 passes</span><span>8 passes</span>
+                </div>
+              </div>
+              <p class="mobile-depth-key">Within each row · 1, 4 and 8 inference passes</p>
+              <div class="map-row">
+                <figure class="scene-reference">
+                  <img
+                    src="figures/evidence/kite-reference.webp"
+                    alt="Kite &amp; chair"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>Kite &amp; chair</figcaption>
+                </figure>
+                <div class="map-triplet">
+                  <span class="compact-arm">1-pass training</span
+                  ><img
+                    src="figures/evidence/kite-shallow-1.webp"
+                    alt="Kite &amp; chair, 1-pass training, prediction change at 1 inference pass"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  /><img
+                    src="figures/evidence/kite-shallow-4.webp"
+                    alt="Kite &amp; chair, 1-pass training, prediction change at 4 inference passes"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  /><img
+                    src="figures/evidence/kite-shallow-8.webp"
+                    alt="Kite &amp; chair, 1-pass training, prediction change at 8 inference passes"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="map-triplet">
+                  <span class="compact-arm">8-pass training</span
+                  ><img
+                    src="figures/evidence/kite-deep-1.webp"
+                    alt="Kite &amp; chair, 8-pass training, prediction change at 1 inference pass"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  /><img
+                    src="figures/evidence/kite-deep-4.webp"
+                    alt="Kite &amp; chair, 8-pass training, prediction change at 4 inference passes"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  /><img
+                    src="figures/evidence/kite-deep-8.webp"
+                    alt="Kite &amp; chair, 8-pass training, prediction change at 8 inference passes"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <div class="map-row">
+                <figure class="scene-reference">
+                  <img
+                    src="figures/evidence/cake-reference.webp"
+                    alt="Flowers &amp; cake"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>Flowers &amp; cake</figcaption>
+                </figure>
+                <div class="map-triplet">
+                  <span class="compact-arm">1-pass training</span
+                  ><img
+                    src="figures/evidence/cake-shallow-1.webp"
+                    alt="Flowers &amp; cake, 1-pass training, prediction change at 1 inference pass"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  /><img
+                    src="figures/evidence/cake-shallow-4.webp"
+                    alt="Flowers &amp; cake, 1-pass training, prediction change at 4 inference passes"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  /><img
+                    src="figures/evidence/cake-shallow-8.webp"
+                    alt="Flowers &amp; cake, 1-pass training, prediction change at 8 inference passes"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="map-triplet">
+                  <span class="compact-arm">8-pass training</span
+                  ><img
+                    src="figures/evidence/cake-deep-1.webp"
+                    alt="Flowers &amp; cake, 8-pass training, prediction change at 1 inference pass"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  /><img
+                    src="figures/evidence/cake-deep-4.webp"
+                    alt="Flowers &amp; cake, 8-pass training, prediction change at 4 inference passes"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  /><img
+                    src="figures/evidence/cake-deep-8.webp"
+                    alt="Flowers &amp; cake, 8-pass training, prediction change at 8 inference passes"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <div class="map-row">
+                <figure class="scene-reference">
+                  <img
+                    src="figures/evidence/umbrellas-reference.webp"
+                    alt="Umbrellas"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>Umbrellas</figcaption>
+                </figure>
+                <div class="map-triplet">
+                  <span class="compact-arm">1-pass training</span
+                  ><img
+                    src="figures/evidence/umbrellas-shallow-1.webp"
+                    alt="Umbrellas, 1-pass training, prediction change at 1 inference pass"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  /><img
+                    src="figures/evidence/umbrellas-shallow-4.webp"
+                    alt="Umbrellas, 1-pass training, prediction change at 4 inference passes"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  /><img
+                    src="figures/evidence/umbrellas-shallow-8.webp"
+                    alt="Umbrellas, 1-pass training, prediction change at 8 inference passes"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="map-triplet">
+                  <span class="compact-arm">8-pass training</span
+                  ><img
+                    src="figures/evidence/umbrellas-deep-1.webp"
+                    alt="Umbrellas, 8-pass training, prediction change at 1 inference pass"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  /><img
+                    src="figures/evidence/umbrellas-deep-4.webp"
+                    alt="Umbrellas, 8-pass training, prediction change at 4 inference passes"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  /><img
+                    src="figures/evidence/umbrellas-deep-8.webp"
+                    alt="Umbrellas, 8-pass training, prediction change at 8 inference passes"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <div class="map-row">
+                <figure class="scene-reference">
+                  <img
+                    src="figures/evidence/giraffe-reference.webp"
+                    alt="Signal &amp; giraffe"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>Signal &amp; giraffe</figcaption>
+                </figure>
+                <div class="map-triplet">
+                  <span class="compact-arm">1-pass training</span
+                  ><img
+                    src="figures/evidence/giraffe-shallow-1.webp"
+                    alt="Signal &amp; giraffe, 1-pass training, prediction change at 1 inference pass"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  /><img
+                    src="figures/evidence/giraffe-shallow-4.webp"
+                    alt="Signal &amp; giraffe, 1-pass training, prediction change at 4 inference passes"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  /><img
+                    src="figures/evidence/giraffe-shallow-8.webp"
+                    alt="Signal &amp; giraffe, 1-pass training, prediction change at 8 inference passes"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="map-triplet">
+                  <span class="compact-arm">8-pass training</span
+                  ><img
+                    src="figures/evidence/giraffe-deep-1.webp"
+                    alt="Signal &amp; giraffe, 8-pass training, prediction change at 1 inference pass"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  /><img
+                    src="figures/evidence/giraffe-deep-4.webp"
+                    alt="Signal &amp; giraffe, 8-pass training, prediction change at 4 inference passes"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  /><img
+                    src="figures/evidence/giraffe-deep-8.webp"
+                    alt="Signal &amp; giraffe, 8-pass training, prediction change at 8 inference passes"
+                    width="280"
+                    height="280"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <a class="atlas-source" href="figures/figure-4.webp">Full-resolution figure ↗</a>
             </div>
           </figure>
-          <details class="map-detail">
-            <summary>See all four scenes in Figure 4</summary>
-            <figure>
-              <a href="figures/figure-4.webp"
-                ><img
-                  src="figures/figure-4.webp"
-                  width="1666"
-                  height="963"
-                  alt="Matched noisy inputs and prediction-change maps for one-pass and eight-pass training at three evaluation depths."
-                  loading="lazy"
-              /></a>
-              <figcaption>
-                The left group uses one-pass training and the right group uses eight-pass training. Each group shows evaluation at one, four and eight passes.
-              </figcaption>
-            </figure>
-          </details>
+          <figure class="evidence-plate reuse-plate" aria-labelledby="reuse-caption">
+            <figcaption id="reuse-caption">Where can the trained weights be reused?</figcaption>
+            <p class="plate-deck">
+              All three models run four passes at inference. As more passes use the trained core, scores rise on all
+              three. Filled blocks mark passes that use trained weights.
+            </p>
+            <div class="choices" data-choices="reuse" role="group" aria-label="Weight substitution experiment" hidden>
+              <button type="button" disabled data-value="prefix" aria-pressed="true">Growing prefix</button>
+              <button type="button" disabled data-value="single" aria-pressed="false">One position</button>
+              <button type="button" disabled data-value="pair" aria-pressed="false">First vs. last two</button>
+            </div>
+            <table class="results-table reuse-table" aria-label="Performance after weight substitution">
+              <thead>
+                <tr>
+                  <th scope="col">Trained positions</th>
+                  <th scope="col">DiT B/16</th>
+                  <th scope="col">DiT B/32</th>
+                  <th scope="col">Ouro</th>
+                </tr>
+              </thead>
+              <tbody id="reuse-rows">
+                <tr>
+                  <th scope="row">
+                    <span class="pass-diagram" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Base
+                  </th>
+                  <td>80.1</td>
+                  <td>76.1</td>
+                  <td>69.7</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="pass-diagram" aria-hidden="true"><i class="trained"></i><i></i><i></i><i></i></span
+                    >Pass 1
+                  </th>
+                  <td>81.1</td>
+                  <td>78.8</td>
+                  <td>72.0</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="pass-diagram" aria-hidden="true"
+                      ><i class="trained"></i><i class="trained"></i><i></i><i></i></span
+                    >Passes 1–2
+                  </th>
+                  <td>81.3</td>
+                  <td>79.3</td>
+                  <td>72.9</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="pass-diagram" aria-hidden="true"
+                      ><i class="trained"></i><i class="trained"></i><i class="trained"></i><i></i></span
+                    >Passes 1–3
+                  </th>
+                  <td>82.3</td>
+                  <td>80.4</td>
+                  <td>73.4</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="pass-diagram" aria-hidden="true"
+                      ><i class="trained"></i><i class="trained"></i><i class="trained"></i
+                      ><i class="trained"></i></span
+                    >Passes 1–4
+                  </th>
+                  <td>83.6</td>
+                  <td>81.4</td>
+                  <td>75.1</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="plot-note">
+              DiT reports GenEval (%). Ouro reports seven-task mean accuracy (%). For Ouro, mixed placements also use
+              trained weights outside the recurrent core. Each experiment has its own Base evaluation.
+            </p>
+          </figure>
         </section>
 
         <section class="study feedback-study" id="shallow-feedback" tabindex="-1" aria-labelledby="feedback-title">
           <div class="study-copy">
             <h2 id="feedback-title" class="chapter-heading" data-chapter="6">When does shallow feedback carry over?</h2>
             <p>
-              On selected ChartQA questions, training improves answers at both depths. On the geometry
-              questions, more one-pass answers become correct, yet fewer are correct at two passes.
+              On selected ChartQA questions, training improves answers at both depths. On the geometry questions, more
+              one-pass answers become correct, yet fewer are correct at two passes.
             </p>
             <div class="source-links">
               <a href="figures/figure-6.webp"
@@ -870,112 +1351,729 @@
               >
             </div>
           </div>
-          <figure class="measure feedback-chart" aria-labelledby="feedback-caption">
-            <figcaption id="feedback-caption">Correct answers out of 96</figcaption>
-            <div
-              class="choices"
-              data-choices="feedback"
-              role="group"
-              aria-label="Evaluation depth for the answer counts"
-              hidden
-            >
-              <button type="button" disabled data-value="1" aria-pressed="false">One pass</button>
-              <button type="button" disabled data-value="2" aria-pressed="true">Two passes</button>
-            </div>
-            <p class="units" id="feedback-units">Two passes · 3 questions per task, 32 samples each</p>
-            <div class="bar-legend"><span>Base</span><span>Shallow</span></div>
-            <div class="bars" id="feedback-bars">
-              <div class="bar-group">
-                <span class="bar-group-name">ChartQA</span>
-                <div class="bar-pair">
-                  <div class="bar-lane">
-                    <div class="bar-track" aria-hidden="true"><i style="--fraction: 0.458333"></i></div>
-                    <span class="bar-value"><span class="sr-only">Base </span><b>44</b></span>
+          <div class="feedback-evidence">
+            <p class="plate-deck">
+              The six questions below show greedy answers at two passes. The counts beneath each group come from
+              repeated sampling at both inference depths.
+            </p>
+            <section class="response-task">
+              <h3>ChartQA</h3>
+              <div class="response-cases">
+                <article class="response-case">
+                  <a class="question-image" href="figures/evidence/blue-bars.webp" title="Open the question image at full size">
+                    <img
+                      src="figures/evidence/blue-bars.webp"
+                      loading="lazy"
+                      alt="Input for the ChartQA question: How many blue bars?"
+                    />
+                  </a>
+                  <div>
+                    <h4>How many blue bars?</h4>
+                    <p class="target-answer">Reference <b>11</b></p>
+                    <dl>
+                      <div>
+                        <dt>Base</dt>
+                        <dd>10</dd>
+                      </div>
+                      <div>
+                        <dt>Full</dt>
+                        <dd>11</dd>
+                      </div>
+                      <div>
+                        <dt>Shallow</dt>
+                        <dd>11</dd>
+                      </div>
+                    </dl>
                   </div>
-                  <div class="bar-lane">
-                    <div class="bar-track" aria-hidden="true"><i style="--fraction: 0.833333"></i></div>
-                    <span class="bar-value"><span class="sr-only">Shallow </span><b>80</b></span>
+                </article>
+                <article class="response-case">
+                  <a class="question-image" href="figures/evidence/enrolment.webp" title="Open the question image at full size">
+                    <img
+                      src="figures/evidence/enrolment.webp"
+                      loading="lazy"
+                      alt="Input for the ChartQA question: Boys in 2018/19?"
+                    />
+                  </a>
+                  <div>
+                    <h4>Boys in 2018/19?</h4>
+                    <p class="target-answer">Reference <b>247441</b></p>
+                    <dl>
+                      <div>
+                        <dt>Base</dt>
+                        <dd>211124</dd>
+                      </div>
+                      <div>
+                        <dt>Full</dt>
+                        <dd>247441</dd>
+                      </div>
+                      <div>
+                        <dt>Shallow</dt>
+                        <dd>247441</dd>
+                      </div>
+                    </dl>
                   </div>
-                </div>
+                </article>
+                <article class="response-case">
+                  <a class="question-image" href="figures/evidence/platforms.webp" title="Open the question image at full size">
+                    <img
+                      src="figures/evidence/platforms.webp"
+                      loading="lazy"
+                      alt="Input for the ChartQA question: Mean minus median of the first five platforms?"
+                    />
+                  </a>
+                  <div>
+                    <h4>Mean minus median of the first five platforms?</h4>
+                    <p class="target-answer">Reference <b>3.38</b></p>
+                    <dl>
+                      <div>
+                        <dt>Base</dt>
+                        <dd>3.58</dd>
+                      </div>
+                      <div>
+                        <dt>Full</dt>
+                        <dd>3.58</dd>
+                      </div>
+                      <div>
+                        <dt>Shallow</dt>
+                        <dd>3.38</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </article>
               </div>
-              <div class="bar-group">
-                <span class="bar-group-name">Geometry3K</span>
-                <div class="bar-pair">
-                  <div class="bar-lane">
-                    <div class="bar-track" aria-hidden="true"><i style="--fraction: 0.6875"></i></div>
-                    <span class="bar-value"><span class="sr-only">Base </span><b>66</b></span>
+              <table class="results-table count-table" aria-label="ChartQA sampled correct answers">
+                <caption>
+                  Correct sampled answers · 32 per question
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Depth</th>
+                    <th scope="col">Base</th>
+                    <th scope="col">Shallow</th>
+                    <th scope="col">Change</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">1 pass</th>
+                    <td>5 / 96</td>
+                    <td>81 / 96</td>
+                    <td class="delta">+76</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2 passes</th>
+                    <td>44 / 96</td>
+                    <td>80 / 96</td>
+                    <td class="delta">+36</td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+            <section class="response-task">
+              <h3>Geometry3K</h3>
+              <div class="response-cases">
+                <article class="response-case">
+                  <a class="question-image" href="figures/evidence/length-x.webp" title="Open the question image at full size">
+                    <img
+                      src="figures/evidence/length-x.webp"
+                      loading="lazy"
+                      alt="Input for the Geometry3K question: Find x."
+                    />
+                  </a>
+                  <div>
+                    <h4>Find x.</h4>
+                    <p class="target-answer">Reference <b>23</b></p>
+                    <dl>
+                      <div>
+                        <dt>Base</dt>
+                        <dd>23</dd>
+                      </div>
+                      <div>
+                        <dt>Full</dt>
+                        <dd>23</dd>
+                      </div>
+                      <div>
+                        <dt>Shallow</dt>
+                        <dd>113</dd>
+                      </div>
+                    </dl>
                   </div>
-                  <div class="bar-lane">
-                    <div class="bar-track" aria-hidden="true"><i style="--fraction: 0.5"></i></div>
-                    <span class="bar-value"><span class="sr-only">Shallow </span><b>48</b></span>
+                </article>
+                <article class="response-case">
+                  <a class="question-image" href="figures/evidence/segment-qr.webp" title="Open the question image at full size">
+                    <img
+                      src="figures/evidence/segment-qr.webp"
+                      loading="lazy"
+                      alt="Input for the Geometry3K question: ST = 8, TR = 4, PT = 6. Find QR."
+                    />
+                  </a>
+                  <div>
+                    <h4>ST = 8, TR = 4, PT = 6. Find QR.</h4>
+                    <p class="target-answer">Reference <b>9</b></p>
+                    <dl>
+                      <div>
+                        <dt>Base</dt>
+                        <dd>9</dd>
+                      </div>
+                      <div>
+                        <dt>Full</dt>
+                        <dd>9</dd>
+                      </div>
+                      <div>
+                        <dt>Shallow</dt>
+                        <dd>12</dd>
+                      </div>
+                    </dl>
                   </div>
-                </div>
+                </article>
+                <article class="response-case">
+                  <a class="question-image" href="figures/evidence/angle-z.webp" title="Open the question image at full size">
+                    <img
+                      src="figures/evidence/angle-z.webp"
+                      loading="lazy"
+                      alt="Input for the Geometry3K question: Find angle Z."
+                    />
+                  </a>
+                  <div>
+                    <h4>Find angle Z.</h4>
+                    <p class="target-answer">Reference <b>110</b></p>
+                    <dl>
+                      <div>
+                        <dt>Base</dt>
+                        <dd>110</dd>
+                      </div>
+                      <div>
+                        <dt>Full</dt>
+                        <dd>110°</dd>
+                      </div>
+                      <div>
+                        <dt>Shallow</dt>
+                        <dd>153.2</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </article>
               </div>
-            </div>
-          </figure>
+              <table class="results-table count-table" aria-label="Geometry3K sampled correct answers">
+                <caption>
+                  Correct sampled answers · 32 per question
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Depth</th>
+                    <th scope="col">Base</th>
+                    <th scope="col">Shallow</th>
+                    <th scope="col">Change</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">1 pass</th>
+                    <td>0 / 96</td>
+                    <td>13 / 96</td>
+                    <td class="delta">+13</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2 passes</th>
+                    <td>66 / 96</td>
+                    <td>48 / 96</td>
+                    <td class="delta">-18</td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+          </div>
         </section>
         </div>
       </section>
       <p id="study-status" class="sr-only" role="status"></p>
       <script id="study-data" type="application/json">
-        {
-          "gains": {
-            "B/16": {
-              "PickScore": [
-                [0.2789, 0.6161],
-                [0.4402, 0.6959],
-                [0.5242, 0.8193],
-                [0.4385, 0.7027]
-              ],
-              "HPSv2.1": [
-                [1.419, 3.3465],
-                [2.013, 3.717],
-                [2.368, 3.7275],
-                [2.22, 3.385]
-              ]
-            },
-            "B/32": {
-              "PickScore": [
-                [0.2269, 0.4614],
-                [0.3323, 0.4488],
-                [0.4147, 0.4179],
-                [0.4259, 0.4005]
-              ],
-              "HPSv2.1": [
-                [1.3415, 3.0575],
-                [2.0955, 3.007],
-                [2.603, 2.9625],
-                [2.881, 2.934]
-              ]
-            }
-          },
-          "dpg": [
-            {
-              "name": "Green briefcases",
-              "label": "briefcases",
-              "summary": "Two green briefcases sit side by side on an oak desk. Each has silver clasps.",
-              "prompt": "Two emerald green briefcases, both with a finish that's smooth to the touch, rest side by side upon the polished surface of an aged oak desk. The wood grain detailing on the desk is prominently displayed in the soft, diffused light of the afternoon sun that filters through a nearby window. Each briefcase is adorned with silver clasps that catch the light, creating a subtle but striking contrast against the dark, rich tones of the wood beneath them.",
-              "urls": [
-                "figures/long-prompts/briefcases-base.webp",
-                "figures/long-prompts/briefcases-full.webp",
-                "figures/long-prompts/briefcases-shallow.webp"
-              ],
-              "scores": [37.5, 52.5, 82.5]
-            },
-            {
-              "name": "Red towels",
-              "label": "towels",
-              "summary": "Three folded red towels lie on concrete beside a white scooter.",
-              "prompt": "An outdoor setting illuminated by sunlight, showcasing three vibrantly red towels, meticulously folded and placed on a concrete surface. Beside this tidy arrangement, a sleek white scooter stands parked, its handlebar casting a slender shadow on the ground. The contrasting colors create a striking visual against the backdrop of a clear blue sky.",
-              "urls": [
-                "figures/long-prompts/towels-base.webp",
-                "figures/long-prompts/towels-full.webp",
-                "figures/long-prompts/towels-shallow.webp"
-              ],
-              "scores": [82.5, 85.0, 100.0]
-            }
-          ]
-        }
+{
+  "gains": {
+    "B/16": {
+      "PickScore": [
+        [
+          0.2789,
+          0.6161
+        ],
+        [
+          0.4402,
+          0.6959
+        ],
+        [
+          0.5242,
+          0.8193
+        ],
+        [
+          0.4385,
+          0.7027
+        ]
+      ],
+      "HPSv2.1": [
+        [
+          1.419,
+          3.3465
+        ],
+        [
+          2.013,
+          3.717
+        ],
+        [
+          2.368,
+          3.7275
+        ],
+        [
+          2.22,
+          3.385
+        ]
+      ]
+    },
+    "B/32": {
+      "PickScore": [
+        [
+          0.2269,
+          0.4614
+        ],
+        [
+          0.3323,
+          0.4488
+        ],
+        [
+          0.4147,
+          0.4179
+        ],
+        [
+          0.4259,
+          0.4005
+        ]
+      ],
+      "HPSv2.1": [
+        [
+          1.3415,
+          3.0575
+        ],
+        [
+          2.0955,
+          3.007
+        ],
+        [
+          2.603,
+          2.9625
+        ],
+        [
+          2.881,
+          2.934
+        ]
+      ]
+    }
+  },
+  "dpg": [
+    {
+      "name": "Pink erasers",
+      "label": "erasers",
+      "summary": "Two pink erasers sit on a tiled floor beside a white toilet.",
+      "prompt": "Two square-shaped pink erasers rest on the tiled floor next to a pristine white porcelain toilet. The erasers feature slight smudges from use and are positioned closely to each other. In the background, the metal toilet flush handle gleams under the bright bathroom light, and a soft blue bath mat lies a short distance away, partially visible in the scene.",
+      "urls": [
+        "figures/long-prompts/erasers-base.webp",
+        "figures/long-prompts/erasers-full.webp",
+        "figures/long-prompts/erasers-shallow.webp"
+      ],
+      "scores": [
+        47.5,
+        47.5,
+        80.0
+      ]
+    },
+    {
+      "name": "Green briefcases",
+      "label": "briefcases",
+      "summary": "Two green briefcases sit side by side on an oak desk. Each has silver clasps.",
+      "prompt": "Two emerald green briefcases, both with a finish that's smooth to the touch, rest side by side upon the polished surface of an aged oak desk. The wood grain detailing on the desk is prominently displayed in the soft, diffused light of the afternoon sun that filters through a nearby window. Each briefcase is adorned with silver clasps that catch the light, creating a subtle but striking contrast against the dark, rich tones of the wood beneath them.",
+      "urls": [
+        "figures/long-prompts/briefcases-base.webp",
+        "figures/long-prompts/briefcases-full.webp",
+        "figures/long-prompts/briefcases-shallow.webp"
+      ],
+      "scores": [
+        37.5,
+        52.5,
+        82.5
+      ]
+    },
+    {
+      "name": "Paintbrush & pliers",
+      "label": "paintbrush",
+      "summary": "A large purple paintbrush and silver-grey pliers lie on a wooden table.",
+      "prompt": "On a rustic wooden table, a vibrant purple paintbrush, significantly larger than the standard size, lies beside a pair of silver-grey pliers with a matte finish. The bristles of the paintbrush appear soft and well-used, indicating a tool that has seen many a canvas, while the pliers show signs of wear, with slight scratches and smudges from frequent handling. The contrast between the artistic instrument and the utilitarian tool is striking against the natural grain of the wooden surface.",
+      "urls": [
+        "figures/long-prompts/paintbrush-base.webp",
+        "figures/long-prompts/paintbrush-full.webp",
+        "figures/long-prompts/paintbrush-shallow.webp"
+      ],
+      "scores": [
+        59.09,
+        68.18,
+        88.64
+      ]
+    },
+    {
+      "name": "Raccoon portrait",
+      "label": "raccoon",
+      "summary": "A raccoon in a top hat and red bow tie holds a cane and a garbage bag.",
+      "prompt": "An intricately detailed oil painting depicts a raccoon dressed in a black suit with a crisp white shirt and a red bow tie. The raccoon stands upright, donning a black top hat and gripping a wooden cane with a silver handle in one paw, while the other paw clutches a dark garbage bag. The background of the painting features soft, brush-stroked trees and mountains, reminiscent of traditional Chinese landscapes, with a delicate mist enveloping the scene.",
+      "urls": [
+        "figures/long-prompts/raccoon-base.webp",
+        "figures/long-prompts/raccoon-full.webp",
+        "figures/long-prompts/raccoon-shallow.webp"
+      ],
+      "scores": [
+        41.07,
+        50.0,
+        71.43
+      ]
+    },
+    {
+      "name": "Tiger painting",
+      "label": "tiger",
+      "summary": "A tiger appears in a Chinese ink-and-wash painting.",
+      "prompt": "An intricate Chinese ink and wash painting that depicts a majestic tiger, its fur rendered in delicate brush strokes, wearing a traditional train conductor's hat atop its head. The tiger's piercing eyes gaze forward as it firmly grasps a skateboard, which features a prominent yin-yang symbol in its design, symbolizing balance. The background of the painting is a subtle wash of grays, suggesting a misty and timeless landscape.",
+      "urls": [
+        "figures/long-prompts/tiger-base.webp",
+        "figures/long-prompts/tiger-full.webp",
+        "figures/long-prompts/tiger-shallow.webp"
+      ],
+      "scores": [
+        62.5,
+        72.92,
+        93.75
+      ]
+    },
+    {
+      "name": "Helmet & backpack",
+      "label": "helmet",
+      "summary": "A yellow helmet sits beside a dusty green backpack.",
+      "prompt": "In the quiet glow of the afternoon sun, a bright yellow helmet and a dusty green backpack are spotted perched on the roof of a silver SUV. The helmet, with minor scuff marks and a dark visor, sits slightly askew, as if hastily placed there. The backpack, partially unzipped with a water bottle peeking out, leans against the vehicle's black roof rack, hinting at a recent adventure or a pause in a journey.",
+      "urls": [
+        "figures/long-prompts/helmet-base.webp",
+        "figures/long-prompts/helmet-full.webp",
+        "figures/long-prompts/helmet-shallow.webp"
+      ],
+      "scores": [
+        45.0,
+        41.67,
+        65.0
+      ]
+    },
+    {
+      "name": "Air conditioner",
+      "label": "ac",
+      "summary": "A white air conditioner hangs high on a beige wall.",
+      "prompt": "A bright white air conditioner, its sleek rectangular form protruding slightly, is mounted high on a beige wall above eye level. Directly below, on the tiled kitchen floor, stands a vintage round gas stove, painted in a vibrant shade of red and featuring classic white knobs. The contrast between the modernity of the air conditioner and the rustic charm of the gas stove creates a distinctive look in the room.",
+      "urls": [
+        "figures/long-prompts/ac-base.webp",
+        "figures/long-prompts/ac-full.webp",
+        "figures/long-prompts/ac-shallow.webp"
+      ],
+      "scores": [
+        65.62,
+        56.25,
+        81.25
+      ]
+    },
+    {
+      "name": "Crimson oven",
+      "label": "oven",
+      "summary": "A crimson oven sits in a rustic kitchen.",
+      "prompt": "An aged crimson oven occupies the corner of a rustic kitchen, its window revealing the golden-brown crust of bread as it bakes within. Next to it, a towering, polished metallic spoon leans against a weathered brick wall, reflecting the soft kitchen light. Scattered nearby are a scattering of flour and a wooden rolling pin on a worn, marble countertop.",
+      "urls": [
+        "figures/long-prompts/oven-base.webp",
+        "figures/long-prompts/oven-full.webp",
+        "figures/long-prompts/oven-shallow.webp"
+      ],
+      "scores": [
+        76.25,
+        78.75,
+        95.0
+      ]
+    },
+    {
+      "name": "Red towels",
+      "label": "towels",
+      "summary": "Three folded red towels lie on concrete beside a white scooter.",
+      "prompt": "An outdoor setting illuminated by sunlight, showcasing three vibrantly red towels, meticulously folded and placed on a concrete surface. Beside this tidy arrangement, a sleek white scooter stands parked, its handlebar casting a slender shadow on the ground. The contrasting colors create a striking visual against the backdrop of a clear blue sky.",
+      "urls": [
+        "figures/long-prompts/towels-base.webp",
+        "figures/long-prompts/towels-full.webp",
+        "figures/long-prompts/towels-shallow.webp"
+      ],
+      "scores": [
+        82.5,
+        85.0,
+        100.0
+      ]
+    },
+    {
+      "name": "Anubis statue",
+      "label": "anubis",
+      "summary": "Anubis wears a leather jacket and aviator goggles under a full moon.",
+      "prompt": "A striking statue of the Egyptian god Anubis, depicted with a jackal's head, is dressed unconventionally in modern attire consisting of a crisp white t-shirt, a black leather jacket, and a pair of aviator goggles resting atop its head. The statue stands in sharp contrast against the backdrop of a full moon that illuminates the night sky over the sprawling cityscape of Los Angeles. The city lights twinkle in the distance, creating a mosaic of urban life behind the ancient deity's contemporary ensemble.",
+      "urls": [
+        "figures/long-prompts/anubis-base.webp",
+        "figures/long-prompts/anubis-full.webp",
+        "figures/long-prompts/anubis-shallow.webp"
+      ],
+      "scores": [
+        59.21,
+        61.84,
+        76.32
+      ]
+    },
+    {
+      "name": "Toy monkey",
+      "label": "monkey",
+      "summary": "A toy monkey balances on a log floating in the Charles River.",
+      "prompt": "A stuffed toy monkey, with a soft brown texture, is precariously balanced on a floating log in the middle of the Charles River. It's adorned with a distinctive red and white Boston Red Sox baseball cap. In the background, the prominent buildings of the Massachusetts Institute of Technology (MIT) can be seen, creating a juxtaposition of playful whimsy and academic prestige.",
+      "urls": [
+        "figures/long-prompts/monkey-base.webp",
+        "figures/long-prompts/monkey-full.webp",
+        "figures/long-prompts/monkey-shallow.webp"
+      ],
+      "scores": [
+        56.82,
+        65.91,
+        81.82
+      ]
+    },
+    {
+      "name": "Ceramic cups",
+      "label": "cups",
+      "summary": "Two ceramic cups sit side by side on a wooden table.",
+      "prompt": "Two ceramic cups sit side by side on a wooden table, one filled with a steaming latte that has a detailed foam art depiction of the United States map on its surface. The other cup, equally warm, showcases an intricate latte art representation of the African continent. Both cups have a glossy finish, and the table reflects the soft glow of the overhead lighting.",
+      "urls": [
+        "figures/long-prompts/cups-base.webp",
+        "figures/long-prompts/cups-full.webp",
+        "figures/long-prompts/cups-shallow.webp"
+      ],
+      "scores": [
+        82.95,
+        87.5,
+        94.32
+      ]
+    }
+  ],
+  "positive": {
+    "B/16": {
+      "PickScore": [
+        [
+          363,
+          384
+        ],
+        [
+          376,
+          387
+        ],
+        [
+          367,
+          380
+        ],
+        [
+          358,
+          377
+        ]
+      ],
+      "HPSv2.1": [
+        [
+          390,
+          400
+        ],
+        [
+          395,
+          400
+        ],
+        [
+          390,
+          400
+        ],
+        [
+          392,
+          400
+        ]
+      ]
+    },
+    "B/32": {
+      "PickScore": [
+        [
+          344,
+          345
+        ],
+        [
+          359,
+          349
+        ],
+        [
+          345,
+          337
+        ],
+        [
+          346,
+          319
+        ]
+      ],
+      "HPSv2.1": [
+        [
+          398,
+          397
+        ],
+        [
+          400,
+          396
+        ],
+        [
+          399,
+          396
+        ],
+        [
+          399,
+          393
+        ]
+      ]
+    }
+  },
+  "reuse": {
+    "prefix": [
+      {
+        "label": "Base",
+        "mask": "0000",
+        "values": [
+          80.1,
+          76.1,
+          69.7
+        ]
+      },
+      {
+        "label": "Pass 1",
+        "mask": "1000",
+        "values": [
+          81.1,
+          78.8,
+          72.0
+        ]
+      },
+      {
+        "label": "Passes 1–2",
+        "mask": "1100",
+        "values": [
+          81.3,
+          79.3,
+          72.9
+        ]
+      },
+      {
+        "label": "Passes 1–3",
+        "mask": "1110",
+        "values": [
+          82.3,
+          80.4,
+          73.4
+        ]
+      },
+      {
+        "label": "Passes 1–4",
+        "mask": "1111",
+        "values": [
+          83.6,
+          81.4,
+          75.1
+        ]
+      }
+    ],
+    "single": [
+      {
+        "label": "Base",
+        "mask": "0000",
+        "values": [
+          80.1,
+          76.1,
+          69.7
+        ]
+      },
+      {
+        "label": "Pass 1",
+        "mask": "1000",
+        "values": [
+          81.1,
+          78.8,
+          72.0
+        ]
+      },
+      {
+        "label": "Pass 2",
+        "mask": "0100",
+        "values": [
+          81.2,
+          77.1,
+          71.3
+        ]
+      },
+      {
+        "label": "Pass 3",
+        "mask": "0010",
+        "values": [
+          81.0,
+          77.0,
+          71.6
+        ]
+      },
+      {
+        "label": "Pass 4",
+        "mask": "0001",
+        "values": [
+          81.7,
+          77.7,
+          73.1
+        ]
+      }
+    ],
+    "pair": [
+      {
+        "label": "Base",
+        "mask": "0000",
+        "values": [
+          80.1,
+          75.6,
+          69.7
+        ]
+      },
+      {
+        "label": "First two",
+        "mask": "1100",
+        "values": [
+          81.3,
+          79.5,
+          72.9
+        ]
+      },
+      {
+        "label": "Last two",
+        "mask": "0011",
+        "values": [
+          82.2,
+          78.6,
+          74.2
+        ]
+      },
+      {
+        "label": "All four",
+        "mask": "1111",
+        "values": [
+          83.6,
+          81.1,
+          75.1
+        ]
+      }
+    ]
+  }
+}
       </script>
     </main>
     <footer id="citation" aria-labelledby="citation-title">

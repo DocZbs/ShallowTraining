@@ -173,25 +173,64 @@
   motion.addEventListener("change", layoutDepth);
   layoutDepth();
 
-  function updateBars(element, values, max, format) {
-    const lanes = element.querySelectorAll(".bar-lane");
-    values.flat().forEach((value, i) => {
-      lanes[i].querySelector("i").style.setProperty("--fraction", String(value / max));
-      lanes[i].querySelector("b").textContent = format(value);
-    });
-  }
-
   let backbone = "B/16";
   let metric = "PickScore";
+  const gainRows = document.querySelectorAll("#gain-rows tr");
+  const densityPlots = document.querySelectorAll("[data-density]");
+
   function showGains() {
-    const pick = metric === "PickScore";
-    const units = `${backbone} · ${pick ? "PickScore points" : "HPSv2.1 × 100"}`;
-    updateBars(document.querySelector("#gain-bars"), data.gains[backbone][metric], pick ? 1 : 4, v => "+" + v.toFixed(3));
-    document.querySelector("#gain-units").textContent = units;
-    status.textContent = `Median gains updated for ${units}.`;
+    const units = metric === "PickScore" ? "PickScore points" : "HPSv2.1 × 100";
+    const gains = data.gains[backbone][metric];
+    const counts = data.positive[backbone][metric];
+    gainRows.forEach((row, depth) => {
+      for (let model = 0; model < 2; model++) {
+        const median = gains[depth][model];
+        row.cells[1 + model].textContent = (median > 0 ? "+" : "") + median.toFixed(3);
+        row.cells[3 + model].textContent = String(counts[depth][model]);
+      }
+    });
+    document.querySelector("#gain-units").textContent = backbone + " · " + units;
+    status.textContent = "Reward gains and prompt counts for " + backbone + " on " + metric + ".";
   }
-  enableChoices("backbone", value => { backbone = value; showGains(); });
-  enableChoices("metric", value => { metric = value; showGains(); });
+  enableChoices("backbone", value => {
+    backbone = value;
+    const model = value.replace("/", "").toLowerCase();
+    for (const plot of densityPlots) {
+      plot.src = "figures/evidence/" + model + "-" + plot.dataset.density + ".webp";
+      const score = plot.dataset.density === "pickscore" ? "PickScore" : "HPSv2.1";
+      plot.alt = backbone + " " + score + " gains over Base across 400 prompts at each of four inference depths";
+    }
+    showGains();
+  });
+  enableChoices("metric", value => {
+    metric = value;
+    showGains();
+  });
+
+  enableChoices("reuse", value => {
+    const body = document.querySelector("#reuse-rows");
+    const rows = document.createDocumentFragment();
+    for (const condition of data.reuse[value]) {
+      const row = document.createElement("tr");
+      const heading = document.createElement("th");
+      heading.scope = "row";
+      const diagram = document.createElement("span");
+      diagram.className = "pass-diagram";
+      diagram.setAttribute("aria-hidden", "true");
+      for (const position of condition.mask) {
+        const pass = document.createElement("i");
+        if (position === "1") pass.className = "trained";
+        diagram.append(pass);
+      }
+      heading.append(diagram, condition.label);
+      row.append(heading);
+      for (const score of condition.values) row.insertCell().textContent = score.toFixed(1);
+      rows.append(row);
+    }
+    body.replaceChildren(rows);
+    status.textContent = "Weight substitution results updated for " +
+      document.querySelector('[data-choices="reuse"] [aria-pressed="true"]').textContent + ".";
+  });
 
   const dpg = document.querySelector(".dpg-plate");
   enableChoices("dpg", value => {
@@ -207,26 +246,4 @@
     status.textContent = scene.summary;
   });
 
-  // Counts printed in Figure 6. Each evaluation depth has 96 responses per task.
-  const counts = { "1": [[5, 81], [0, 13]], "2": [[44, 80], [66, 48]] };
-  enableChoices("feedback", value => {
-    const depth = value === "1" ? "One pass" : "Two passes";
-    updateBars(document.querySelector("#feedback-bars"), counts[value], 96, String);
-    document.querySelector("#feedback-units").textContent = `${depth} · 3 questions per task, 32 samples each`;
-    status.textContent = `Correct-answer counts updated. ${depth}.`;
-  });
-
-  // Draw each measured bar once as the result enters the reading area.
-  const chartObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      if (!motion.matches) {
-        for (const fill of entry.target.querySelectorAll(".bar-track i")) {
-          fill.animate([{ scale: "0 1" }, { scale: "1 1" }], { duration: 400, easing: "ease-out" });
-        }
-      }
-      chartObserver.unobserve(entry.target);
-    }
-  }, { threshold: .22 });
-  document.querySelectorAll(".measure").forEach(chart => chartObserver.observe(chart));
 })();
