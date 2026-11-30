@@ -14,7 +14,7 @@
     <meta property="og:description" content="Scaling Reward Fine-Tuning Across Depths in Looped Models" />
     <meta property="og:image" content="https://doczbs.github.io/ShallowTraining/media/poster.jpg" />
     <title>Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models</title>
-    <link rel="stylesheet" href="style.css?v=22" />
+    <link rel="stylesheet" href="style.css?v=23" />
     <link
       rel="preload"
       href="fonts/barlow-condensed-bold.ttf"
@@ -77,15 +77,15 @@
               <span>Runhan Huang<sup>1</sup></span>
             </div>
           </div>
-          <details class="credits">
-            <summary>Affiliations &amp; contributions</summary>
-            <p>
-              <sup>1</sup> Tsinghua University<br /><sup>2</sup> The Hong Kong
-              University of Science and Technology<br /><sup>3</sup> Zhejiang
-              University<br /><sup>4</sup> University of Southern California
-            </p>
+          <div class="credits" role="group" aria-label="Affiliations and contributions">
+            <ul class="affiliations">
+              <li><sup>1</sup> Tsinghua University</li>
+              <li><sup>2</sup> The Hong Kong University of Science and Technology</li>
+              <li><sup>3</sup> Zhejiang University</li>
+              <li><sup>4</sup> University of Southern California</li>
+            </ul>
             <p>* Equal contribution &nbsp; † Project lead</p>
-          </details>
+          </div>
         </div>
       </section>
       <section class="research-layout" id="figures" aria-label="Experiments">
@@ -942,41 +942,37 @@
               </tbody>
             </table>
           </figure>
-          <figure class="language-sweeps" aria-labelledby="language-sweeps-caption">
+          <figure class="language-sweeps" id="language-depth" aria-labelledby="language-sweeps-caption">
             <figcaption>
-              <h3 id="language-sweeps-caption">How far does a shallow update carry in language models?</h3>
-              <p>
-                Ouro trains at two passes and Huginn at sixteen. At their deepest evaluation depths, four and thirty-two
-                passes respectively, both shallow checkpoints retain an accuracy gain over Base.
-              </p>
+              <h3 id="language-sweeps-caption">Language models trained at half depth</h3>
+              <p>We fine-tune each shallow checkpoint at half its deployment depth, then measure how accuracy changes as we give it more inference passes. Ouro is evaluated on seven tasks and Huginn on five.</p>
             </figcaption>
             <div class="curve-key">
-              <span class="curve-base">Base</span><span class="curve-full">Full</span
-              ><span class="curve-shallow">Shallow</span>
+              <strong>Mean accuracy</strong>
+              <span class="curve-base">Base</span>
+              <span class="curve-full">Full</span>
+              <span class="curve-shallow">Shallow</span>
             </div>
             <div class="language-plots">
-              <figure>
-                <img
-                  src="figures/evidence/ouro-depth.webp"
-                  width="690"
-                  height="346"
-                  loading="lazy"
-                  alt="Ouro accuracy rises with evaluation depth. Base trails both trained checkpoints at four passes."
-                />
-                <figcaption>Ouro · Seven-task mean accuracy</figcaption>
+              <figure class="language-plot">
+                <figcaption>
+                  <h4>Ouro-1.4B</h4>
+                  <p>Shallow trained at 2 passes · Full at 4</p>
+                </figcaption>
+                <img src="figures/evidence/ouro-depth.webp?v=23" width="925" height="547"
+                  loading="lazy" alt="Mean accuracy across seven tasks at 1, 2, 3 and 4 inference passes. At 4 passes, Base scores 69.5%, Full 75.6% and Shallow 76.8%." />
+                <p class="deployment-result"><strong>At 4 passes</strong> Shallow 76.8% · Full 75.6%</p>
               </figure>
-              <figure>
-                <img
-                  src="figures/evidence/huginn-depth.webp"
-                  width="673"
-                  height="346"
-                  loading="lazy"
-                  alt="Huginn accuracy rises through sixteen passes. Shallow remains above Full and Base at thirty-two passes."
-                />
-                <figcaption>Huginn · Five-task mean accuracy</figcaption>
+              <figure class="language-plot">
+                <figcaption>
+                  <h4>Huginn-3.5B</h4>
+                  <p>Shallow trained at 16 passes · Full at 32</p>
+                </figcaption>
+                <img src="figures/evidence/huginn-depth.webp?v=23" width="925" height="547"
+                  loading="lazy" alt="Mean accuracy across five tasks at 4, 8, 16 and 32 inference passes. At 32 passes, Base scores 21.1%, Full 31.7% and Shallow 35.3%." />
+                <p class="deployment-result"><strong>At 32 passes</strong> Shallow 35.3% · Full 31.7%</p>
               </figure>
             </div>
-            <p class="plot-note">Horizontal axis · Inference passes</p>
           </figure>
         </section>
 
