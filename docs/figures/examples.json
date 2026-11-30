@@ -1,158 +1,189 @@
 [
   {
-    "prompt": "three birds",
-    "slug": "three-birds",
-    "itemId": "00247",
-    "sampleIndex": 2,
+    "prompt": "four zebras",
+    "slug": "four-zebras",
+    "itemId": "00243",
+    "sampleIndex": 1,
     "category": "counting",
     "correct": {
+      "base": true,
+      "full": false,
       "shallow": true
     },
     "images": {
-      "shallow": "figures/examples/three-birds-shallow.webp"
+      "base": "figures/examples/four-zebras-base.webp",
+      "full": "figures/examples/four-zebras-full.webp",
+      "shallow": "figures/examples/four-zebras-shallow.webp"
+    }
+  },
+  {
+    "prompt": "an orange microwave and a black spoon",
+    "slug": "an-orange-microwave-and-a-black-spoon",
+    "itemId": "00496",
+    "sampleIndex": 1,
+    "category": "color_attr",
+    "correct": {
+      "base": false,
+      "full": false,
+      "shallow": true
+    },
+    "images": {
+      "base": "figures/examples/an-orange-microwave-and-a-black-spoon-base.webp",
+      "full": "figures/examples/an-orange-microwave-and-a-black-spoon-full.webp",
+      "shallow": "figures/examples/an-orange-microwave-and-a-black-spoon-shallow.webp"
     }
   },
   {
     "prompt": "a computer mouse left of a bench",
-    "slug": "mouse-left-of-bench",
+    "slug": "a-computer-mouse-left-of-a-bench",
     "itemId": "00383",
     "sampleIndex": 0,
     "category": "position",
     "correct": {
+      "base": false,
+      "full": false,
       "shallow": true
     },
     "images": {
-      "shallow": "figures/examples/mouse-left-of-bench-shallow.webp"
+      "base": "figures/examples/a-computer-mouse-left-of-a-bench-base.webp",
+      "full": "figures/examples/a-computer-mouse-left-of-a-bench-full.webp",
+      "shallow": "figures/examples/a-computer-mouse-left-of-a-bench-shallow.webp"
     }
   },
   {
-    "prompt": "an orange laptop",
-    "slug": "an-orange-laptop",
-    "itemId": "00307",
-    "sampleIndex": 2,
-    "category": "colors",
-    "correct": {
-      "shallow": true
-    },
-    "images": {
-      "shallow": "figures/examples/an-orange-laptop-shallow.webp"
-    }
-  },
-  {
-    "prompt": "three refrigerators",
-    "slug": "three-refrigerators",
-    "itemId": "00225",
-    "sampleIndex": 3,
-    "category": "counting",
-    "correct": {
-      "shallow": true
-    },
-    "images": {
-      "shallow": "figures/examples/three-refrigerators-shallow.webp"
-    }
-  },
-  {
-    "prompt": "four hot dogs",
-    "slug": "hot-dogs",
-    "itemId": "00246",
-    "sampleIndex": 2,
-    "category": "counting",
-    "correct": {
-      "shallow": true
-    },
-    "images": {
-      "shallow": "figures/examples/hot-dogs-shallow.webp"
-    }
-  },
-  {
-    "prompt": "three zebras",
-    "slug": "three-zebras",
-    "itemId": "00208",
-    "sampleIndex": 0,
-    "category": "counting",
-    "correct": {
-      "shallow": true
-    },
-    "images": {
-      "shallow": "figures/examples/three-zebras-shallow.webp"
-    }
-  },
-  {
-    "prompt": "two trucks",
-    "slug": "two-trucks",
-    "itemId": "00232",
+    "prompt": "a bowl and a pizza",
+    "slug": "a-bowl-and-a-pizza",
+    "itemId": "00110",
     "sampleIndex": 1,
-    "category": "counting",
-    "correct": {
-      "shallow": true
-    },
-    "images": {
-      "shallow": "figures/examples/two-trucks-shallow.webp"
-    }
-  },
-  {
-    "prompt": "a broccoli and a vase",
-    "slug": "a-broccoli-and-a-vase",
-    "itemId": "00083",
-    "sampleIndex": 0,
     "category": "two_object",
     "correct": {
+      "base": false,
+      "full": false,
       "shallow": true
     },
     "images": {
-      "shallow": "figures/examples/a-broccoli-and-a-vase-shallow.webp"
+      "base": "figures/examples/a-bowl-and-a-pizza-base.webp",
+      "full": "figures/examples/a-bowl-and-a-pizza-full.webp",
+      "shallow": "figures/examples/a-bowl-and-a-pizza-shallow.webp"
+    }
+  },
+  {
+    "prompt": "a red umbrella and a blue couch",
+    "slug": "a-red-umbrella-and-a-blue-couch",
+    "itemId": "00483",
+    "sampleIndex": 0,
+    "category": "color_attr",
+    "correct": {
+      "base": true,
+      "full": true,
+      "shallow": true
+    },
+    "images": {
+      "base": "figures/examples/a-red-umbrella-and-a-blue-couch-base.webp",
+      "full": "figures/examples/a-red-umbrella-and-a-blue-couch-full.webp",
+      "shallow": "figures/examples/a-red-umbrella-and-a-blue-couch-shallow.webp"
     }
   },
   {
     "prompt": "three cell phones",
-    "slug": "cell-phones",
+    "slug": "three-cell-phones",
     "itemId": "00211",
     "sampleIndex": 2,
     "category": "counting",
     "correct": {
+      "base": false,
+      "full": false,
       "shallow": true
     },
     "images": {
-      "shallow": "figures/examples/cell-phones-shallow.webp"
+      "base": "figures/examples/three-cell-phones-base.webp",
+      "full": "figures/examples/three-cell-phones-full.webp",
+      "shallow": "figures/examples/three-cell-phones-shallow.webp"
     }
   },
   {
-    "prompt": "a toothbrush below a pizza",
-    "slug": "toothbrush-pizza",
-    "itemId": "00397",
+    "prompt": "a surfboard and a suitcase",
+    "slug": "a-surfboard-and-a-suitcase",
+    "itemId": "00131",
+    "sampleIndex": 0,
+    "category": "two_object",
+    "correct": {
+      "base": true,
+      "full": true,
+      "shallow": true
+    },
+    "images": {
+      "base": "figures/examples/a-surfboard-and-a-suitcase-base.webp",
+      "full": "figures/examples/a-surfboard-and-a-suitcase-full.webp",
+      "shallow": "figures/examples/a-surfboard-and-a-suitcase-shallow.webp"
+    }
+  },
+  {
+    "prompt": "three sinks",
+    "slug": "three-sinks",
+    "itemId": "00194",
+    "sampleIndex": 2,
+    "category": "counting",
+    "correct": {
+      "base": false,
+      "full": false,
+      "shallow": true
+    },
+    "images": {
+      "base": "figures/examples/three-sinks-base.webp",
+      "full": "figures/examples/three-sinks-full.webp",
+      "shallow": "figures/examples/three-sinks-shallow.webp"
+    }
+  },
+  {
+    "prompt": "a yellow bicycle and a red motorcycle",
+    "slug": "a-yellow-bicycle-and-a-red-motorcycle",
+    "itemId": "00548",
+    "sampleIndex": 0,
+    "category": "color_attr",
+    "correct": {
+      "base": false,
+      "full": false,
+      "shallow": true
+    },
+    "images": {
+      "base": "figures/examples/a-yellow-bicycle-and-a-red-motorcycle-base.webp",
+      "full": "figures/examples/a-yellow-bicycle-and-a-red-motorcycle-full.webp",
+      "shallow": "figures/examples/a-yellow-bicycle-and-a-red-motorcycle-shallow.webp"
+    }
+  },
+  {
+    "prompt": "a zebra left of an elephant",
+    "slug": "a-zebra-left-of-an-elephant",
+    "itemId": "00405",
     "sampleIndex": 1,
     "category": "position",
     "correct": {
+      "base": true,
+      "full": false,
       "shallow": true
     },
     "images": {
-      "shallow": "figures/examples/toothbrush-pizza-shallow.webp"
+      "base": "figures/examples/a-zebra-left-of-an-elephant-base.webp",
+      "full": "figures/examples/a-zebra-left-of-an-elephant-full.webp",
+      "shallow": "figures/examples/a-zebra-left-of-an-elephant-shallow.webp"
     }
   },
   {
-    "prompt": "four dogs",
-    "slug": "four-dogs",
-    "itemId": "00204",
-    "sampleIndex": 0,
-    "category": "counting",
-    "correct": {
-      "shallow": true
-    },
-    "images": {
-      "shallow": "figures/examples/four-dogs-shallow.webp"
-    }
-  },
-  {
-    "prompt": "three tennis rackets",
-    "slug": "tennis-rackets",
-    "itemId": "00189",
+    "prompt": "a toothbrush and a toilet",
+    "slug": "a-toothbrush-and-a-toilet",
+    "itemId": "00148",
     "sampleIndex": 1,
-    "category": "counting",
+    "category": "two_object",
     "correct": {
+      "base": false,
+      "full": false,
       "shallow": true
     },
     "images": {
-      "shallow": "figures/examples/tennis-rackets-shallow.webp"
+      "base": "figures/examples/a-toothbrush-and-a-toilet-base.webp",
+      "full": "figures/examples/a-toothbrush-and-a-toilet-full.webp",
+      "shallow": "figures/examples/a-toothbrush-and-a-toilet-shallow.webp"
     }
   },
   {
@@ -162,101 +193,286 @@
     "sampleIndex": 2,
     "category": "color_attr",
     "correct": {
+      "base": false,
+      "full": true,
       "shallow": true
     },
     "images": {
+      "base": "figures/examples/a-yellow-stop-sign-and-a-blue-potted-plant-base.webp",
+      "full": "figures/examples/a-yellow-stop-sign-and-a-blue-potted-plant-full.webp",
       "shallow": "figures/examples/a-yellow-stop-sign-and-a-blue-potted-plant-shallow.webp"
     }
   },
   {
-    "prompt": "three apples",
-    "slug": "apples",
-    "itemId": "00205",
-    "sampleIndex": 0,
-    "category": "counting",
-    "correct": {
-      "shallow": true
-    },
-    "images": {
-      "shallow": "figures/examples/apples-shallow.webp"
-    }
-  },
-  {
-    "prompt": "a bowl and a pizza",
-    "slug": "bowl-and-pizza",
-    "itemId": "00110",
-    "sampleIndex": 1,
-    "category": "two_object",
-    "correct": {
-      "shallow": true
-    },
-    "images": {
-      "shallow": "figures/examples/bowl-and-pizza-shallow.webp"
-    }
-  },
-  {
-    "prompt": "four giraffes",
-    "slug": "four-giraffes",
-    "itemId": "00218",
-    "sampleIndex": 0,
-    "category": "counting",
-    "correct": {
-      "shallow": true
-    },
-    "images": {
-      "shallow": "figures/examples/four-giraffes-shallow.webp"
-    }
-  },
-  {
-    "prompt": "three baseball bats",
-    "slug": "three-baseball-bats",
-    "itemId": "00222",
-    "sampleIndex": 0,
-    "category": "counting",
-    "correct": {
-      "shallow": true
-    },
-    "images": {
-      "shallow": "figures/examples/three-baseball-bats-shallow.webp"
-    }
-  },
-  {
-    "prompt": "a red cell phone",
-    "slug": "a-red-cell-phone",
-    "itemId": "00334",
+    "prompt": "a black teddy bear",
+    "slug": "a-black-teddy-bear",
+    "itemId": "00324",
     "sampleIndex": 0,
     "category": "colors",
     "correct": {
+      "base": true,
+      "full": false,
       "shallow": true
     },
     "images": {
-      "shallow": "figures/examples/a-red-cell-phone-shallow.webp"
+      "base": "figures/examples/a-black-teddy-bear-base.webp",
+      "full": "figures/examples/a-black-teddy-bear-full.webp",
+      "shallow": "figures/examples/a-black-teddy-bear-shallow.webp"
+    }
+  },
+  {
+    "prompt": "a horse and a giraffe",
+    "slug": "a-horse-and-a-giraffe",
+    "itemId": "00087",
+    "sampleIndex": 0,
+    "category": "two_object",
+    "correct": {
+      "base": true,
+      "full": true,
+      "shallow": true
+    },
+    "images": {
+      "base": "figures/examples/a-horse-and-a-giraffe-base.webp",
+      "full": "figures/examples/a-horse-and-a-giraffe-full.webp",
+      "shallow": "figures/examples/a-horse-and-a-giraffe-shallow.webp"
+    }
+  },
+  {
+    "prompt": "four chairs",
+    "slug": "four-chairs",
+    "itemId": "00221",
+    "sampleIndex": 2,
+    "category": "counting",
+    "correct": {
+      "base": false,
+      "full": true,
+      "shallow": true
+    },
+    "images": {
+      "base": "figures/examples/four-chairs-base.webp",
+      "full": "figures/examples/four-chairs-full.webp",
+      "shallow": "figures/examples/four-chairs-shallow.webp"
+    }
+  },
+  {
+    "prompt": "a knife right of a suitcase",
+    "slug": "a-knife-right-of-a-suitcase",
+    "itemId": "00418",
+    "sampleIndex": 2,
+    "category": "position",
+    "correct": {
+      "base": false,
+      "full": false,
+      "shallow": true
+    },
+    "images": {
+      "base": "figures/examples/a-knife-right-of-a-suitcase-base.webp",
+      "full": "figures/examples/a-knife-right-of-a-suitcase-full.webp",
+      "shallow": "figures/examples/a-knife-right-of-a-suitcase-shallow.webp"
+    }
+  },
+  {
+    "prompt": "three birds",
+    "slug": "three-birds",
+    "itemId": "00247",
+    "sampleIndex": 2,
+    "category": "counting",
+    "correct": {
+      "base": false,
+      "full": false,
+      "shallow": true
+    },
+    "images": {
+      "base": "figures/examples/three-birds-base.webp",
+      "full": "figures/examples/three-birds-full.webp",
+      "shallow": "figures/examples/three-birds-shallow.webp"
+    }
+  },
+  {
+    "prompt": "a green suitcase and a blue boat",
+    "slug": "a-green-suitcase-and-a-blue-boat",
+    "itemId": "00527",
+    "sampleIndex": 0,
+    "category": "color_attr",
+    "correct": {
+      "base": true,
+      "full": true,
+      "shallow": true
+    },
+    "images": {
+      "base": "figures/examples/a-green-suitcase-and-a-blue-boat-base.webp",
+      "full": "figures/examples/a-green-suitcase-and-a-blue-boat-full.webp",
+      "shallow": "figures/examples/a-green-suitcase-and-a-blue-boat-shallow.webp"
     }
   },
   {
     "prompt": "a sports ball and a cow",
-    "slug": "ball-and-cow",
+    "slug": "a-sports-ball-and-a-cow",
     "itemId": "00144",
     "sampleIndex": 3,
     "category": "two_object",
     "correct": {
+      "base": false,
+      "full": false,
       "shallow": true
     },
     "images": {
-      "shallow": "figures/examples/ball-and-cow-shallow.webp"
+      "base": "figures/examples/a-sports-ball-and-a-cow-base.webp",
+      "full": "figures/examples/a-sports-ball-and-a-cow-full.webp",
+      "shallow": "figures/examples/a-sports-ball-and-a-cow-shallow.webp"
     }
   },
   {
-    "prompt": "a toothbrush and a toilet",
-    "slug": "toothbrush-and-toilet",
-    "itemId": "00148",
-    "sampleIndex": 1,
-    "category": "two_object",
+    "prompt": "three apples",
+    "slug": "three-apples",
+    "itemId": "00205",
+    "sampleIndex": 0,
+    "category": "counting",
     "correct": {
+      "base": false,
+      "full": false,
       "shallow": true
     },
     "images": {
-      "shallow": "figures/examples/toothbrush-and-toilet-shallow.webp"
+      "base": "figures/examples/three-apples-base.webp",
+      "full": "figures/examples/three-apples-full.webp",
+      "shallow": "figures/examples/three-apples-shallow.webp"
+    }
+  },
+  {
+    "prompt": "a dog right of a teddy bear",
+    "slug": "a-dog-right-of-a-teddy-bear",
+    "itemId": "00353",
+    "sampleIndex": 0,
+    "category": "position",
+    "correct": {
+      "base": true,
+      "full": true,
+      "shallow": true
+    },
+    "images": {
+      "base": "figures/examples/a-dog-right-of-a-teddy-bear-base.webp",
+      "full": "figures/examples/a-dog-right-of-a-teddy-bear-full.webp",
+      "shallow": "figures/examples/a-dog-right-of-a-teddy-bear-shallow.webp"
+    }
+  },
+  {
+    "prompt": "two trucks",
+    "slug": "two-trucks",
+    "itemId": "00232",
+    "sampleIndex": 2,
+    "category": "counting",
+    "correct": {
+      "base": false,
+      "full": false,
+      "shallow": true
+    },
+    "images": {
+      "base": "figures/examples/two-trucks-base.webp",
+      "full": "figures/examples/two-trucks-full.webp",
+      "shallow": "figures/examples/two-trucks-shallow.webp"
+    }
+  },
+  {
+    "prompt": "an orange skateboard and a pink bowl",
+    "slug": "an-orange-skateboard-and-a-pink-bowl",
+    "itemId": "00497",
+    "sampleIndex": 3,
+    "category": "color_attr",
+    "correct": {
+      "base": false,
+      "full": true,
+      "shallow": true
+    },
+    "images": {
+      "base": "figures/examples/an-orange-skateboard-and-a-pink-bowl-base.webp",
+      "full": "figures/examples/an-orange-skateboard-and-a-pink-bowl-full.webp",
+      "shallow": "figures/examples/an-orange-skateboard-and-a-pink-bowl-shallow.webp"
+    }
+  },
+  {
+    "prompt": "a toothbrush below a pizza",
+    "slug": "a-toothbrush-below-a-pizza",
+    "itemId": "00397",
+    "sampleIndex": 1,
+    "category": "position",
+    "correct": {
+      "base": false,
+      "full": false,
+      "shallow": true
+    },
+    "images": {
+      "base": "figures/examples/a-toothbrush-below-a-pizza-base.webp",
+      "full": "figures/examples/a-toothbrush-below-a-pizza-full.webp",
+      "shallow": "figures/examples/a-toothbrush-below-a-pizza-shallow.webp"
+    }
+  },
+  {
+    "prompt": "four vases",
+    "slug": "four-vases",
+    "itemId": "00191",
+    "sampleIndex": 0,
+    "category": "counting",
+    "correct": {
+      "base": false,
+      "full": false,
+      "shallow": true
+    },
+    "images": {
+      "base": "figures/examples/four-vases-base.webp",
+      "full": "figures/examples/four-vases-full.webp",
+      "shallow": "figures/examples/four-vases-shallow.webp"
+    }
+  },
+  {
+    "prompt": "a train below an airplane",
+    "slug": "a-train-below-an-airplane",
+    "itemId": "00413",
+    "sampleIndex": 0,
+    "category": "position",
+    "correct": {
+      "base": true,
+      "full": true,
+      "shallow": true
+    },
+    "images": {
+      "base": "figures/examples/a-train-below-an-airplane-base.webp",
+      "full": "figures/examples/a-train-below-an-airplane-full.webp",
+      "shallow": "figures/examples/a-train-below-an-airplane-shallow.webp"
+    }
+  },
+  {
+    "prompt": "three refrigerators",
+    "slug": "three-refrigerators",
+    "itemId": "00225",
+    "sampleIndex": 3,
+    "category": "counting",
+    "correct": {
+      "base": false,
+      "full": false,
+      "shallow": true
+    },
+    "images": {
+      "base": "figures/examples/three-refrigerators-base.webp",
+      "full": "figures/examples/three-refrigerators-full.webp",
+      "shallow": "figures/examples/three-refrigerators-shallow.webp"
+    }
+  },
+  {
+    "prompt": "a yellow bird and a black motorcycle",
+    "slug": "a-yellow-bird-and-a-black-motorcycle",
+    "itemId": "00541",
+    "sampleIndex": 0,
+    "category": "color_attr",
+    "correct": {
+      "base": true,
+      "full": true,
+      "shallow": true
+    },
+    "images": {
+      "base": "figures/examples/a-yellow-bird-and-a-black-motorcycle-base.webp",
+      "full": "figures/examples/a-yellow-bird-and-a-black-motorcycle-full.webp",
+      "shallow": "figures/examples/a-yellow-bird-and-a-black-motorcycle-shallow.webp"
     }
   }
 ]
