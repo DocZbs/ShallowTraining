@@ -1,0 +1,47 @@
+{
+  "loops": 1,
+  "depth_choices": [
+    1,
+    2,
+    4
+  ],
+  "cfg": 1,
+  "rollout_steps": 25,
+  "group_size": 16,
+  "prompts_per_rank": 4,
+  "microbatch": 8,
+  "iterations": 400,
+  "lr": 3e-05,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "beta": 1.0,
+  "advantage_clip": 5.0,
+  "reference_velocity_coefficient": 0.01,
+  "max_grad_norm": 1.0,
+  "updates_per_iteration": 1,
+  "tag_weights": {
+    "single_object": 0.0,
+    "two_object": 0.15,
+    "counting": 0.3,
+    "colors": 0.1,
+    "position": 0.2,
+    "color_attr": 0.25
+  },
+  "probe_every": 50,
+  "probe_depths": [
+    1,
+    8
+  ],
+  "probe_steps": 100,
+  "probe_samples": 4,
+  "probe_seed": 20261029,
+  "probe_save_images_at": [
+    0
+  ],
+  "checkpoint_every": 100,
+  "keep_checkpoints": 4,
+  "save_samples_every": 10,
+  "seed": 20261030
+}

@@ -1,52 +1,22 @@
 # Shallow Training, Deep Gains
 
-**Scaling Reward Fine-Tuning Across Depths in Looped Models**
+Research code for *Scaling Reward Fine-Tuning Across Depths in Looped Models*.
 
-Boshi Zhang¹*† · SiYuan Ma¹* · Yudong Gao²*<br>
-Yutian Zhang³ · Fenghua Zhang⁴ · Xiaojin Huang¹ · Runhan Huang¹
+[Project page](https://doczbs.github.io/ShallowTraining/) · [Paper](https://doczbs.github.io/ShallowTraining/paper.pdf) · [Citation](CITATION.cff)
 
-¹ Tsinghua University · ² The Hong Kong University of Science and Technology · ³ Zhejiang University · ⁴ University of Southern California<br>
-\* Equal contribution · † Project lead
+Train a shared recurrent block with rewards collected at shallow depth, then run the same weights at the model's deployment depth. The repository includes the training loops, task verifiers, paired evaluation utilities and experiment configurations.
 
-[Project homepage](https://doczbs.github.io/ShallowTraining/) · [Paper (PDF)](https://doczbs.github.io/ShallowTraining/paper.pdf) · [Two-minute film](https://doczbs.github.io/ShallowTraining/#film) · [Citation](docs/citation.bib)
+| Model | Train | Evaluate |
+| --- | --- | --- |
+| Looped-DiT B/16 and B/32 | [DiffusionNFT](shallow_training/image/train.py) | [Generate at a chosen depth or substitute weights by pass](shallow_training/image/generate.py) |
+| Ouro and Dory | [GRPO](shallow_training/language/grpo.py) | [Depth sweep](shallow_training/language/evaluate.py) |
+| Huginn and SenseNova-Loop | [Recurrent-block LoRA](shallow_training/language/sensenova_grpo.py) | [Greedy evaluation](shallow_training/language/evaluate_adapter.py) |
+| LoopVL | [GRPO with H/L schedules](shallow_training/language/loopvl_grpo.py) | [ChartQA and AI2D](shallow_training/language/evaluate_loopvl.py) |
 
-A looped model can receive a reward after one pass through its shared block and run that block four times at inference. With equal training time, this gives Looped-DiT B/16 a GenEval score of **83.6%**, compared with **81.0%** for four-pass training in the primary seed. Across model families, the benefit depends on whether shallow outputs already provide an informative reward.
+## Run an experiment
 
-[![Full and Shallow generations for the prompt “a photo of four dogs”, at one through four inference passes](docs/figures/depth-sequence.webp)](https://doczbs.github.io/ShallowTraining/#figures)
+- [Image generation](shallow_training/image/README.md) covers installation, the GenEval reward worker, matched-time Shallow and Full training, and testing the trained core only on later passes.
+- [Language and vision–language models](shallow_training/language/README.md) covers data preparation, model-specific runtimes, training and evaluation. The [configs](configs/) include the original LoopVL H800 pair.
+- [CPU tests](tests/) cover reward normalization, one optimizer update on a small Looped-DiT, weight substitution and depth configuration.
 
-Each column adds one inference pass. The top row uses Full and the bottom row uses Shallow. At four passes, Full generates five dogs and Shallow generates the requested four. The [interactive results](https://doczbs.github.io/ShallowTraining/#figures) let you step through this example and compare reward gains across 400 prompts.
-
-## Research materials
-
-| Material | Contents |
-| --- | --- |
-| [Paper source](paper/) | Manuscript, appendix, bibliography and original figures |
-| [Experimental settings](paper/anc/reproducibility.yaml) | Model configurations, evaluation protocols and compute budgets |
-| [Reward scores](paper/anc/reward-scores.csv) | Held-out reward values for the two Looped-DiT backbones |
-| [GenEval samples](docs/figures/examples.json) | 28 prompts with Base, Full and Shallow images and detector verdicts |
-| [Project website](docs/) | Interactive comparisons, diagrams, narrated film and captions |
-
-## Build locally
-
-Build the paper with pdfLaTeX and the included bibliography.
-
-```sh
-cd paper
-latexmk -pdf -bibtex- -interaction=nonstopmode -halt-on-error main.tex
-```
-
-To preview the website, run the following from the repository root and open the local address printed by the server.
-
-```sh
-npx --yes serve@14.2.5 docs --listen tcp://127.0.0.1:8143 --no-clipboard
-```
-
-## Citation
-
-```bibtex
-@misc{zhang2026shallow,
-  title = {{Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models}},
-  author = {Zhang, Boshi and Ma, SiYuan and Gao, Yudong and Zhang, Yutian and Zhang, Fenghua and Huang, Xiaojin and Huang, Runhan},
-  year = {2026}
-}
-```
+The paper source, figures and website are maintained on the [project-site branch](https://github.com/DocZbs/ShallowTraining/tree/project-site).
