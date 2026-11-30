@@ -3,7 +3,7 @@
 \newcommand{\ExperimentMainTable}{%
 \begin{table*}[!t]
 \centering
-\caption{\textbf{Performance under matched training compute.} Scores at $D$; task accuracies are percentages. Bold marks the higher trained score. SenseNova uses a joint ChartQA--Geometry3K pair and a separate AI2D pair. LoopVL uses the ChartQA-trained H800 pair. AI2D is evaluation-only. B/16 cross-benchmark scores use the same GenEval-trained models at CFG 1; HPS and VQA are scaled by 100. Language task rows use the same checkpoints as their suite means; complete task scores appear in Appendix Table~\ref{tab:supp-per-task}.}
+\caption{\textbf{Performance under matched training compute.} Scores at $D$; task accuracies are percentages. Bold marks the higher trained score. SenseNova uses a joint ChartQA--Geometry3K pair and a separate AI2D pair. Both LoopVL H800 adapters train on ChartQA and are also evaluated on held-out AI2D questions. B/16 cross-benchmark scores use the same GenEval-trained models at CFG 1; HPS and VQA are scaled by 100. Language task rows use the same checkpoints as their suite means; complete task scores appear in Appendix Table~\ref{tab:supp-per-task}.}
 \label{tab:main-results}\label{tab:reward-generalization}
 \label{tab:supp-per-task-image}
 \begingroup\small
@@ -11,7 +11,7 @@
 \begin{tabularx}{\linewidth}{@{}llQQQQQ|Q@{}}
 \toprule
 \tablegray
- & & \multicolumn{2}{c}{\tablehead{Depth}} & \multicolumn{2}{c}{\tablehead{Base}} & \multicolumn{2}{c}{\tablehead{Fine-tuned at $D$}}\\
+ & & \multicolumn{2}{c}{\tablehead{Depth}} & \multicolumn{2}{c}{\tablehead{Base}} & \multicolumn{2}{c}{\tablehead{Fine-tuned models at $D$}}\\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
 \tablegray
 \tablehead{Model} & \tablehead{Task} & \tablehead{$d_{\mathrm{s}}$} & \tablehead{$D$} & \tablehead{at $d_{\mathrm{s}}$} & \tablehead{at $D$} & \tablehead{Full} & \tablehead{Shallow}\\
@@ -86,7 +86,7 @@ $8$ & 38.4\% & 21.1 & \textbf{31.7} & 30.2\\
 \newcommand{\ExperimentCombinedTable}{%
 \begin{table}[!t]
 \centering
-\caption{\textbf{Optimization and dense-reward ablations.} $D=4$, CFG 1; B/16 unless labeled B/32. (a) Equal-update control. (b) VQAScore reruns at matched time, final checkpoints. HPS, VQA, Qwen3-VL, and BLIP-VQA are scaled by 100. Bold marks the best trained score within each comparison.}
+\caption{\textbf{Optimization and dense-reward ablations.} $D=4$, CFG 1; B/16 unless labeled B/32. (a) Equal-update control. (b) VQAScore training at matched time, final checkpoints. HPS, VQA, Qwen3-VL, and BLIP-VQA are scaled by 100. Bold marks the best trained score within each comparison.}
 \label{tab:equal-updates}\label{tab:reward-controls}\label{tab:reward-replications}
 \label{tab:dense-independent}\label{tab:dense-ablation}\label{tab:dense-depth}\label{tab:dense-retraining}
 \begingroup\small

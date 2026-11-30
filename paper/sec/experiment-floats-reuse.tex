@@ -39,19 +39,19 @@
 \end{table}
 To test whether rewards at multiple depths improve on shallow-only training, we compare two dense variants (Table~\ref{tab:dense-ablation}(b)). Both average reward-based objectives across four depths and share recurrent weights. Dense-shared branches at the final denoising step; Dense-own uses separate trajectories from the same noise. Under matched training time, Shallow leads on VQAScore and four independent metrics; Dense-shared leads on GenEval and Qwen3-VL. Thus, supervising every depth offers no consistent advantage over concentrating the reward-training budget at a shallow depth.
 
-With the models fixed, larger response caps preserve Shallow's competitiveness on Ouro and Dory and its lead on Huginn (Table~\ref{tab:huginn-budget-main}). This control varies the response cap, not the trained model. Shallow uses 22--24\% fewer output tokens than Full on Dory and about 10\% fewer on Ouro (Table~\ref{tab:response-efficiency}); Huginn's gains accompany longer responses.
+Increasing the output-token cap from 4,096 to 16,384 preserves Shallow's competitiveness on Ouro and Dory with fixed checkpoints. Shallow uses 22--24\% fewer output tokens than Full on Dory and about 10\% fewer on Ouro (Table~\ref{tab:response-efficiency}). On Huginn at a 4,096-token cap, Shallow reaches 35.7\% versus 31.1\% for Full and uses 775 versus 364 tokens per answer (Table~\ref{tab:huginn-budget-main}).
 
 \subsection{Reusing the Trained Core}
 \label{sec:parameter-reuse}
 We ask whether gains persist beyond the training depth, evaluating the same trained models at different inference depths without further training (Fig.~\ref{fig:depth-front}). On GenEval, two passes suffice to reach the four-pass Base score. At eight passes, Shallow has a higher mean than Full on B/16, while their means are level on B/32.
 
-We next fix the trained model and evaluation depth, varying only which passes use the trained core. Three complementary ablations examine whether gains arise in early or later passes, whether the core remains effective at different positions, and whether its benefits grow with repeated use.
+We next fix the trained model and evaluation depth, varying only which passes use the trained core. In each intervention, the selected passes use the one-pass-trained core and the remaining passes use the base core. For Ouro this uses the one-pass checkpoint throughout the substitution study.
 
 \emph{First versus later reuse.} At $D=4$, we insert the one-pass-trained core into either the first two or the last two passes, holding all other parameters fixed. Last-two reuse improves over Base on all three models, showing that the update also benefits later computation (Table~\ref{tab:parameter-reuse}(a)). All-pass reuse scores highest; early--late differences are nonsignificant after correction.
 
 \emph{Pluggability.} All single-position substitutions score above Base on both image backbones and Ouro, with no consistently best position (Table~\ref{tab:parameter-reuse}(b)). The core remains useful beyond its training position, while all-pass reuse significantly outperforms every single placement.
 
-\emph{Scaling reuse.} With inference depth fixed, extending the trained prefix from one to four passes increases scores monotonically on all three models (Table~\ref{tab:parameter-reuse}(c)).
+\emph{Scaling reuse.} With inference depth fixed, extending the trained prefix from one to four passes increases scores monotonically on all three models (Table~\ref{tab:parameter-reuse}(c)). On B/16, for example, GenEval rises from 81.1 with only the first pass updated to 81.3, 82.3, and 83.6 as the second, third, and fourth passes use the same trained weights.
 
 \par
 }
