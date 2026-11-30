@@ -1,0 +1,30 @@
+\usepackage{tabularx}
+\newcolumntype{Q}{>{\centering\arraybackslash}X}
+
+
+\usepackage{needspace}
+\usepackage{placeins}
+
+\usepackage{colortbl}
+\usepackage{tikz}
+\newcommand{\pp}{\,pts\xspace}
+\newcommand{\ci}[2]{{\scriptsize[#1,\,#2]}}
+
+\makeatletter
+\newcommand{\tablegray}{\noalign{\begingroup\color{black!5}%
+  \hrule height\dimexpr\ht\@arstrutbox+\dp\@arstrutbox\relax
+  \kern-\dimexpr\ht\@arstrutbox+\dp\@arstrutbox\relax
+\endgroup}\rowcolor{black!5}}
+\makeatother
+\newcommand{\tablehead}[1]{{\bfseries\boldmath #1}}
+
+\finalhyphendemerits=1000000
+
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{8pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\setlength{\@dblfptop}{0pt}
+\setlength{\@dblfpsep}{8pt}
+\setlength{\@dblfpbot}{0pt plus 1fil}
+\makeatother

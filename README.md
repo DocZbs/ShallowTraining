@@ -8,7 +8,7 @@ Yutian Zhang³ · Fenghua Zhang⁴ · Xiaojin Huang¹ · Runhan Huang¹
 ¹ Tsinghua University · ² The Hong Kong University of Science and Technology · ³ Zhejiang University · ⁴ University of Southern California<br>
 \* Equal contribution · † Project lead
 
-[Project homepage](https://doczbs.github.io/ShallowTraining/) · [Two-minute film](https://doczbs.github.io/ShallowTraining/#film) · [Citation](docs/citation.bib)
+[Project homepage](https://doczbs.github.io/ShallowTraining/) · [Paper (PDF)](https://doczbs.github.io/ShallowTraining/paper.pdf) · [Two-minute film](https://doczbs.github.io/ShallowTraining/#film) · [Citation](docs/citation.bib)
 
 A looped model can receive a reward after one pass through its shared block and run that block four times at inference. With equal training time, this gives Looped-DiT B/16 a GenEval score of **83.6%**, compared with **81.0%** for four-pass training in the primary seed. Across model families, the benefit depends on whether shallow outputs already provide an informative reward.
 
@@ -20,11 +20,20 @@ Each column adds one inference pass. The top row uses Full and the bottom row us
 
 | Material | Contents |
 | --- | --- |
+| [Paper source](paper/) | Manuscript, appendix, bibliography and original figures |
+| [Experimental settings](paper/anc/reproducibility.yaml) | Model configurations, evaluation protocols and compute budgets |
 | [Reward scores](paper/anc/reward-scores.csv) | Held-out reward values for the two Looped-DiT backbones |
 | [GenEval samples](docs/figures/examples.json) | 28 prompts with Base, Full and Shallow images and detector verdicts |
 | [Project website](docs/) | Interactive comparisons, diagrams, narrated film and captions |
 
 ## Build locally
+
+Build the paper with pdfLaTeX and the included bibliography.
+
+```sh
+cd paper
+latexmk -pdf -bibtex- -interaction=nonstopmode -halt-on-error main.tex
+```
 
 To preview the website, run the following from the repository root and open the local address printed by the server.
 

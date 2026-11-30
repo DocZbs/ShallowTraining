@@ -1,0 +1,54 @@
+\section{Method}
+\label{sec:method}
+\providecommand{\gain}[2]{G(#1\,{\to}\,#2)}
+
+\subsection{Problem Formulation}
+\label{sec:formulation}
+A looped model maps input $x$ to output $y$ with shared recurrent weights $\boldsymbol{\phi}$ and remaining parameters $\boldsymbol{\psi}$, jointly $\boldsymbol{\theta}$. Each network call encodes context $c$ and applies the shared map $d$ times:
+\begin{equation}
+ \mathbf{h}_0=E(c),\qquad
+ \mathbf{h}_{\ell}=F_{\boldsymbol{\phi}}(\mathbf{h}_{\ell-1},c),\quad \ell=1,\ldots,d.
+ \label{eq:looped-computation}
+\end{equation}
+The readout uses $\mathbf{h}_d$; encoder and readout weights belong to $\boldsymbol{\psi}$. We denote deployment depth by $D$ and shallow training depth by $d_{\mathrm{s}}<D$ (Table~\ref{tab:model-inventory}).
+
+Let $p_{\boldsymbol{\theta}}^{(d)}(y\mid x)$ be the complete-output distribution at depth $d$, $\mathcal{D}$ the training-input distribution, and $r(x,y)$ the reward. We optimize
+\begin{equation}
+ J_d(\boldsymbol{\theta})=
+ \mathbb{E}_{x\sim\mathcal{D},\,y\sim p_{\boldsymbol{\theta}}^{(d)}(\cdot\mid x)}[r(x,y)].
+ \label{eq:depth-reward}
+\end{equation}
+Full trains at $d=D$ and Shallow at $d=d_{\mathrm{s}}$; both deploy at $D$.
+
+Let $\boldsymbol{\theta}_0$ denote the pretrained base, $\boldsymbol{\theta}_d$ the checkpoint trained at depth $d$, and $S_k(\boldsymbol{\theta})$ its held-out, higher-is-better score at evaluation depth $k$. We measure the resulting gain under a common evaluation protocol:
+\begin{equation}
+ \gain{d}{D}=S_D(\boldsymbol{\theta}_d)-S_D(\boldsymbol{\theta}_0).
+ \label{eq:criteria}
+\end{equation}
+The held-out score may differ from the training reward; both methods are compared at $D$ (Appendix~\ref{sec:detailed-protocol}).
+
+\subsection{From Shallow Rewards to Deep Computation}
+\label{sec:motivation}
+A shallow update changes the shared block used at every deployment pass (Fig.~\ref{fig:one-pass-reward}). Cheaper rollouts also permit more updates within a fixed budget. The update may help by producing a better first-pass state, improving later-pass computation, or both. Because later passes receive states absent from shallow rollouts, their benefit must be tested.
+
+Both training algorithms use within-prompt reward differences; equal-reward groups provide no reward-advantage signal. Rare shallow success therefore limits learning with binary rewards, while graded rewards distinguish outputs that are partially correct.
+
+\subsection{Reward Fine-Tuning and Experimental Design}
+\label{sec:training-method}
+We use DiffusionNFT~\cite{diffusionnft} for Looped-DiT and group relative policy optimization (GRPO)~\cite{grpo} for language and multimodal models, without an added cross-depth loss. Trainable parameters and backpropagation follow the model-specific recipes in Appendix~\ref{sec:detailed-protocol}. Full and Shallow follow the same checkpoint protocol (Appendix~\ref{sec:supp-other-rewards}).
+
+Primary pairs share the base checkpoint, training prompts, reward, seed, and model-specific recipe; we vary recurrent rollout depth. Primary budgets match training GPU time; the equal-update ablation instead fixes the number of optimizer updates. Hardware accounting and supplementary controls are detailed in Appendix~\ref{sec:detailed-protocol}. Both models are evaluated at $D$ without further fine-tuning. We also evaluate on benchmarks and scorers absent from training.
+
+To isolate reuse across passes, \emph{weight substitution} inserts the trained block $\boldsymbol{\phi}_{d_{\mathrm{s}}}$ at passes $\mathcal{P}\subseteq\{1,\ldots,D\}$ and uses the base block $\boldsymbol{\phi}_0$ elsewhere. Non-recurrent parameters stay fixed across interventions, at shallow-trained values for Ouro. Let $S_D^{\mathcal{P}}$ be its score at deployment depth $D$; its gain over the original base is $G_{\mathcal{P}}=S_D^{\mathcal{P}}-S_D(\boldsymbol{\theta}_0)$. For $\gain{d_{\mathrm{s}}}{D}>0$, the retained-gain ratio is
+\begin{equation}
+ \rho(\mathcal{P})=\frac{G_{\mathcal{P}}}{\gain{d_{\mathrm{s}}}{D}}.
+ \label{eq:retained}
+\end{equation}
+In Eq.~\eqref{eq:retained}, \emph{all-pass} reuse has $\mathcal{P}=\{1,\ldots,D\}$ and $\rho=1$; \emph{first-only} uses $\mathcal{P}=\{1\}$ and \emph{later-only} uses $\mathcal{P}=\{2,\ldots,D\}$. These interventions share the fixed parameter background, so their gains are not additive.
+
+We quantify shallow competence at depth $d$ by the ratio of its base score to the base score at deployment depth $D$:
+\begin{equation}
+ \kappa(d)=\frac{S_{d}(\boldsymbol{\theta}_{0})}{S_{D}(\boldsymbol{\theta}_{0})},
+ \label{eq:competence}
+\end{equation}
+where $S_D(\boldsymbol{\theta}_0)>0$. Table~\ref{tab:depth-contrast} reports $\kappa$ as a percentage to examine when Shallow matches Full.

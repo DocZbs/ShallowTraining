@@ -1,0 +1,58 @@
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage{times,microtype}
+\usepackage[textwidth=7.05in,textheight=9.05in,columnsep=.26in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{graphicx,amsmath,amssymb,booktabs,xspace}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[shortlabels,inline]{enumitem}
+\usepackage[hyphens]{url}
+\input{preamble}
+\definecolor{inkblue}{HTML}{214D62}
+\usepackage[colorlinks,allcolors=inkblue,bookmarksnumbered=true]{hyperref}
+\newcommand{\thetitle}{Shallow Training, Deep Gains:\\Scaling Reward Fine-Tuning Across Depths in Looped Models}
+\hypersetup{pdftitle={Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models},
+pdfauthor={Boshi Zhang, SiYuan Ma, Yudong Gao, Yutian Zhang, Fenghua Zhang, Xiaojin Huang, Runhan Huang}}
+\setlength{\parindent}{1em}
+\setlength{\columnsep}{.27in}
+\raggedbottom
+\renewcommand{\topfraction}{.95}
+\renewcommand{\dbltopfraction}{.95}
+\renewcommand{\textfraction}{.04}
+\setcounter{topnumber}{4}
+\setcounter{dbltopnumber}{3}
+\begin{document}
+\twocolumn[{\begin{minipage}{\textwidth}
+\centering
+{\fontsize{20}{23}\selectfont\bfseries Shallow Training, Deep Gains:\par}
+\vspace{3pt}
+{\fontsize{17}{20}\selectfont Scaling Reward Fine-Tuning Across Depths in Looped Models\par}
+\vspace{9pt}
+{\large Boshi Zhang\textsuperscript{1,*,$\dagger$}\quad SiYuan Ma\textsuperscript{1,*}\quad Yudong Gao\textsuperscript{2,*}\\[3pt]
+Yutian Zhang\textsuperscript{3}\quad Fenghua Zhang\textsuperscript{4}\quad Xiaojin Huang\textsuperscript{1}\quad Runhan Huang\textsuperscript{1}\par}
+\vspace{6pt}
+\textsuperscript{1}Tsinghua University\quad \textsuperscript{2}The Hong Kong University of Science and Technology\\
+\textsuperscript{3}Zhejiang University\quad \textsuperscript{4}University of Southern California\\[3pt]
+{\small * Equal contribution\qquad $\dagger$ Project lead\par}
+\vspace{9pt}
+{\small\href{https://doczbs.github.io/ShallowTraining/}{Project website}\enspace\textperiodcentered\enspace
+\href{https://github.com/DocZbs/ShallowTraining}{GitHub}\par}
+\vspace{12pt}
+\begin{minipage}{.92\linewidth}
+\input{sec/0_abstract}
+\end{minipage}\par
+\vspace{11pt}
+\input{sec/overview-figure}
+\end{minipage}}]
+\input{sec/1_intro}
+\input{sec/2_related}
+\input{sec/3_method}
+\input{sec/experiment-tables}
+\input{sec/4_experiments}
+\input{sec/conclusion}
+\FloatBarrier
+\pdfbookmark[1]{References}{references}
+{\small\input{main.bbl}}
+\input{sec/appendix}
+\end{document}

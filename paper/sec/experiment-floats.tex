@@ -1,0 +1,25 @@
+\begin{table}[!ht]
+\centering
+\caption{\textbf{Model families and recurrent depths.} Training depths cover shallow and deeper controls; evaluation uses depth $D$. T2I: text-to-image; VLM: vision--language; LLM: language. $^\dagger$H$a$L$b$: $a$ outer and $b$ inner passes.}
+\label{tab:model-inventory}
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.39\linewidth-2.340\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.14\linewidth-0.840\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.28\linewidth-1.680\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19\linewidth-1.140\tabcolsep\relax}@{}}
+\toprule
+\tablegray
+\tablehead{\textbf{Model}} & \tablehead{\textbf{Type}} & \tablehead{\textbf{Train depth}} & \tablehead{\textbf{Eval.}\ $D$}\\
+\midrule
+\href{https://arxiv.org/abs/2609.40305}{Looped-DiT} & T2I & 1, 4, 8 & 4\\
+\midrule
+\href{https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview}{SenseNova-9B} & VLM & 1, 2 & 2\\
+\href{https://github.com/Tier-Flow/LoopVL}{LoopVL-1B}$^\dagger$ & VLM & H2L2, H2L3 & H2L3\\
+\midrule
+\href{https://arxiv.org/abs/2510.25741}{Ouro-1.4B} & LLM & 1, 2, 4 & 4\\
+\href{https://arxiv.org/abs/2611.03998}{Dory-4B} & LLM & 1, 2 & 2\\
+\href{https://proceedings.neurips.cc/paper_files/paper/2025/hash/3b01972cf31e6fa0fe29e4b8b5c2a0a1-Abstract-Conference.html}{Huginn-3.5B} & LLM & 4, 8, 16, 32 & 32\\
+\bottomrule
+\end{tabular*}
+\endgroup
+\end{table}

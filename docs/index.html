@@ -3,7 +3,6 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="robots" content="noindex,nofollow" />
     <meta
       name="description"
       content="Reward fine-tuning across depths in looped models."
@@ -15,7 +14,7 @@
     <meta property="og:description" content="Scaling Reward Fine-Tuning Across Depths in Looped Models" />
     <meta property="og:image" content="https://doczbs.github.io/ShallowTraining/media/poster.jpg" />
     <title>Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models</title>
-    <link rel="stylesheet" href="style.css?v=17" />
+    <link rel="stylesheet" href="style.css?v=18" />
     <link
       rel="preload"
       href="fonts/stix-two-text-latin.woff"
@@ -24,7 +23,7 @@
       crossorigin
     />
     <script defer src="page.js?v=15"></script>
-    <script defer src="experiments.js?v=16"></script>
+    <script defer src="experiments.js?v=18"></script>
   </head>
   <body>
     <header class="bar">
@@ -33,9 +32,10 @@
       ></a>
       <nav aria-label="Project">
         <a href="#film">Film</a>
-        <a href="#figures">Results</a>
-        <a href="#citation">Citation</a>
-        <a href="https://github.com/DocZbs/ShallowTraining">GitHub</a>
+        <a href="#figures">Experiments</a>
+        <a href="#samples">Samples</a>
+        <a class="repo-link" href="https://github.com/DocZbs/ShallowTraining">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="paper-link" href="paper.pdf" aria-label="Read the paper (PDF)">Paper <span class="pdf-label">PDF</span><span aria-hidden="true">↗</span></a>
       </nav>
     </header>
     <main id="top">
@@ -68,6 +68,14 @@
           </button>
         </section>
         <div class="byline">
+          <figure class="cover-result">
+            <figcaption>GenEval at four inference passes</figcaption>
+            <div class="cover-scores">
+              <div><strong>83.6<span>%</span></strong><span>Shallow</span></div>
+              <div><strong>81.0<span>%</span></strong><span>Full</span></div>
+            </div>
+            <p>Looped-DiT B/16 · Equal training time · Primary seed</p>
+          </figure>
           <div class="authors">
             <div>
               <span>Boshi Zhang<sup>1,*†</sup></span> <span>SiYuan Ma<sup>1,*</sup></span>
@@ -90,6 +98,65 @@
           </details>
         </div>
       </section>
+      <section class="research-layout" id="figures" aria-label="Experiments">
+        <nav class="study-menu" aria-label="Experiment sections">
+          <a href="#depth-run" aria-current="location"><span>Inference </span>depth</a>
+          <a href="#samples"><span>Image </span>samples</a>
+          <a href="#figure-3"><span>Measured </span>gains</a>
+        </nav>
+        <div class="story">
+        <div class="depth-run" id="depth-run">
+          <div class="depth-stage">
+            <div class="study-copy">
+              <h2 id="figures-title">One training pass, four at inference</h2>
+              <p>
+                Both models use the same recurrent block. Shallow receives its training reward after one pass through it. Full receives its reward after four.
+              </p>
+              <p class="scroll-cue" hidden>Scroll through the passes or tap a number.</p>
+              <div class="source-links">
+                <a href="figures/figure-1.webp">Training diagram <span aria-hidden="true">↗</span></a>
+                <a href="figures/figure-2.webp">GenEval comparisons <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <figure class="depth-plate" data-pass="4" aria-label="Full and Shallow at four inference passes">
+              <figcaption>“a photo of four dogs”</figcaption>
+              <div class="depth-controls">
+                <span class="control-label" hidden>Inference passes</span>
+                <div
+                  class="choices"
+                  data-choices="sample-depth"
+                  role="group"
+                  aria-label="Inference passes"
+                  hidden
+                >
+                  <button type="button" disabled data-value="1" aria-pressed="false">1</button>
+                  <button type="button" disabled data-value="2" aria-pressed="false">2</button>
+                  <button type="button" disabled data-value="3" aria-pressed="false">3</button>
+                  <button type="button" disabled data-value="4" aria-pressed="true">4</button>
+                </div>
+              </div>
+              <div class="depth-pair">
+                <div>
+                  <span class="model-label">Full</span>
+                  <div class="depth-tile" role="img" aria-label="Full generation at four passes"></div>
+                </div>
+                <div>
+                  <span class="model-label">Shallow</span>
+                  <div
+                    class="depth-tile shallow"
+                    role="img"
+                    aria-label="Shallow generation at four passes"
+                  ></div>
+                </div>
+              </div>
+              <p class="depth-observation">
+                At four passes, Full generates five dogs. Shallow generates the requested four.
+              </p>
+              <noscript><a href="figures/depth-sequence.webp">See all four inference depths</a></noscript>
+            </figure>
+          </div>
+        </div>
+
       <section class="showcase" id="samples" aria-labelledby="samples-heading">
         <div class="showcase-heading">
           <h2 id="samples-heading">GenEval samples</h2>
@@ -98,7 +165,7 @@
             <a href="figures/figure-2.webp" aria-label="Open full GenEval figure">Fig. 2 ↗</a>
           </div>
         </div>
-        <p class="sample-context" id="sample-key">Four inference passes. Left to right: Base, Full, Shallow. A check mark indicates a GenEval pass.</p>
+        <p class="sample-context" id="sample-key">Each group shows Base, Full and Shallow at four passes. A check marks a GenEval pass.</p>
         <div class="sample-wall" id="sample-rail">
           <div class="sample-rail" tabindex="0" role="region" aria-label="GenEval comparisons, row 1" aria-describedby="sample-key">
             <ul class="sample-track">
@@ -596,60 +663,76 @@
           </div>
         </div>
       </section>
-      <section class="story" id="figures" aria-labelledby="figures-title">
-        <div class="depth-run" id="depth-run">
-          <div class="depth-stage">
-            <div class="study-copy">
-              <h2 id="figures-title">One training pass, four at inference</h2>
-              <p>
-                Shallow gets its reward after one pass through the shared block. Full gets it after four. At
-                four-pass inference, Shallow scores 83.6% on GenEval and Full scores 81.0% on B/16 in the
-                primary seed.
-              </p>
-              <p class="scroll-cue" hidden>Scroll through the passes or tap a number.</p>
-              <div class="source-links">
-                <a href="figures/figure-1.webp">Training diagram <span aria-hidden="true">↗</span></a>
-                <a href="figures/figure-2.webp">GenEval comparisons <span aria-hidden="true">↗</span></a>
-              </div>
+        <section class="study long-prompts" id="long-prompts" aria-labelledby="long-prompt-title">
+          <div class="study-copy">
+            <h3 id="long-prompt-title">Following a longer prompt</h3>
+            <p>
+              DPG-Bench scores the details of a scene across four samples. In these selected examples, look for
+              the requested objects, their colors and their positions.
+            </p>
+            <div class="choices" data-choices="dpg" role="group" aria-label="DPG-Bench prompt" hidden>
+              <button type="button" disabled data-value="briefcases" aria-pressed="true">
+                Green briefcases
+              </button>
+              <button type="button" disabled data-value="towels" aria-pressed="false">Red towels</button>
             </div>
-            <figure class="depth-plate" data-pass="4" aria-label="Full and Shallow at four inference passes">
-              <figcaption>“a photo of four dogs”</figcaption>
-              <div class="depth-controls">
-                <span class="control-label" hidden>Inference passes</span>
-                <div
-                  class="choices"
-                  data-choices="sample-depth"
-                  role="group"
-                  aria-label="Inference passes"
-                  hidden
-                >
-                  <button type="button" disabled data-value="1" aria-pressed="false">1</button>
-                  <button type="button" disabled data-value="2" aria-pressed="false">2</button>
-                  <button type="button" disabled data-value="3" aria-pressed="false">3</button>
-                  <button type="button" disabled data-value="4" aria-pressed="true">4</button>
-                </div>
-              </div>
-              <div class="depth-pair">
-                <div>
-                  <span class="model-label">Full</span>
-                  <div class="depth-tile" role="img" aria-label="Full generation at four passes"></div>
-                </div>
-                <div>
-                  <span class="model-label">Shallow</span>
-                  <div
-                    class="depth-tile shallow"
-                    role="img"
-                    aria-label="Shallow generation at four passes"
-                  ></div>
-                </div>
-              </div>
-              <p class="depth-observation">
-                At four passes, Full generates five dogs. Shallow generates the requested four.
-              </p>
-              <noscript><a href="figures/depth-sequence.webp">See all four inference depths</a></noscript>
-            </figure>
+            <div class="source-links">
+              <a href="figures/figure-7.webp">More scenes <span aria-hidden="true">↗</span></a>
+              <a href="figures/figure-8.webp">More object comparisons <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-        </div>
+          <div class="dpg-plate">
+            <p class="dpg-description">
+              Two green briefcases sit side by side on an oak desk. Each has silver clasps.
+            </p>
+            <div class="dpg-triptych">
+              <figure>
+                <img
+                  src="figures/long-prompts/briefcases-base.webp"
+                  width="512"
+                  height="512"
+                  alt="Four Base samples for the green briefcases prompt"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>Base<span class="dpg-score">37.5</span></figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="figures/long-prompts/briefcases-full.webp"
+                  width="512"
+                  height="512"
+                  alt="Four Full samples for the green briefcases prompt"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>Full<span class="dpg-score">52.5</span></figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="figures/long-prompts/briefcases-shallow.webp"
+                  width="512"
+                  height="512"
+                  alt="Four Shallow samples for the green briefcases prompt"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>Shallow<span class="dpg-score">82.5</span></figcaption>
+              </figure>
+            </div>
+            <p class="units">DPG-Bench score out of 100</p>
+            <details class="prompt-detail">
+              <summary>Read the full prompt</summary>
+              <p>
+                Two emerald green briefcases, both with a finish that&#x27;s smooth to the touch, rest side by
+                side upon the polished surface of an aged oak desk. The wood grain detailing on the desk is
+                prominently displayed in the soft, diffused light of the afternoon sun that filters through a
+                nearby window. Each briefcase is adorned with silver clasps that catch the light, creating a
+                subtle but striking contrast against the dark, rich tones of the wood beneath them.
+              </p>
+            </details>
+          </div>
+        </section>
 
         <section class="study" id="figure-3" aria-labelledby="gain-title">
           <div class="study-copy">
@@ -757,78 +840,7 @@
           </details>
         </section>
 
-        <section class="study long-prompts" aria-labelledby="long-prompt-title">
-          <div class="study-copy">
-            <h3 id="long-prompt-title">What changes in a longer prompt?</h3>
-            <p>
-              DPG-Bench scores the details of a scene across four samples. In these selected examples, look for
-              the requested objects, their colors and their positions.
-            </p>
-            <div class="choices" data-choices="dpg" role="group" aria-label="DPG-Bench prompt" hidden>
-              <button type="button" disabled data-value="briefcases" aria-pressed="true">
-                Green briefcases
-              </button>
-              <button type="button" disabled data-value="towels" aria-pressed="false">Red towels</button>
-            </div>
-            <div class="source-links">
-              <a href="figures/figure-7.webp">More scenes <span aria-hidden="true">↗</span></a>
-              <a href="figures/figure-8.webp">More object comparisons <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <div class="dpg-plate">
-            <p class="dpg-description">
-              Two green briefcases sit side by side on an oak desk. Each has silver clasps.
-            </p>
-            <div class="dpg-triptych">
-              <figure>
-                <img
-                  src="figures/long-prompts/briefcases-base.webp"
-                  width="512"
-                  height="512"
-                  alt="Four Base samples for the green briefcases prompt"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <figcaption>Base<span class="dpg-score">37.5</span></figcaption>
-              </figure>
-              <figure>
-                <img
-                  src="figures/long-prompts/briefcases-full.webp"
-                  width="512"
-                  height="512"
-                  alt="Four Full samples for the green briefcases prompt"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <figcaption>Full<span class="dpg-score">52.5</span></figcaption>
-              </figure>
-              <figure>
-                <img
-                  src="figures/long-prompts/briefcases-shallow.webp"
-                  width="512"
-                  height="512"
-                  alt="Four Shallow samples for the green briefcases prompt"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <figcaption>Shallow<span class="dpg-score">82.5</span></figcaption>
-              </figure>
-            </div>
-            <p class="units">DPG-Bench score out of 100</p>
-            <details class="prompt-detail">
-              <summary>Read the full prompt</summary>
-              <p>
-                Two emerald green briefcases, both with a finish that&#x27;s smooth to the touch, rest side by
-                side upon the polished surface of an aged oak desk. The wood grain detailing on the desk is
-                prominently displayed in the soft, diffused light of the afternoon sun that filters through a
-                nearby window. Each briefcase is adorned with silver clasps that catch the light, creating a
-                subtle but striking contrast against the dark, rich tones of the wood beneath them.
-              </p>
-            </details>
-          </div>
-        </section>
-
-        <section class="study" aria-labelledby="feedback-title">
+        <section class="study feedback-study" id="shallow-feedback" aria-labelledby="feedback-title">
           <div class="study-copy">
             <h3 id="feedback-title">When does shallow feedback carry over?</h3>
             <p>
@@ -885,6 +897,7 @@
             </div>
           </figure>
         </section>
+        </div>
       </section>
       <p id="study-status" class="sr-only" role="status"></p>
       <script id="study-data" type="application/json">
@@ -951,7 +964,7 @@
     <footer id="citation" aria-labelledby="citation-title">
       <div class="citation-heading">
         <h2 id="citation-title">Citation</h2>
-        <a href="https://github.com/DocZbs/ShallowTraining">View on GitHub</a>
+        <a href="paper.pdf">Read the paper</a>
       </div>
       <pre><code>@misc{zhang2026shallow,
   title = {{Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models}},

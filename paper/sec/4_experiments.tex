@@ -1,0 +1,58 @@
+\section{Experiments}
+\label{sec:experiments}
+
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+
+\subsection{Experimental Setup}
+\label{sec:experimental-setup}
+\input{sec/experiment-floats}
+\ExperimentMainTable
+
+We evaluate both released Looped-DiT backbones, B/16 and B/32, together with two looped vision--language models, SenseNova-Loop-9B-Preview (SenseNova-9B below) and LoopVL-1B, and three looped language models: Ouro-1.4B, Dory-4B, and Huginn-3.5B (Table~\ref{tab:model-inventory}). For GenEval-reward training, synthetic prompts follow GenEval templates and exclude benchmark matches. Image evaluation uses classifier-free guidance (CFG). Independent metrics include the Dense Prompt Graph Benchmark (DPG-Bench), Human Preference Score v2.1 (HPSv2.1), and visual question answering (VQA) scores from VQAScore and Bootstrapping Language--Image Pretraining (BLIP); CLIPScore measures similarity using contrastive language--image pretraining (CLIP).
+
+Pairs follow the matched-budget protocol and checkpoint rules in Sec.~\ref{sec:training-method}. The dense-reward ablation uses final checkpoints throughout. GenEval experiments use two training seeds per backbone. The main comparison reports one seed; averages over both seeds are labeled explicitly. Language and multimodal configurations use one seed each. Appendix~\ref{sec:detailed-protocol} details the datasets, evaluators, and implementation.
+
+Our experiments address three questions:
+
+\noindent \textbf{Q1}. Does shallow training match or beat full-depth training across rewards under matched compute? (Sec.~\ref{sec:matched-compute})
+
+\noindent \textbf{Q2}. Is the shallow-trained core pluggable across passes and scalable to deeper computation? (Sec.~\ref{sec:parameter-reuse})
+
+\noindent \textbf{Q3}. When do shallow rewards transfer? (Sec.~\ref{sec:transfer-conditions})
+
+\input{sec/experiment-floats-results}
+\subsection{Shallow versus Full-Depth Training}
+\label{sec:matched-compute}
+\subsubsection{Main Results}
+\label{sec:main-comparison}
+We first ask whether reward fine-tuning needs the full deployment depth. Full and Shallow start from the same pretrained model, receive equal training time, and are evaluated at depth $D$ (Table~\ref{tab:main-results}). This comparison measures how effectively each method uses its training budget at fixed deployment compute.
+
+Shallow significantly exceeds Full in the primary image and language comparisons (Table~\ref{tab:main-results}; B/32 results in Appendix Table~\ref{tab:supp-per-tag}). One-pass image training improves four-pass deployment on both Looped-DiT backbones, with gains in counting and spatial composition (Fig.~\ref{fig:showcase}). Both training seeds improve over Base; B/16's second seed meets the matching criterion against Full (Appendix Table~\ref{tab:supp-per-tag}). The advantage extends to Ouro, Dory, and Huginn; on Dory it spans five of seven tasks, including code generation and instruction following (Appendix Table~\ref{tab:supp-per-task}). These results show that shallow training can improve full-depth deployment across generation and reasoning tasks.
+
+Vision--language evaluation tests the breadth of this finding. Shallow scores higher on SenseNova's ChartQA and separately trained AI2D tasks, and on ChartQA and evaluation-only AI2D for the H800-trained LoopVL pair. Full leads on SenseNova's Geometry3K and the joint mean. These task-level differences connect vision--language performance to the shallow-competence analysis in Sec.~\ref{sec:transfer-conditions}.
+
+To determine whether the image gains extend beyond the optimized reward, we evaluate the same GenEval-trained checkpoints with six independent scorers (Table~\ref{tab:reward-generalization}). Shallow significantly exceeds Full on five for B/16, supporting transfer to compositional and image--text alignment evaluations. B/32 shows mixed rankings across these evaluators; the replication shows the same pattern (Appendix~\ref{sec:all-pairs}). The clearest cross-evaluator gains occur on B/16, where improvements span both compositional benchmarks and image--text alignment scores.
+
+\input{sec/experiment-floats-reuse}
+\subsubsection{Ablations}
+\label{sec:reward-ablations}
+To separate update count from training time, we extend Full to 400 updates and evaluate all methods under the same protocol (Table~\ref{tab:equal-updates}(a)). Shallow matches Full on GenEval for both backbones and leads on both independent benchmarks for B/16; Full uses more training compute.
+
+We examine whether the advantage holds across rewards. Across six rewards and two backbones, Shallow beats Base in all twelve comparisons and Full in ten (Table~\ref{tab:reward-depth}). Full leads on B/16 with HPSv2.1 and BLIP-VQA. With PickScore training, Shallow also matches Full on evaluation-only HPSv2.1 on both backbones (Fig.~\ref{fig:second-reward-dist}; Appendix~\ref{sec:supp-other-rewards}). The per-prompt distributions retain positive median gains over Base from one to eight passes on both scorers, showing that the improvements persist beyond the training depth.
+
+\FinalDepthPage
+\input{sec/experiment-float-competence}
+
+The one-to-four-pass gain is significant for each model; adjacent-step comparisons are reported (Appendix~\ref{sec:additional-results}). This improvement comes from reusing the updated core throughout the fixed-depth computation.
+
+\setcounter{subsection}{3}
+\subsection{When Does Shallow Training Work?}
+\label{sec:transfer-conditions}
+Having shown that reuse can improve deeper computation, we now ask when a shallow depth provides a useful learning signal. Table~\ref{tab:depth-contrast} varies training depth while keeping evaluation depth fixed. For Huginn, training at four passes falls below Base at deployment, sixteen passes exceeds Full, and eight passes gives an intermediate result. Training depth must therefore balance rollout cost with the usefulness of shallow responses.
+
+The sampled distributions in Fig.~\ref{fig:shallow-competence} illustrate this distinction. On the selected ChartQA questions, the shallow base already produces correct responses. Training increases their frequency, accompanied by better performance at deployment depth. On the selected Geometry3K questions, the initial shallow sample contains no correct responses. Some emerge after training, but deeper performance declines. These cases suggest that shallow training works best by reinforcing useful behavior already present in shallow rollouts, with repeated computation carrying these improvements from the training depth to the intended deployment depth.
+
+The depth controls and substitution tests probe complementary stages. Reward variation lets training favor useful shallow responses; shared weights then apply that update during later computation. Together, the controls motivate selecting a depth that balances rollout cost with informative outcomes, while measuring progress at the intended deployment depth.

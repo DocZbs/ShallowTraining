@@ -3,6 +3,21 @@
   const status = document.querySelector("#study-status");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const narrow = matchMedia("(max-width: 780px)");
+  const chapterLinks = Array.from(document.querySelectorAll(".study-menu a"));
+  const chapters = chapterLinks.map(link => document.getElementById(link.hash.slice(1)));
+  let activeChapter = 0;
+
+  function updateChapter() {
+    const readingLine = window.innerHeight * .35;
+    let selected = 0;
+    for (let index = 1; index < chapters.length; index++) {
+      if (chapters[index].getBoundingClientRect().top <= readingLine) selected = index;
+    }
+    if (selected === activeChapter) return;
+    chapterLinks[activeChapter].removeAttribute("aria-current");
+    chapterLinks[selected].setAttribute("aria-current", "location");
+    activeChapter = selected;
+  }
 
   function enableChoices(name, onSelect) {
     const group = document.querySelector(`[data-choices="${name}"]`);
@@ -83,6 +98,7 @@
 
   function updateScroll() {
     pendingFrame = 0;
+    updateChapter();
     if (!pinned || !travel) return;
     const distance = topInset - normalOffset - run.getBoundingClientRect().top;
     const fraction = Math.max(0, Math.min(1, distance / travel));
@@ -94,10 +110,11 @@
   }
 
   function scheduleScroll() {
-    if (pinned && !pendingFrame) pendingFrame = requestAnimationFrame(updateScroll);
+    if (!pendingFrame) pendingFrame = requestAnimationFrame(updateScroll);
   }
 
   function layoutDepth() {
+    updateChapter();
     const sticky = narrow.matches ? plate : stage;
     const inset = narrow.matches ? 12 : Math.max(12, Math.min(48, window.innerHeight * .05));
     pinned = !motion.matches && sticky.offsetHeight + inset + 12 < window.innerHeight;

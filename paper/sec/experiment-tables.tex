@@ -1,0 +1,231 @@
+\newcommand{\sig}{$^{*}$}
+
+\newcommand{\ExperimentMainTable}{%
+\begin{table*}[!t]
+\centering
+\caption{\textbf{Performance under matched training compute.} Scores at $D$; task accuracies are percentages. Bold marks the higher trained score. SenseNova uses a joint ChartQA--Geometry3K pair and a separate AI2D pair. LoopVL uses the ChartQA-trained H800 pair. AI2D is evaluation-only. B/16 cross-benchmark scores use the same GenEval-trained models at CFG 1; HPS and VQA are scaled by 100. Language task rows use the same checkpoints as their suite means; complete task scores appear in Appendix Table~\ref{tab:supp-per-task}.}
+\label{tab:main-results}\label{tab:reward-generalization}
+\label{tab:supp-per-task-image}
+\begingroup\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.10}
+\begin{tabularx}{\linewidth}{@{}llQQQQQ|Q@{}}
+\toprule
+\tablegray
+ & & \multicolumn{2}{c}{\tablehead{Depth}} & \multicolumn{2}{c}{\tablehead{Base}} & \multicolumn{2}{c}{\tablehead{Fine-tuned at $D$}}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+\tablegray
+\tablehead{Model} & \tablehead{Task} & \tablehead{$d_{\mathrm{s}}$} & \tablehead{$D$} & \tablehead{at $d_{\mathrm{s}}$} & \tablehead{at $D$} & \tablehead{Full} & \tablehead{Shallow}\\
+\midrule
+\tablegray
+\multicolumn{8}{@{}l}{\tablehead{Image generation}}\\
+Looped-DiT B/16 & GenEval & 1 & 4 & 76.0 & 80.1 & 81.0 & \textbf{83.6}\\
+ & DPG-Bench & 1 & 4 & 75.5 & 77.1 & 79.0 & \textbf{81.4}\\
+ & T2I-CoReBench & 1 & 4 & 38.4 & 41.9 & 43.5 & \textbf{45.8}\\
+ & PickScore & 1 & 4 & 22.5 & 23.1 & 23.0 & \textbf{23.2}\\
+ & HPSv2.1 & 1 & 4 & 27.8 & 29.7 & 29.3 & \textbf{30.1}\\
+ & VQAScore & 1 & 4 & 87.1 & 89.0 & 89.3 & \textbf{89.6}\\
+ & Qwen3-VL & 1 & 4 & 89.8 & 92.4 & 92.8 & \textbf{94.5}\\
+\midrule
+\tablegray
+\multicolumn{8}{@{}l}{\tablehead{Language}}\\
+Ouro-1.4B & Seven-task mean & 2 & 4 & 59.6 & 69.5 & 75.6 & \textbf{76.8}\\
+ & MATH-500 & 2 & 4 & 68.2 & 75.6 & 84.8 & \textbf{87.8}\\
+ & IFEval & 2 & 4 & 22.2 & 31.8 & 37.0 & \textbf{42.6}\\
+\midrule
+Dory-4B & Seven-task mean & 1 & 2 & 78.1 & 81.5 & 90.4 & \textbf{91.7}\\
+ & MATH-500 & 1 & 2 & 80.4 & 84.4 & 92.8 & \textbf{94.0}\\
+ & MBPP & 1 & 2 & 74.2 & 77.4 & 83.4 & \textbf{87.8}\\
+ & IFEval & 1 & 2 & 62.4 & 61.4 & 83.8 & \textbf{87.0}\\
+\midrule
+Huginn-3.5B & Five-task mean & 16 & 32 & 20.8 & 21.1 & 31.7 & \textbf{35.3}\\
+\midrule
+\tablegray
+\multicolumn{8}{@{}l}{\tablehead{Vision--language}}\\
+SenseNova-9B & ChartQA & 1 & 2 & 44.5 & 76.3 & 87.2 & \textbf{88.7}\\
+ & Geometry3K & 1 & 2 & 0.5 & 62.7 & \textbf{68.7} & 64.0\\
+ & Joint mean & 1 & 2 & 22.5 & 69.5 & \textbf{77.9} & 76.3\\
+ & AI2D & 1 & 2 & 39.2 & 83.6 & 83.4 & \textbf{85.5}\\
+\midrule
+LoopVL-1B & ChartQA & H2L2 & H2L3 & 65.7 & 76.3 & 76.3 & \textbf{77.3}\\
+ & AI2D & H2L2 & H2L3 & 63.5 & 75.2 & 72.5 & \textbf{75.5}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{table*}}
+
+\newcommand{\ExperimentWeakBaseTable}{%
+\setlength{\heavyrulewidth}{0.6pt}
+\setlength{\lightrulewidth}{0.3pt}
+\centering
+\captionof{table}{\textbf{Varying shallow training depth.} $\kappa(d_{\mathrm{s}})$ is the base score at $d_{\mathrm{s}}$ relative to $D$. Scores at $D$; bold: the higher trained score.}
+\label{tab:depth-contrast}
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabularx}{\linewidth}{@{}cQQQ|Q@{}}
+\toprule
+\tablegray
+\tablehead{$d_{\mathrm{s}}$} & \tablehead{$\kappa(d_{\mathrm{s}})$} & \tablehead{Base} & \tablehead{Full} & \tablehead{Shallow}\\
+\midrule
+\tablegray
+\multicolumn{5}{@{}l}{\tablehead{\textbf{Ouro-1.4B}, $D=4$}}\\
+1 & 21.6\% & 69.5 & \textbf{75.6} & 75.0\\
+2 & 85.7\% & 69.5 & 75.6 & \textbf{76.8}\\
+\midrule
+\tablegray
+\multicolumn{5}{@{}l}{\tablehead{\textbf{Huginn-3.5B}, $D=32$}}\\
+4 & 11.8\% & 21.1 & \textbf{31.7} & 13.7\\
+$8$ & 38.4\% & 21.1 & \textbf{31.7} & 30.2\\
+16 & 98.6\% & 21.1 & 31.7 & \textbf{35.3}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+}
+
+\newcommand{\ExperimentCombinedTable}{%
+\begin{table}[!t]
+\centering
+\caption{\textbf{Optimization and dense-reward ablations.} $D=4$, CFG 1; B/16 unless labeled B/32. (a) Equal-update control. (b) VQAScore reruns at matched time, final checkpoints. HPS, VQA, Qwen3-VL, and BLIP-VQA are scaled by 100. Bold marks the best trained score within each comparison.}
+\label{tab:equal-updates}\label{tab:reward-controls}\label{tab:reward-replications}
+\label{tab:dense-independent}\label{tab:dense-ablation}\label{tab:dense-depth}\label{tab:dense-retraining}
+\begingroup\small
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}
+\raggedright\textbf{(a) Equal-update control}\par\vspace{3pt}
+\begin{minipage}[t]{\linewidth}
+\begin{tabularx}{\linewidth}{@{}lQQ|Q@{}}
+\toprule\tablegray
+\multicolumn{4}{@{}l}{\tablehead{GenEval training: 400 updates}}\\
+\tablegray
+\tablehead{Evaluator} & \tablehead{Base} & \tablehead{Full} & \tablehead{Shallow}\\
+\midrule
+GenEval & 80.13 & 82.79 & \textbf{83.60}\\
+DPG-Bench & 77.05 & 79.94 & \textbf{81.39}\\
+T2I-CoReBench & 42.29 & 44.28 & \textbf{46.21}\\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\vspace{6pt}
+\textbf{(b) Dense-reward ablation}\par\vspace{3pt}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr|r@{}}
+\toprule\tablegray
+\tablehead{Metric} & \tablehead{Base} & \tablehead{Dense-shared} & \tablehead{Dense-own} & \tablehead{Shallow}\\
+\midrule
+VQA & 65.46 & 67.54 & 66.33 & \textbf{69.15}\\
+PickScore & 20.55 & 20.69 & 20.51 & \textbf{20.90}\\
+HPS & 25.51 & 25.96 & 25.24 & \textbf{27.47}\\
+GenEval & 80.13 & \textbf{80.61} & 79.11 & 79.89\\
+CoReBench & 42.29 & 44.75 & 43.30 & \textbf{45.26}\\
+Qwen3-VL & 92.19 & \textbf{92.85} & 92.14 & 92.37\\
+BLIP-VQA & 29.16 & 30.71 & 29.85 & \textbf{31.90}\\
+\bottomrule
+\end{tabular*}
+\endgroup
+\end{table}}
+
+\newcommand{\AppendixCompleteControls}{%
+\begin{table*}[!t]
+\centering
+\caption{\textbf{Complete cross-benchmark and equal-update results.} Looped-DiT at $D=4$, CFG 1. GenEval-trained models in both panels. Matched time except (b), which fixes 400 updates. HPS = HPSv2.1, VQA = VQAScore (both $\times100$). Bold: best trained score. Protocols: Appendix~\ref{sec:detailed-protocol}.}
+\label{tab:reward-generalization-complete}
+\label{tab:equal-updates-complete}
+\label{tab:dense-ablation-complete}\label{tab:dense-depth-complete}
+\label{tab:reward-controls-complete}\label{tab:reward-replications-complete}\label{tab:dense-retraining-complete}
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.04}
+\raggedright\noindent\textbf{(a) Generalization beyond the training reward}\par\vspace{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr|r@{\hspace{10pt}}rr|r@{}}
+\toprule
+\tablegray
+ & \multicolumn{3}{c}{\tablehead{B/16}} & \multicolumn{3}{c}{\tablehead{B/32}}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+\tablegray
+\tablehead{Evaluator} & \tablehead{Base} & \tablehead{Full} & \tablehead{Shallow} & \tablehead{Base} & \tablehead{Full} & \tablehead{Shallow}\\
+\midrule
+DPG-Bench & 77.1 & 79.0 & \textbf{81.4} & 79.5 & \textbf{79.9} & 79.5\\
+T2I-CoReBench & 41.9 & 43.5 & \textbf{45.8} & 37.1 & 37.1 & \textbf{38.0}\\
+PickScore & 23.1 & 23.0 & \textbf{23.2} & 22.5 & \textbf{22.7} & \textbf{22.7}\\
+HPS & 29.7 & 29.3 & \textbf{30.1} & 28.1 & \textbf{28.7} & 28.3\\
+VQA & 89.0 & 89.3 & \textbf{89.6} & 86.5 & \textbf{87.4} & 87.0\\
+Qwen3-VL & 92.4 & 92.8 & \textbf{94.5} & 92.4 & \textbf{93.9} & 93.7\\
+\bottomrule
+\end{tabular*}
+\par\vspace{4pt}
+\begin{minipage}[t]{\textwidth}
+\raggedright\textbf{(b) Update-controlled ablation}\par\vspace{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+\tablegray
+\tablehead{Model} & \tablehead{Method} & \tablehead{GenEval} & \tablehead{DPG} & \tablehead{CoRe}\\
+\midrule
+
+B/16 & Base & 80.13 & 77.05 & 42.29\\
+ & Full & 82.79 & 79.94 & 44.28\\
+ & \textbf{Shallow} & \textbf{83.60} & \textbf{81.39} & \textbf{46.21}\\
+\midrule
+B/32 & Base & 76.08 & 79.54 & 36.49\\
+ & Full & 80.27 & \textbf{80.38} & \textbf{37.59}\\
+ & \textbf{Shallow} & \textbf{81.44} & 79.49 & 37.34\\
+
+\bottomrule
+\end{tabular*}
+
+\end{minipage}
+
+\endgroup
+\end{table*}}
+
+\newcommand{\ExperimentReuseTable}{%
+\begin{table}[!t]
+\vspace{5pt}
+\centering
+\caption{\textbf{Reusing the trained core across passes.} $D=4$, one training seed. (a) First-two versus last-two reuse; (b) single-position reuse; (c) prefix reuse. Compare scores within each panel; bold marks the best.}
+\label{tab:parameter-reuse}
+\begingroup\small
+\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\tablegray
+\multicolumn{5}{l}{\tablehead{(a) First vs. Later Ablation (two passes each)}}\\
+\tablegray
+\tablehead{Model} & \tablehead{Base} & \tablehead{First two} & \tablehead{Last two} & \tablehead{All}\\
+\midrule
+B/16 & 80.1 & 81.3 & 82.2 & \textbf{83.6}\\
+B/32 & 75.6 & 79.5 & 78.6 & \textbf{81.1}\\
+Ouro-1.4B & 69.7 & 72.9 & 74.2 & \textbf{75.1}\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{(b) Pluggability}\par\vspace{2pt}
+\setlength{\tabcolsep}{1pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule\tablegray
+\tablehead{Pass} & \tablehead{B/16} & \tablehead{B/32} & \tablehead{Ouro}\\
+\midrule
+Base & 80.1 & 76.1 & 69.7\\
+1 & 81.1 & \textbf{78.8} & 72.0\\
+2 & 81.2 & 77.1 & 71.3\\
+3 & 81.0 & 77.0 & 71.6\\
+4 & \textbf{81.7} & 77.7 & \textbf{73.1}\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{(c) Depth scalability}\par\vspace{2pt}
+\setlength{\tabcolsep}{1pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule\tablegray
+\tablehead{Passes} & \tablehead{B/16} & \tablehead{B/32} & \tablehead{Ouro}\\
+\midrule
+Base & 80.1 & 76.1 & 69.7\\
+1 & 81.1 & 78.8 & 72.0\\
+1--2 & 81.3 & 79.3 & 72.9\\
+1--3 & 82.3 & 80.4 & 73.4\\
+1--4 & \textbf{83.6} & \textbf{81.4} & \textbf{75.1}\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\endgroup
+\end{table}}

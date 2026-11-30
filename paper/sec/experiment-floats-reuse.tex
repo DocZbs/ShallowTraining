@@ -1,0 +1,57 @@
+\ExperimentReuseTable
+
+\begin{figure}[!t]
+\vspace{5pt}
+\centering
+\includegraphics[width=\columnwidth]{fig/vis_reuse_depth.pdf}
+\caption{\textbf{Shallow training changes deeper predictions.} Prediction differences from Base on identical noisy inputs after one-pass (left) or eight-pass (right) training. Columns show evaluation depths 1, 4, and 8; brighter regions indicate larger changes.}
+\label{fig:reuse-depth}
+\end{figure}
+
+\newcommand{\FinalDepthPage}{%
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/depth_grid.pdf}
+\caption{\textbf{Performance across evaluation depths.} Matched training time; CFG 1 for images. (a,b) GenEval, averaged over two seeds. (c,d) VQAScore after VQAScore training. (e--h) PickScore and independent HPSv2.1 after PickScore training. (i,j) Independent PickScore on B/32 and HPSv2.1 on B/16 after VQAScore training. (k,l) Task accuracy; Shallow uses $d_{\mathrm{s}}=2$ for Ouro and $16$ for Huginn.}
+\label{fig:depth-front}
+
+\end{figure*}
+\begin{table}[t]\centering\small
+\ExperimentWeakBaseTable\end{table}\begin{table}[t]
+\par\vspace{2pt}
+\centering\small
+\captionof{table}{\textbf{Huginn across response budgets.} $D=32$, greedy decoding, batch 4, 1,000 questions. Accuracy (\%) and mean output tokens; bold marks higher trained accuracy.}
+\label{tab:huginn-budget-main}
+\setlength{\tabcolsep}{1.3pt}
+\begin{tabularx}{\linewidth}{@{}lQQ|Q@{\hspace{10pt}}QQ|Q@{}}
+\toprule
+\tablegray
+\tablehead{Cap} & \multicolumn{3}{c}{\tablehead{Accuracy}} & \multicolumn{3}{c}{\tablehead{Mean tokens}}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\tablegray
+ & \tablehead{Base} & \tablehead{Full} & \tablehead{Shallow} & \tablehead{Base} & \tablehead{Full} & \tablehead{Shallow}\\
+\midrule
+1,024 & 21.8 & 32.1 & \textbf{35.5} & 103 & 207 & 320\\
+2,048 & 21.8 & 32.0 & \textbf{35.6} & 127 & 256 & 485\\
+4,096 & 22.4 & 31.1 & \textbf{35.7} & 193 & 364 & 775\\
+\bottomrule
+\end{tabularx}
+\end{table}
+To test whether rewards at multiple depths improve on shallow-only training, we compare two dense variants (Table~\ref{tab:dense-ablation}(b)). Both average reward-based objectives across four depths and share recurrent weights. Dense-shared branches at the final denoising step; Dense-own uses separate trajectories from the same noise. Under matched training time, Shallow leads on VQAScore and four independent metrics; Dense-shared leads on GenEval and Qwen3-VL. Thus, supervising every depth offers no consistent advantage over concentrating the reward-training budget at a shallow depth.
+
+With the models fixed, larger response caps preserve Shallow's competitiveness on Ouro and Dory and its lead on Huginn (Table~\ref{tab:huginn-budget-main}). This control varies the response cap, not the trained model. Shallow uses 22--24\% fewer output tokens than Full on Dory and about 10\% fewer on Ouro (Table~\ref{tab:response-efficiency}); Huginn's gains accompany longer responses.
+
+\subsection{Reusing the Trained Core}
+\label{sec:parameter-reuse}
+We ask whether gains persist beyond the training depth, evaluating the same trained models at different inference depths without further training (Fig.~\ref{fig:depth-front}). On GenEval, two passes suffice to reach the four-pass Base score. At eight passes, Shallow has a higher mean than Full on B/16, while their means are level on B/32.
+
+We next fix the trained model and evaluation depth, varying only which passes use the trained core. Three complementary ablations examine whether gains arise in early or later passes, whether the core remains effective at different positions, and whether its benefits grow with repeated use.
+
+\emph{First versus later reuse.} At $D=4$, we insert the one-pass-trained core into either the first two or the last two passes, holding all other parameters fixed. Last-two reuse improves over Base on all three models, showing that the update also benefits later computation (Table~\ref{tab:parameter-reuse}(a)). All-pass reuse scores highest; early--late differences are nonsignificant after correction.
+
+\emph{Pluggability.} All single-position substitutions score above Base on both image backbones and Ouro, with no consistently best position (Table~\ref{tab:parameter-reuse}(b)). The core remains useful beyond its training position, while all-pass reuse significantly outperforms every single placement.
+
+\emph{Scaling reuse.} With inference depth fixed, extending the trained prefix from one to four passes increases scores monotonically on all three models (Table~\ref{tab:parameter-reuse}(c)).
+
+\par
+}
