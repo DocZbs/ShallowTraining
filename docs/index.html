@@ -14,7 +14,7 @@
     <meta property="og:description" content="Scaling Reward Fine-Tuning Across Depths in Looped Models" />
     <meta property="og:image" content="https://doczbs.github.io/ShallowTraining/media/poster.jpg" />
     <title>Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models</title>
-    <link rel="stylesheet" href="style.css?v=27" />
+    <link rel="stylesheet" href="style.css?v=29" />
     <link
       rel="preload"
       href="fonts/barlow-condensed-bold.ttf"
@@ -168,498 +168,140 @@
             <a href="figures/figure-2.webp" aria-label="Open full GenEval figure">Fig. 2 ↗</a>
           </div>
         </div>
-        <p class="sample-context" id="sample-key">Each group shows Base, Full and Shallow at four passes. A check marks a GenEval pass.</p>
+        <p class="sample-context" id="sample-key">Selected Shallow generations at four inference passes.</p>
         <div class="sample-wall" id="sample-rail">
-          <div class="sample-rail" tabindex="0" role="region" aria-label="GenEval comparisons, row 1" aria-describedby="sample-key">
+          <div class="sample-rail" tabindex="0" role="region" aria-label="GenEval samples, row 1" aria-describedby="sample-key">
             <ul class="sample-track">
               <li>
                 <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/three-birds-base.webp" width="320" height="320" loading="lazy" decoding="async" alt="three birds — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/three-birds-full.webp" width="320" height="320" loading="lazy" decoding="async" alt="three birds — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/three-birds-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="three birds — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
+                  <img src="figures/examples/three-birds-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="three birds" />
                   <figcaption class="sample-prompt">“three birds”</figcaption>
                 </figure>
               </li>
               <li>
                 <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/a-cat-below-a-backpack-base.webp" width="256" height="256" loading="lazy" decoding="async" alt="a cat below a backpack — Base, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/a-cat-below-a-backpack-full.webp" width="256" height="256" loading="lazy" decoding="async" alt="a cat below a backpack — Full, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/a-cat-below-a-backpack-shallow.webp" width="256" height="256" loading="lazy" decoding="async" alt="a cat below a backpack — Shallow, GenEval fail" />
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“a cat below a backpack”</figcaption>
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/bowl-and-pizza-base.webp" width="320" height="320" loading="lazy" decoding="async" alt="a bowl and a pizza — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/bowl-and-pizza-full.webp" width="320" height="320" loading="lazy" decoding="async" alt="a bowl and a pizza — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/bowl-and-pizza-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="a bowl and a pizza — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“a bowl and a pizza”</figcaption>
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/an-orange-cow-base.webp" width="320" height="320" loading="lazy" decoding="async" alt="an orange cow — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/an-orange-cow-full.webp" width="320" height="320" loading="lazy" decoding="async" alt="an orange cow — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/an-orange-cow-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="an orange cow — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“an orange cow”</figcaption>
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/three-baseball-bats-base.webp" width="320" height="320" loading="lazy" decoding="async" alt="three baseball bats — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/three-baseball-bats-full.webp" width="320" height="320" loading="lazy" decoding="async" alt="three baseball bats — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/three-baseball-bats-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="three baseball bats — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“three baseball bats”</figcaption>
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/a-tennis-racket-and-a-bird-base.webp" width="256" height="256" loading="lazy" decoding="async" alt="a tennis racket and a bird — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/a-tennis-racket-and-a-bird-full.webp" width="256" height="256" loading="lazy" decoding="async" alt="a tennis racket and a bird — Full, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/a-tennis-racket-and-a-bird-shallow.webp" width="256" height="256" loading="lazy" decoding="async" alt="a tennis racket and a bird — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“a tennis racket and a bird”</figcaption>
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/a-white-boat-and-an-orange-hot-dog-base.webp" width="256" height="256" loading="lazy" decoding="async" alt="a white boat and an orange hot dog — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/a-white-boat-and-an-orange-hot-dog-full.webp" width="256" height="256" loading="lazy" decoding="async" alt="a white boat and an orange hot dog — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/a-white-boat-and-an-orange-hot-dog-shallow.webp" width="256" height="256" loading="lazy" decoding="async" alt="a white boat and an orange hot dog — Shallow, GenEval fail" />
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“a white boat and an orange hot dog”</figcaption>
-                </figure>
-              </li>
-            </ul>
-          </div>
-          <div class="sample-rail" tabindex="0" role="region" aria-label="GenEval comparisons, row 2" aria-describedby="sample-key">
-            <ul class="sample-track">
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/toothbrush-pizza-base.webp" width="320" height="320" loading="lazy" decoding="async" alt="a toothbrush below a pizza — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/toothbrush-pizza-full.webp" width="320" height="320" loading="lazy" decoding="async" alt="a toothbrush below a pizza — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/toothbrush-pizza-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="a toothbrush below a pizza — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“a toothbrush below a pizza”</figcaption>
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/two-trucks-base.webp" width="320" height="320" loading="lazy" decoding="async" alt="two trucks — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/two-trucks-full.webp" width="320" height="320" loading="lazy" decoding="async" alt="two trucks — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/two-trucks-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="two trucks — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“two trucks”</figcaption>
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/a-broccoli-and-a-vase-base.webp" width="256" height="256" loading="lazy" decoding="async" alt="a broccoli and a vase — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/a-broccoli-and-a-vase-full.webp" width="256" height="256" loading="lazy" decoding="async" alt="a broccoli and a vase — Full, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/a-broccoli-and-a-vase-shallow.webp" width="256" height="256" loading="lazy" decoding="async" alt="a broccoli and a vase — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“a broccoli and a vase”</figcaption>
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/a-purple-computer-keyboard-and-a-blue-scissors-base.webp" width="256" height="256" loading="lazy" decoding="async" alt="a purple computer keyboard and a blue scissors — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/a-purple-computer-keyboard-and-a-blue-scissors-full.webp" width="256" height="256" loading="lazy" decoding="async" alt="a purple computer keyboard and a blue scissors — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/a-purple-computer-keyboard-and-a-blue-scissors-shallow.webp" width="256" height="256" loading="lazy" decoding="async" alt="a purple computer keyboard and a blue scissors — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“a purple computer keyboard and a blue scissors”</figcaption>
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/three-refrigerators-base.webp" width="320" height="320" loading="lazy" decoding="async" alt="three refrigerators — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/three-refrigerators-full.webp" width="320" height="320" loading="lazy" decoding="async" alt="three refrigerators — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/three-refrigerators-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="three refrigerators — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“three refrigerators”</figcaption>
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/tv-base.webp" width="320" height="320" loading="lazy" decoding="async" alt="a tv — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/tv-full.webp" width="320" height="320" loading="lazy" decoding="async" alt="a tv — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/tv-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="a tv — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“a tv”</figcaption>
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/three-sports-balls-base.webp" width="256" height="256" loading="lazy" decoding="async" alt="three sports balls — Base, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/three-sports-balls-full.webp" width="256" height="256" loading="lazy" decoding="async" alt="three sports balls — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/three-sports-balls-shallow.webp" width="256" height="256" loading="lazy" decoding="async" alt="three sports balls — Shallow, GenEval fail" />
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“three sports balls”</figcaption>
-                </figure>
-              </li>
-            </ul>
-          </div>
-          <div class="sample-rail" tabindex="0" role="region" aria-label="GenEval comparisons, row 3" aria-describedby="sample-key">
-            <ul class="sample-track">
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/four-dogs-base.webp" width="320" height="320" loading="lazy" decoding="async" alt="four dogs — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/four-dogs-full.webp" width="320" height="320" loading="lazy" decoding="async" alt="four dogs — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/four-dogs-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="four dogs — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“four dogs”</figcaption>
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/phone-right-of-chair-base.webp" width="320" height="320" loading="lazy" decoding="async" alt="a cell phone right of a chair — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/phone-right-of-chair-full.webp" width="320" height="320" loading="lazy" decoding="async" alt="a cell phone right of a chair — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/phone-right-of-chair-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="a cell phone right of a chair — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“a cell phone right of a chair”</figcaption>
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/a-baseball-bat-and-a-giraffe-base.webp" width="256" height="256" loading="lazy" decoding="async" alt="a baseball bat and a giraffe — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/a-baseball-bat-and-a-giraffe-full.webp" width="256" height="256" loading="lazy" decoding="async" alt="a baseball bat and a giraffe — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/a-baseball-bat-and-a-giraffe-shallow.webp" width="256" height="256" loading="lazy" decoding="async" alt="a baseball bat and a giraffe — Shallow, GenEval fail" />
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“a baseball bat and a giraffe”</figcaption>
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/tennis-rackets-base.webp" width="320" height="320" loading="lazy" decoding="async" alt="three tennis rackets — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/tennis-rackets-full.webp" width="320" height="320" loading="lazy" decoding="async" alt="three tennis rackets — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/tennis-rackets-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="three tennis rackets — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“three tennis rackets”</figcaption>
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/a-vase-above-a-fire-hydrant-base.webp" width="256" height="256" loading="lazy" decoding="async" alt="a vase above a fire hydrant — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/a-vase-above-a-fire-hydrant-full.webp" width="256" height="256" loading="lazy" decoding="async" alt="a vase above a fire hydrant — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/a-vase-above-a-fire-hydrant-shallow.webp" width="256" height="256" loading="lazy" decoding="async" alt="a vase above a fire hydrant — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“a vase above a fire hydrant”</figcaption>
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/ball-and-cow-base.webp" width="320" height="320" loading="lazy" decoding="async" alt="a sports ball and a cow — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/ball-and-cow-full.webp" width="320" height="320" loading="lazy" decoding="async" alt="a sports ball and a cow — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/ball-and-cow-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="a sports ball and a cow — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“a sports ball and a cow”</figcaption>
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/a-red-car-and-an-orange-potted-plant-base.webp" width="320" height="320" loading="lazy" decoding="async" alt="a red car and an orange potted plant — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/a-red-car-and-an-orange-potted-plant-full.webp" width="320" height="320" loading="lazy" decoding="async" alt="a red car and an orange potted plant — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/a-red-car-and-an-orange-potted-plant-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="a red car and an orange potted plant — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“a red car and an orange potted plant”</figcaption>
-                </figure>
-              </li>
-            </ul>
-          </div>
-          <div class="sample-rail" tabindex="0" role="region" aria-label="GenEval comparisons, row 4" aria-describedby="sample-key">
-            <ul class="sample-track">
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/apples-base.webp" width="320" height="320" loading="lazy" decoding="async" alt="three apples — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/apples-full.webp" width="320" height="320" loading="lazy" decoding="async" alt="three apples — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/apples-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="three apples — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“three apples”</figcaption>
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/two-snowboards-base.webp" width="256" height="256" loading="lazy" decoding="async" alt="two snowboards — Base, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/two-snowboards-full.webp" width="256" height="256" loading="lazy" decoding="async" alt="two snowboards — Full, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/two-snowboards-shallow.webp" width="256" height="256" loading="lazy" decoding="async" alt="two snowboards — Shallow, GenEval fail" />
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“two snowboards”</figcaption>
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/toothbrush-and-toilet-base.webp" width="320" height="320" loading="lazy" decoding="async" alt="a toothbrush and a toilet — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/toothbrush-and-toilet-full.webp" width="320" height="320" loading="lazy" decoding="async" alt="a toothbrush and a toilet — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/toothbrush-and-toilet-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="a toothbrush and a toilet — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“a toothbrush and a toilet”</figcaption>
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/mouse-left-of-bench-base.webp" width="320" height="320" loading="lazy" decoding="async" alt="a computer mouse left of a bench — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/mouse-left-of-bench-full.webp" width="320" height="320" loading="lazy" decoding="async" alt="a computer mouse left of a bench — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/mouse-left-of-bench-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="a computer mouse left of a bench — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
+                  <img src="figures/examples/mouse-left-of-bench-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="a computer mouse left of a bench" />
                   <figcaption class="sample-prompt">“a computer mouse left of a bench”</figcaption>
                 </figure>
               </li>
               <li>
                 <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/hot-dogs-base.webp" width="320" height="320" loading="lazy" decoding="async" alt="four hot dogs — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/hot-dogs-full.webp" width="320" height="320" loading="lazy" decoding="async" alt="four hot dogs — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/hot-dogs-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="four hot dogs — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“four hot dogs”</figcaption>
+                  <img src="figures/examples/an-orange-laptop-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="an orange laptop" />
+                  <figcaption class="sample-prompt">“an orange laptop”</figcaption>
                 </figure>
               </li>
               <li>
                 <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/cell-phones-base.webp" width="320" height="320" loading="lazy" decoding="async" alt="three cell phones — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/cell-phones-full.webp" width="320" height="320" loading="lazy" decoding="async" alt="three cell phones — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/cell-phones-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="three cell phones — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
+                  <img src="figures/examples/three-refrigerators-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="three refrigerators" />
+                  <figcaption class="sample-prompt">“three refrigerators”</figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure>
+                  <img src="figures/examples/hot-dogs-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="four hot dogs" />
+                  <figcaption class="sample-prompt">“four hot dogs”</figcaption>
+                </figure>
+              </li>
+            </ul>
+          </div>
+          <div class="sample-rail" tabindex="0" role="region" aria-label="GenEval samples, row 2" aria-describedby="sample-key">
+            <ul class="sample-track">
+              <li>
+                <figure>
+                  <img src="figures/examples/three-zebras-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="three zebras" />
+                  <figcaption class="sample-prompt">“three zebras”</figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure>
+                  <img src="figures/examples/two-trucks-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="two trucks" />
+                  <figcaption class="sample-prompt">“two trucks”</figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure>
+                  <img src="figures/examples/a-broccoli-and-a-vase-shallow.webp" width="256" height="256" loading="lazy" decoding="async" alt="a broccoli and a vase" />
+                  <figcaption class="sample-prompt">“a broccoli and a vase”</figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure>
+                  <img src="figures/examples/cell-phones-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="three cell phones" />
                   <figcaption class="sample-prompt">“three cell phones”</figcaption>
                 </figure>
               </li>
               <li>
                 <figure>
-                  <div class="sample-triptych">
-                    <div class="sample-output">
-                      <img src="figures/examples/four-sinks-base.webp" width="320" height="320" loading="lazy" decoding="async" alt="four sinks — Base, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/four-sinks-full.webp" width="320" height="320" loading="lazy" decoding="async" alt="four sinks — Full, GenEval fail" />
-                    </div>
-                    <div class="sample-output">
-                      <img src="figures/examples/four-sinks-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="four sinks — Shallow, GenEval pass" />
-                      <span class="sample-pass" aria-hidden="true">✓</span>
-                    </div>
-                  </div>
-                  <figcaption class="sample-prompt">“four sinks”</figcaption>
+                  <img src="figures/examples/toothbrush-pizza-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="a toothbrush below a pizza" />
+                  <figcaption class="sample-prompt">“a toothbrush below a pizza”</figcaption>
+                </figure>
+              </li>
+            </ul>
+          </div>
+          <div class="sample-rail" tabindex="0" role="region" aria-label="GenEval samples, row 3" aria-describedby="sample-key">
+            <ul class="sample-track">
+              <li>
+                <figure>
+                  <img src="figures/examples/four-dogs-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="four dogs" />
+                  <figcaption class="sample-prompt">“four dogs”</figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure>
+                  <img src="figures/examples/tennis-rackets-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="three tennis rackets" />
+                  <figcaption class="sample-prompt">“three tennis rackets”</figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure>
+                  <img src="figures/examples/a-yellow-stop-sign-and-a-blue-potted-plant-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="a yellow stop sign and a blue potted plant" />
+                  <figcaption class="sample-prompt">“a yellow stop sign and a blue potted plant”</figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure>
+                  <img src="figures/examples/apples-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="three apples" />
+                  <figcaption class="sample-prompt">“three apples”</figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure>
+                  <img src="figures/examples/bowl-and-pizza-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="a bowl and a pizza" />
+                  <figcaption class="sample-prompt">“a bowl and a pizza”</figcaption>
+                </figure>
+              </li>
+            </ul>
+          </div>
+          <div class="sample-rail" tabindex="0" role="region" aria-label="GenEval samples, row 4" aria-describedby="sample-key">
+            <ul class="sample-track">
+              <li>
+                <figure>
+                  <img src="figures/examples/four-giraffes-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="four giraffes" />
+                  <figcaption class="sample-prompt">“four giraffes”</figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure>
+                  <img src="figures/examples/three-baseball-bats-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="three baseball bats" />
+                  <figcaption class="sample-prompt">“three baseball bats”</figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure>
+                  <img src="figures/examples/a-red-cell-phone-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="a red cell phone" />
+                  <figcaption class="sample-prompt">“a red cell phone”</figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure>
+                  <img src="figures/examples/ball-and-cow-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="a sports ball and a cow" />
+                  <figcaption class="sample-prompt">“a sports ball and a cow”</figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure>
+                  <img src="figures/examples/toothbrush-and-toilet-shallow.webp" width="320" height="320" loading="lazy" decoding="async" alt="a toothbrush and a toilet" />
+                  <figcaption class="sample-prompt">“a toothbrush and a toilet”</figcaption>
                 </figure>
               </li>
             </ul>
