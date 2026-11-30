@@ -231,6 +231,11 @@ In Table~\ref{tab:reward-generalization}, PickScore, HPSv2.1, and VQAScore evalu
 
 Table~\ref{tab:language-eval-protocol} summarizes language and chart/geometry evaluation. Each question receives one answer; suite scores are unweighted means over tasks. Task verifiers score the returned text, including responses that reach the token cap; truncation is recorded separately.
 
+\paragraph{Response-density estimation.}
+Fig.~\ref{fig:shallow-competence} uses three ChartQA and three Geometry3K questions, with 32 responses per question, checkpoint, and depth, with paired seeds, temperature 0.6, top-$p=1$, and a 1,024-token cap. Original task verifiers score every response, including truncations. Chunk-averaged MiniLM-L6 embeddings are projected by a task-specific principal component analysis (PCA) fit jointly across checkpoints and depths without correctness labels. The first two components together explain 58\% of the variance on ChartQA and 38\% on Geometry3K. Kernel densities use a shared pooled Scott bandwidth and height scale within each task; correct-response kernels are normalized by all 96 samples. Color intensity uses a common square-root scale.
+
+At one pass, Geometry3K truncations fall from 84/96 before training to 6/96 after training, and ChartQA truncations fall from 38/96 to 0/96. At two passes the corresponding counts are 20 to 16 and 3 to 0.
+
 \paragraph{Statistics.}
 We use paired 95\% bootstrap intervals at deployment depth, clustering GenEval images by prompt and stratifying language suites by task. They quantify evaluation-item uncertainty, not training-seed variability. Transfer and superiority require the Shallow-minus-Base and Shallow-minus-Full lower bounds, respectively, to exceed zero. Matching requires the latter to exceed $-\varepsilon$. We set $\varepsilon$ to one percentage point for accuracy; for other rewards, it is 10\% of the Full-minus-Base point gain if its interval is above zero, otherwise zero. For PickScore, the margin is 10\% of the absolute Full-minus-Base gain. Intervals excluding zero indicate significant differences.
 
@@ -300,7 +305,7 @@ AI2D & 63.5 & 75.2 & 72.5 & \textbf{75.5}\rlap{\sig} & $\checkmark$\\
 \end{minipage}
 \end{table*}
 
-\begin{table*}[!tp]
+\begin{table*}[!t]
 \captionsetup{font=small,skip=6pt}
 \setlength{\heavyrulewidth}{0.6pt}
 \setlength{\lightrulewidth}{0.3pt}
@@ -368,6 +373,8 @@ Shallow, $d_{\mathrm{s}}=16$ & 45.5 & 26.0 & \textbf{21.5} & \textbf{35.0} & 48.
 \end{tabular*}
 \end{table*}
 
+\AppendixCompleteControls
+
 \paragraph{Second training seed.}
 \label{sec:seed2-reruns}
 
@@ -390,7 +397,6 @@ PickScore meets the matching criterion on both backbones and scorers, including 
 \paragraph{Dense reward at every pass.}
 Shallow and both dense variants use the same B/16 Base, training prompts, VQAScore reward, seed, learning rate ($3\times10^{-5}$), GPU-time budget, and evaluation protocol. Both dense variants normalize rewards within each prompt and depth and average the four NFT objectives. Dense-shared branches from one four-pass trajectory at the final Euler step, so its shallower exits are off-policy. Dense-own starts each depth from the same noise and runs a separate on-policy trajectory. Caption scores use four images per caption on 400 held-out captions. Table~\ref{tab:dense-ablation}(b) uses the final checkpoints from these new runs, whereas Table~\ref{tab:reward-depth} selects the VQAScore models by probe score.
 
-\AppendixCompleteControls
 
 \input{sec/additional-controls}
 
@@ -454,22 +460,30 @@ The same fresh-generation control for Ouro uses the final two-pass Shallow check
 \end{table}
 
 \paragraph{Huginn across response budgets.}
-The Huginn control uses the same checkpoints and 1,000 questions as Table~\ref{tab:huginn-budget-main}, with greedy decoding at $D=32$, four A100 workers, and batches of four. This is a separate evaluation cohort from the A800, batch-32 depth control. The 4k control extends the rotary-position lookup without changing its frequencies or existing positions.
+Table~\ref{tab:huginn-budgets} varies the cap on the same checkpoints and 1,000 questions as Table~\ref{tab:huginn-budget-main}, with greedy decoding at $D=32$, four A100 workers, and batches of four. This is a separate evaluation cohort from the A800, batch-32 depth control. The 4k control extends the rotary-position lookup without changing its frequencies or existing positions.
 
-\smallskip
-\noindent\begin{minipage}{\linewidth}
+\begin{table}[!ht]
 \centering\small
-\textbf{Huginn truncation rate (\%) by output token cap}\par\smallskip
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\caption{\textbf{Huginn response-budget control.} Fixed checkpoints at $D=32$, 1,000 questions. Accuracy and truncation are percentages.}
+\label{tab:huginn-budgets}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
 \toprule\tablegray
-\tablehead{Model} & \tablehead{1,024} & \tablehead{2,048} & \tablehead{4,096}\\
+\tablehead{Cap} & \tablehead{Model} & \tablehead{Accuracy} & \tablehead{Mean tokens} & \tablehead{Truncated}\\
 \midrule
-Base & 2.3 & 2.3 & 2.8\\
-Full & 5.0 & 4.7 & 5.0\\
-Shallow & 16.4 & 16.0 & 15.1\\
+1,024 & Base & 21.8 & 103 & 2.3\\
+ & Full & 32.1 & 207 & 5.0\\
+ & Shallow & \textbf{35.5} & 320 & 16.4\\
+\midrule
+2,048 & Base & 21.8 & 127 & 2.3\\
+ & Full & 32.0 & 256 & 4.7\\
+ & Shallow & \textbf{35.6} & 485 & 16.0\\
+\midrule
+4,096 & Base & 22.4 & 193 & 2.8\\
+ & Full & 31.1 & 364 & 5.0\\
+ & Shallow & \textbf{35.7} & 775 & 15.1\\
 \bottomrule
 \end{tabular*}
-\end{minipage}
+\end{table}
 
 \section{Weight-Reuse Diagnostics}
 \label{sec:additional-results}
@@ -505,10 +519,7 @@ The GenEval examples in Fig.~\ref{fig:showcase} show cases corrected only by Sha
 \end{minipage}\par
 
 \clearpage
-\paragraph{Response-density estimation.}
-Fig.~\ref{fig:shallow-competence} uses three ChartQA and three Geometry3K questions, with 32 responses per question, checkpoint, and depth, with paired seeds, temperature 0.6, top-$p=1$, and a 1,024-token cap. Original task verifiers score every response, including truncations. Chunk-averaged MiniLM-L6 embeddings are projected by a task-specific principal component analysis (PCA) fit jointly across checkpoints and depths without correctness labels. The first two components together explain 58\% of the variance on ChartQA and 38\% on Geometry3K. Kernel densities use a shared pooled Scott bandwidth and height scale within each task; correct-response kernels are normalized by all 96 samples. Color intensity uses a common square-root scale.
 
-At one pass, Geometry3K truncations fall from 84/96 before training to 6/96 after training, and ChartQA truncations fall from 38/96 to 0/96. At two passes the corresponding counts are 20 to 16 and 3 to 0.
 
 \begin{center}\begin{minipage}{\linewidth}\captionsetup{hypcap=false}
 \centering

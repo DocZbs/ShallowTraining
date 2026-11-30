@@ -1,17 +1,22 @@
+\newcommand{\ImageExamples}{%
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\linewidth]{fig/geneval-examples.pdf}
 \caption{\textbf{Selected compositional corrections at deployment depth.} B/16, four passes, CFG 1, matched training time and generation seeds. Examples show cases where only Shallow is correct under GenEval; marks indicate detector verdicts.}
 \label{fig:showcase}
 \end{figure*}
+}
 
+\newcommand{\RewardDistributions}{%
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{fig/vis_data_ridge.pdf}
 \caption{\textbf{Gains under PickScore training.} Per-prompt gains over Base at each evaluation depth. Split violins show Full (left) and Shallow (right); ticks mark medians. HPSv2.1 independently evaluates the PickScore-trained checkpoints.}
 \label{fig:second-reward-dist}
 \end{figure}
+}
 
+\newcommand{\OtherRewardTable}{%
 \begin{table}[!t]
 \centering\small
 \caption{\textbf{Training with other rewards.} Held-out training-reward scores at $D=4$, CFG 1, matched training time. HPSv2.1, VQAScore, and BLIP-VQA are scaled by 100. All Shallow scores exceed Base; bold marks the higher trained score. Evaluation and checkpoint protocols appear in Appendix~\ref{sec:supp-other-rewards}.}
@@ -34,13 +39,13 @@ BLIP-VQA & 65.06 & \textbf{70.04} & 69.36 & 64.57 & 68.29 & \textbf{68.91}\\
 \bottomrule
 \end{tabularx}
 \end{table}
+}
 
-\ExperimentCombinedTable
-
+\newcommand{\ResponseBudgetTable}{%
 \begin{table}[!t]
 \centering\small
-\caption{\textbf{Accuracy with shorter responses.} Fresh generation from fixed checkpoints; 3,500 questions per model. Bold: higher trained accuracy or fewer tokens. Evaluation protocols and truncation statistics appear in Appendix~\ref{sec:token-budget}.}
-\label{tab:response-efficiency}
+\caption{\textbf{Accuracy and answer length at a 4,096-token cap.} Fixed checkpoints. Ouro and Dory use 3,500 questions each. Huginn uses 1,000 questions, greedy decoding, and batch size 4. Bold: higher trained accuracy or fewer tokens. All response budgets and truncation rates appear in Appendix~\ref{sec:token-budget}.}
+\label{tab:response-efficiency}\label{tab:huginn-budget-main}
 \setlength{\tabcolsep}{1.2pt}\renewcommand{\arraystretch}{1.08}
 \begin{tabularx}{\linewidth}{@{}lQQ|Q@{\hspace{10pt}}QQ|Q@{}}
 \toprule
@@ -48,17 +53,12 @@ BLIP-VQA & 65.06 & \textbf{70.04} & 69.36 & 64.57 & 68.29 & \textbf{68.91}\\
  & \multicolumn{3}{c}{\tablehead{Accuracy (\%)}} & \multicolumn{3}{c}{\tablehead{Mean tokens}}\\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
 \tablegray
-\tablehead{Token cap} & \tablehead{Base} & \tablehead{Full} & \tablehead{Shallow} & \tablehead{Base} & \tablehead{Full} & \tablehead{Shallow}\\
+\tablehead{Model} & \tablehead{Base} & \tablehead{Full} & \tablehead{Shallow} & \tablehead{Base} & \tablehead{Full} & \tablehead{Shallow}\\
 \midrule
-\multicolumn{7}{@{}l}{\textbf{Dory} ($D=2$)}\\
-4,096 & 81.57 & 90.23 & \textbf{91.63} & 2,585 & 1,529 & \textbf{1,187}\\
-8,192 & 92.63 & 93.97 & \textbf{94.20} & 3,188 & 1,752 & \textbf{1,340}\\
-16,384 & 95.94 & 95.51 & \textbf{95.60} & 3,470 & 1,899 & \textbf{1,442}\\
-\midrule
-\multicolumn{7}{@{}l}{\textbf{Ouro} ($D=4$)}\\
-4,096 & 69.97 & 76.03 & \textbf{76.26} & 1,740 & 1,170 & \textbf{1,048}\\
-8,192 & 73.57 & 77.43 & \textbf{77.66} & 2,296 & 1,536 & \textbf{1,384}\\
-16,384 & 75.26 & 77.89 & \textbf{78.77} & 3,057 & 2,008 & \textbf{1,814}\\
+Dory & 81.57 & 90.23 & \textbf{91.63} & 2,585 & 1,529 & \textbf{1,187}\\
+Ouro & 69.97 & 76.03 & \textbf{76.26} & 1,740 & 1,170 & \textbf{1,048}\\
+Huginn & 22.4 & 31.1 & \textbf{35.7} & 193 & \textbf{364} & 775\\
 \bottomrule
 \end{tabularx}
 \end{table}
+}
