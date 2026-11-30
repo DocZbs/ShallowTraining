@@ -41,6 +41,8 @@ With VQAScore, we can also change where the model receives feedback. We compare 
 
 For language models, the output-token cap can also affect which answers score as correct. We therefore generate fresh answers from the same checkpoints at each cap. Shallow remains competitive with Full on Ouro and Dory as the cap rises from 4,096 to 16,384. Shallow uses 22--24\% fewer output tokens than Full on Dory and about 10\% fewer on Ouro (Table~\ref{tab:response-efficiency}). On Huginn at a 4,096-token cap, Shallow reaches 35.7\% versus 31.1\% for Full and uses 775 versus 364 tokens per answer (Table~\ref{tab:huginn-budget-main}).
 
+\input{sec/experiment-float-competence}
+
 \subsection{Reusing the Trained Core}
 \label{sec:parameter-reuse}
 We now take a shallow-trained checkpoint and change only how many times its shared block runs at inference (Fig.~\ref{fig:depth-front}). How much of the gain is already present after two passes, and what happens if we run the block beyond the usual deployment depth? On GenEval, two passes suffice to reach the four-pass Base score. At eight passes, Shallow has a higher mean than Full on B/16, while their means are level on B/32.
