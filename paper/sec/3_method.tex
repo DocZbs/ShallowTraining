@@ -2,9 +2,11 @@
 \label{sec:method}
 \providecommand{\gain}[2]{G(#1\,{\to}\,#2)}
 
+A looped model maps input $x$ to output $y$ with shared recurrent weights $\boldsymbol{\phi}$ and remaining parameters $\boldsymbol{\psi}$, jointly $\boldsymbol{\theta}$.
+
 \subsection{Problem Formulation}
 \label{sec:formulation}
-A looped model maps input $x$ to output $y$ with shared recurrent weights $\boldsymbol{\phi}$ and remaining parameters $\boldsymbol{\psi}$, jointly $\boldsymbol{\theta}$. Each network call encodes context $c$ and applies the shared map $d$ times:
+Each network call encodes context $c$ and applies the shared map $d$ times:
 \begin{equation}
  \mathbf{h}_0=E(c),\qquad
  \mathbf{h}_{\ell}=F_{\boldsymbol{\phi}}(\mathbf{h}_{\ell-1},c),\quad \ell=1,\ldots,d.
