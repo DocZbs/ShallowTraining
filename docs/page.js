@@ -83,14 +83,21 @@ syncMotion();
 const film = document.querySelector("#film video");
 const filmStart = document.querySelector(".film-start");
 
-// Native controls handle seeking, captions and fullscreen throughout playback.
+// The poster uses one play button. The native player takes over on first play.
+function showFilmCover(show) {
+  film.parentElement.classList.toggle("is-cover", show);
+  film.controls = !show;
+  filmStart.hidden = !show;
+}
+
 filmStart.addEventListener("click", () => {
+  showFilmCover(false);
   film.focus({ preventScroll: true });
   film.play().catch(() => {
-    filmStart.hidden = false;
+    showFilmCover(true);
+    filmStart.focus({ preventScroll: true });
   });
 });
-film.addEventListener("play", () => { filmStart.hidden = true; });
-film.addEventListener("ended", () => { filmStart.hidden = false; });
+film.addEventListener("play", () => showFilmCover(false));
 filmStart.disabled = false;
-filmStart.hidden = !film.paused;
+showFilmCover(film.paused && film.currentTime === 0);

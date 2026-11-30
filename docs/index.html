@@ -14,15 +14,15 @@
     <meta property="og:description" content="Scaling Reward Fine-Tuning Across Depths in Looped Models" />
     <meta property="og:image" content="https://doczbs.github.io/ShallowTraining/media/poster.jpg" />
     <title>Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models</title>
-    <link rel="stylesheet" href="style.css?v=18" />
+    <link rel="stylesheet" href="style.css?v=19" />
     <link
       rel="preload"
-      href="fonts/stix-two-text-latin.woff"
+      href="fonts/barlow-condensed-bold.ttf"
       as="font"
-      type="font/woff"
+      type="font/ttf"
       crossorigin
     />
-    <script defer src="page.js?v=15"></script>
+    <script defer src="page.js?v=19"></script>
     <script defer src="experiments.js?v=18"></script>
   </head>
   <body>
@@ -31,9 +31,7 @@
         ><i></i><i></i><i></i><i></i
       ></a>
       <nav aria-label="Project">
-        <a href="#film">Film</a>
         <a href="#figures">Experiments</a>
-        <a href="#samples">Samples</a>
         <a class="repo-link" href="https://github.com/DocZbs/ShallowTraining">GitHub <span aria-hidden="true">↗</span></a>
         <a class="paper-link" href="paper.pdf" aria-label="Read the paper (PDF)">Paper <span class="pdf-label">PDF</span><span aria-hidden="true">↗</span></a>
       </nav>
@@ -42,8 +40,8 @@
       <section class="spread">
         <div class="heading">
           <h1>
-            <span class="title-lead">Shallow Training, Deep Gains:</span>
-            <span class="title-subject">Scaling <span>Reward Fine-Tuning</span> <span>Across Depths</span> <span>in Looped Models</span></span>
+            <span class="title-lead">Shallow Training, <em>Deep Gains<span class="sr-only">:</span></em></span>
+            <span class="title-subject">Scaling Reward Fine-Tuning Across Depths in Looped Models</span>
           </h1>
         </div>
         <section class="film" id="film" aria-label="Research film">
@@ -64,18 +62,10 @@
             />
           </video>
           <button class="film-start" type="button" aria-label="Play the research film" disabled hidden>
-            <span aria-hidden="true"></span>
+            <span class="play-symbol" aria-hidden="true"></span>Play film
           </button>
         </section>
         <div class="byline">
-          <figure class="cover-result">
-            <figcaption>GenEval at four inference passes</figcaption>
-            <div class="cover-scores">
-              <div><strong>83.6<span>%</span></strong><span>Shallow</span></div>
-              <div><strong>81.0<span>%</span></strong><span>Full</span></div>
-            </div>
-            <p>Looped-DiT B/16 · Equal training time · Primary seed</p>
-          </figure>
           <div class="authors">
             <div>
               <span>Boshi Zhang<sup>1,*†</sup></span> <span>SiYuan Ma<sup>1,*</sup></span>
@@ -821,8 +811,20 @@
               </div>
             </div>
           </figure>
+          <figure class="prediction-sequence">
+            <figcaption>
+              <h3>Where the prediction changes</h3>
+              <p>On the same noisy input, the one-pass update still changes the prediction at four and eight passes. Brighter regions show a larger difference from Base.</p>
+            </figcaption>
+            <div class="prediction-images">
+              <figure><img src="figures/prediction-reference.png" alt="A colorful kite above a wooden chair" width="280" height="280" loading="lazy" /><figcaption>Reference image</figcaption></figure>
+              <figure><img src="figures/prediction-one.png" alt="Prediction difference around the kite and chair at one pass" width="280" height="280" loading="lazy" /><figcaption>1 pass</figcaption></figure>
+              <figure><img src="figures/prediction-four.png" alt="Prediction difference at the kite, chair and floor at four passes" width="280" height="280" loading="lazy" /><figcaption>4 passes</figcaption></figure>
+              <figure><img src="figures/prediction-eight.png" alt="Prediction difference around the kite and chair at eight passes" width="280" height="280" loading="lazy" /><figcaption>8 passes</figcaption></figure>
+            </div>
+          </figure>
           <details class="map-detail">
-            <summary>Where does the update change the image prediction?</summary>
+            <summary>See all four scenes in Figure 4</summary>
             <figure>
               <a href="figures/figure-4.webp"
                 ><img
@@ -833,8 +835,7 @@
                   loading="lazy"
               /></a>
               <figcaption>
-                Brighter regions show a larger change from Base on the same noisy input. The one-pass update
-                still changes the prediction at four and eight passes.
+                The left group uses one-pass training and the right group uses eight-pass training. Each group shows evaluation at one, four and eight passes.
               </figcaption>
             </figure>
           </details>
