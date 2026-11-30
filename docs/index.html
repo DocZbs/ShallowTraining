@@ -23,7 +23,7 @@
       crossorigin
     />
     <script defer src="page.js?v=19"></script>
-    <script defer src="experiments.js?v=27"></script>
+    <script defer src="experiments.js?v=28"></script>
   </head>
   <body>
     <header class="bar">
@@ -1338,21 +1338,19 @@
           <div class="study-copy">
             <h2 id="feedback-title" class="chapter-heading" data-chapter="6">What can the reward distinguish at one pass?</h2>
             <p>
-              Shallow fine-tunes SenseNova on one-pass answers. For the same question, the verifier gives a correct
-              answer 1 and a wrong answer 0. When both appear in a group, the update favors the correct answers.
-              If every answer is wrong, the reward gives the update no preference within that group.
+              At one pass, SenseNova’s verifier scores correct answers 1 and wrong answers 0. If every answer to a question
+              is wrong, the reward gives no preference among them.
             </p>
             <div class="source-links">
               <a href="figures/figure-6.webp"
-                >Questions and response distributions <span aria-hidden="true">↗</span></a
+                >Paper figure <span aria-hidden="true">↗</span></a
               >
-              <a href="figures/responses/geometry3k-sampling.gif?v=27">Geometry3K 3D animation (GIF) <span aria-hidden="true">↗</span></a>
+              <a href="figures/responses/geometry3k-sampling.gif?v=28">Geometry3K GIF <span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <div class="feedback-evidence">
             <p class="plate-deck">
-              The examples show greedy answers at two passes. The maps compare Base and Shallow on the same held-out
-              questions, with 32 sampled answers per question at each inference depth.
+              Cards show greedy two-pass answers. Each map pools 32 sampled answers from each of three held-out questions.
             </p>
             <section class="response-task">
               <h3>ChartQA</h3>
@@ -1443,14 +1441,13 @@
                 <figcaption>
                   <h4 id="chartqa-density-title">ChartQA 3D response densities</h4>
                   <div class="reward-narration">
-                    <p>On two of these three chart questions, Base already produces both right and wrong answers in one pass.
-                    Across all three, rewarded answers rise from 5 to 81 at one pass and from 44 to 80 at two passes after training.</p>
+                    <p>At one pass, Base earns reward on two of three charts. Shallow improves at both depths.</p>
                     <p class="reward-cue" hidden></p>
                   </div>
                 </figcaption>
                 <div class="density-key">
-                  <span class="all-response-key">All responses · gray mesh</span>
-                  <span class="correct-response-key">Reward 1 (correct) · blue surface</span>
+                  <span class="all-response-key">All answers</span>
+                  <span class="correct-response-key">Correct (reward 1)</span>
                 </div>
                 <div class="sampling-controls" hidden>
                   <button type="button" disabled class="sampling-play"><span aria-hidden="true"></span><b>Replay animation</b></button>
@@ -1459,7 +1456,7 @@
                   <output for="chartqa-sample-count" aria-live="off">96 / 96</output>
                 </div>
                 <div class="density-depths">
-                  <section class="density-depth" aria-label="1 pass" data-reward-cue="At one pass, the verifier rewards 5 Base answers and 81 Shallow answers. Base already produces both right and wrong answers to the same question.">
+                  <section class="density-depth" aria-label="1 pass" data-reward-cue="At one pass, rewarded answers rise from 5 to 81.">
                     <div class="density-depth-heading">
                       <h5>1 pass</h5>
                       <span class="density-change">Change <strong>+76</strong></span>
@@ -1487,7 +1484,7 @@
                       </figure>
                     </div>
                   </section>
-                  <section class="density-depth" aria-label="2 passes" data-reward-cue="At two passes, the rewarded count rises from 44 to 80. The gain carries over to deeper inference on these chart questions.">
+                  <section class="density-depth" aria-label="2 passes" data-reward-cue="At two passes, Shallow gets 80 right, up from 44.">
                     <div class="density-depth-heading">
                       <h5>2 passes</h5>
                       <span class="density-change">Change <strong>+36</strong></span>
@@ -1516,8 +1513,7 @@
                     </div>
                   </section>
                 </div>
-                <p class="density-note">During sampling, each step adds one answer per question. The blue layer then reveals which of the same 96 answers earned reward. Similar texts lie near each other on the horizontal axes.
-                  Height shows density on a common scale, with all 96 samples as the denominator.</p>
+                <p class="density-note">Nearby locations represent similar responses. Density is normalized over all 96 answers.</p>
               </figure>
             </section>
             <section class="response-task">
@@ -1609,14 +1605,13 @@
                 <figcaption>
                   <h4 id="geo3k-density-title">Geometry3K 3D response densities</h4>
                   <div class="reward-narration">
-                    <p>All 96 one-pass Base answers earn 0. The gray peaks are clusters of wrong answers that receive the
-                    same reward. After training, 13 answers earn 1 at one pass, while the two-pass count falls from 66 to 48.</p>
+                    <p>Correct answers become more frequent at one pass and less frequent at two.</p>
                     <p class="reward-cue" hidden></p>
                   </div>
                 </figcaption>
                 <div class="density-key">
-                  <span class="all-response-key">All responses · gray mesh</span>
-                  <span class="correct-response-key">Reward 1 (correct) · blue surface</span>
+                  <span class="all-response-key">All answers</span>
+                  <span class="correct-response-key">Correct (reward 1)</span>
                 </div>
                 <div class="sampling-controls" hidden>
                   <button type="button" disabled class="sampling-play"><span aria-hidden="true"></span><b>Replay animation</b></button>
@@ -1625,7 +1620,7 @@
                   <output for="geo3k-sample-count" aria-live="off">96 / 96</output>
                 </div>
                 <div class="density-depths">
-                  <section class="density-depth" aria-label="1 pass" data-reward-cue="At one pass, Base earns 0 on every answer, so its gray peaks have no blue surface. After shallow training, 13 answers earn 1.">
+                  <section class="density-depth" aria-label="1 pass" data-reward-cue="Base gets none right at one pass. Shallow gets 13.">
                     <div class="density-depth-heading">
                       <h5>1 pass</h5>
                       <span class="density-change">Change <strong>+13</strong></span>
@@ -1653,7 +1648,7 @@
                       </figure>
                     </div>
                   </section>
-                  <section class="density-depth" aria-label="2 passes" data-reward-cue="At two passes, Base earns 1 on 66 answers and Shallow on 48. Shallow training gains 13 correct answers at one pass but loses 18 at two.">
+                  <section class="density-depth" aria-label="2 passes" data-reward-cue="At two passes, rewarded answers fall from 66 to 48.">
                     <div class="density-depth-heading">
                       <h5>2 passes</h5>
                       <span class="density-change">Change <strong>−18</strong></span>
@@ -1682,8 +1677,7 @@
                     </div>
                   </section>
                 </div>
-                <p class="density-note">During sampling, each step adds one answer per question. The blue layer then reveals which of the same 96 answers earned reward. Similar texts lie near each other on the horizontal axes.
-                  Height shows density on a common scale, with all 96 samples as the denominator.</p>
+                <p class="density-note">Nearby locations represent similar responses. Density is normalized over all 96 answers.</p>
               </figure>
             </section>
           </div>

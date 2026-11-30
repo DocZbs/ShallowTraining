@@ -265,7 +265,7 @@
     const batchSize = Number(slider.step);
     const total = Number(slider.max);
     const captions = {
-      sampling: "Each gray mesh gathers the answers sampled for three questions. Next, the verifier picks out the answers that earned 1.",
+      sampling: "Sampling 32 answers per question.",
       one: groups[0].explanation,
       two: groups[1].explanation
     };
