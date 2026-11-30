@@ -246,4 +246,124 @@
     status.textContent = scene.summary;
   });
 
+  function enableSampling(figure) {
+    const controls = figure.querySelector(".sampling-controls");
+    const toggle = controls.querySelector("button");
+    const slider = controls.querySelector("input");
+    const output = controls.querySelector("output");
+    const groups = Array.from(figure.querySelectorAll(".density-depth"), panel => ({
+      change: panel.querySelector(".density-change strong"),
+      maps: Array.from(panel.querySelectorAll(".density-map"), map => ({
+        counts: map.dataset.counts.split(" ").map(Number),
+        correct: map.querySelector("[data-correct]"),
+        total: map.querySelector("[data-total]"),
+        img: map.querySelector("img")
+      }))
+    }));
+    const batchSize = Number(slider.step);
+    const total = Number(slider.max);
+    let shown = total;
+    let timer = null;
+    let requested = false;
+    let ready = false;
+    let started = false;
+    let inView = false;
+
+    function updateButton() {
+      const label = timer !== null ? "Pause" : shown === total ? "Replay" : "Play";
+      toggle.querySelector("b").textContent = label;
+      toggle.classList.toggle("is-playing", timer !== null);
+    }
+
+    function show(sampleCount) {
+      shown = sampleCount;
+      const frame = shown / batchSize - 1;
+      // Every atlas has eight columns and four rows in sample order.
+      figure.style.setProperty("--sampling-x", (-12.5 * (frame % 8)) + "%");
+      figure.style.setProperty("--sampling-y", (-25 * Math.floor(frame / 8)) + "%");
+      for (const group of groups) {
+        for (const map of group.maps) {
+          map.correct.textContent = map.counts[frame];
+          map.total.textContent = shown;
+        }
+        const delta = group.maps[1].counts[frame] - group.maps[0].counts[frame];
+        group.change.textContent = (delta > 0 ? "+" : delta < 0 ? "−" : "") + Math.abs(delta);
+      }
+      slider.value = shown;
+      slider.setAttribute("aria-valuetext", shown + " of " + total + " responses per condition");
+      output.value = shown + " / " + total;
+      updateButton();
+    }
+
+    function stop() {
+      window.clearInterval(timer);
+      timer = null;
+      updateButton();
+    }
+
+    function play() {
+      if (shown === total) show(batchSize);
+      timer = window.setInterval(() => {
+        show(shown + batchSize);
+        if (shown === total) stop();
+      }, 175);
+      updateButton();
+    }
+
+    toggle.addEventListener("click", () => {
+      started = true;
+      if (timer === null) play();
+      else stop();
+    });
+    slider.addEventListener("input", () => {
+      started = true;
+      stop();
+      show(Number(slider.value));
+    });
+
+    function autoPlay() {
+      if (!ready || !inView || started || document.hidden) return;
+      started = true;
+      if (!motion.matches) play();
+    }
+
+    const viewport = new IntersectionObserver(entries => {
+      const entry = entries[entries.length - 1];
+      inView = entry.intersectionRatio >= .30;
+      if (!entry.isIntersecting) {
+        if (timer !== null) stop();
+        return;
+      }
+      if (requested) {
+        autoPlay();
+        return;
+      }
+      requested = true;
+      const images = groups.flatMap(group => group.maps.map(map => map.img));
+      Promise.all(images.map(img => img.decode())).then(() => {
+        ready = true;
+        controls.hidden = false;
+        toggle.disabled = false;
+        slider.disabled = false;
+        show(total);
+        autoPlay();
+      }).catch(() => {
+        // The printed totals remain available if an image fails to load.
+        requested = false;
+      });
+    }, { threshold: [0, .30] });
+    viewport.observe(figure);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stop();
+      else autoPlay();
+    });
+    motion.addEventListener("change", () => {
+      if (motion.matches) {
+        stop();
+        show(total);
+      }
+    });
+  }
+
+  document.querySelectorAll(".response-density").forEach(enableSampling);
 })();
