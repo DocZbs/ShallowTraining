@@ -783,3 +783,38 @@ footer :focus-visible { outline-color: var(--copper); }
   .sampling-controls output { grid-column: 3; grid-row: 1; }
   .sampling-controls input { grid-column: 2/4; grid-row: 2; height: 24px; }
 }
+
+.reward-narration { display: grid; }
+.reward-narration > p { grid-area: 1 / 1; }
+.response-density[data-reward-stage="sampling"] .reward-narration > p:first-child,
+.response-density[data-reward-stage="one"] .reward-narration > p:first-child,
+.response-density[data-reward-stage="two"] .reward-narration > p:first-child { visibility: hidden; }
+.reward-narration .reward-cue { color: var(--ink); }
+.response-density .sampling-controls { margin: 0 0 14px; }
+.response-density .sampling-play { min-width: 140px; background: var(--ink); border-color: var(--ink); color: var(--sheet); }
+.response-density .sampling-play:hover { background: #345747; }
+.mesh-surface { opacity: 0; transition: opacity 800ms ease; }
+.response-density[data-reward-stage="sampling"] .mesh-surface,
+.response-density[data-reward-stage="inspect"] .mesh-surface { transition: none; }
+.sample-tally { display: none; }
+.density-depth { transition: border-color 300ms ease, box-shadow 300ms ease; }
+
+.response-density[data-reward-stage="sampling"] .mesh-surface,
+.response-density[data-reward-stage="one"] .density-depth:nth-child(2) .mesh-surface { opacity: 1; }
+.response-density[data-reward-stage="sampling"] .sample-tally,
+.response-density[data-reward-stage="one"] .density-depth:nth-child(2) .sample-tally { display: block; }
+.response-density[data-reward-stage="sampling"] .reward-tally,
+.response-density[data-reward-stage="one"] .density-depth:nth-child(2) .reward-tally { display: none; }
+.response-density[data-reward-stage="sampling"] .density-change,
+.response-density[data-reward-stage="one"] .density-depth:nth-child(2) .density-change { visibility: hidden; }
+.response-density[data-reward-stage="sampling"] .correct-response-key { color: #617069; }
+.response-density[data-reward-stage="one"] .density-depth:first-child,
+.response-density[data-reward-stage="two"] .density-depth:nth-child(2) { border-color: #37718b; box-shadow: inset 0 3px #37718b; }
+.response-density[data-reward-stage="one"] .density-depth:first-child .density-change strong,
+.response-density[data-reward-stage="two"] .density-depth:nth-child(2) .density-change strong { background: #e1f0f6; color: #18496b; padding: 2px 5px; }
+@media (max-width: 430px) {
+  .response-density .sampling-play { min-width: 0; padding-inline: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mesh-surface, .density-depth { transition: none; }
+}

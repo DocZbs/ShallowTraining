@@ -14,7 +14,7 @@
     <meta property="og:description" content="Scaling Reward Fine-Tuning Across Depths in Looped Models" />
     <meta property="og:image" content="https://doczbs.github.io/ShallowTraining/media/poster.jpg" />
     <title>Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models</title>
-    <link rel="stylesheet" href="style.css?v=25" />
+    <link rel="stylesheet" href="style.css?v=27" />
     <link
       rel="preload"
       href="fonts/barlow-condensed-bold.ttf"
@@ -23,7 +23,7 @@
       crossorigin
     />
     <script defer src="page.js?v=19"></script>
-    <script defer src="experiments.js?v=24"></script>
+    <script defer src="experiments.js?v=27"></script>
   </head>
   <body>
     <header class="bar">
@@ -1346,7 +1346,7 @@
               <a href="figures/figure-6.webp"
                 >Questions and response distributions <span aria-hidden="true">↗</span></a
               >
-              <a href="figures/responses/geometry3k-sampling.gif?v=26">Geometry3K 3D animation (GIF) <span aria-hidden="true">↗</span></a>
+              <a href="figures/responses/geometry3k-sampling.gif?v=27">Geometry3K 3D animation (GIF) <span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <div class="feedback-evidence">
@@ -1442,15 +1442,24 @@
               <figure class="response-density" id="chartqa-distribution" aria-labelledby="chartqa-density-title">
                 <figcaption>
                   <h4 id="chartqa-density-title">ChartQA 3D response densities</h4>
-                  <p>On two of these three chart questions, Base already produces both right and wrong answers in one pass.
+                  <div class="reward-narration">
+                    <p>On two of these three chart questions, Base already produces both right and wrong answers in one pass.
                     Across all three, rewarded answers rise from 5 to 81 at one pass and from 44 to 80 at two passes after training.</p>
+                    <p class="reward-cue" hidden></p>
+                  </div>
                 </figcaption>
                 <div class="density-key">
                   <span class="all-response-key">All responses · gray mesh</span>
                   <span class="correct-response-key">Reward 1 (correct) · blue surface</span>
                 </div>
+                <div class="sampling-controls" hidden>
+                  <button type="button" disabled class="sampling-play"><span aria-hidden="true"></span><b>Replay animation</b></button>
+                  <label for="chartqa-sample-count">Inspect samples</label>
+                  <input id="chartqa-sample-count" type="range" min="3" max="96" step="3" value="96" disabled>
+                  <output for="chartqa-sample-count" aria-live="off">96 / 96</output>
+                </div>
                 <div class="density-depths">
-                  <section class="density-depth" aria-label="1 pass">
+                  <section class="density-depth" aria-label="1 pass" data-reward-cue="At one pass, the verifier rewards 5 Base answers and 81 Shallow answers. Base already produces both right and wrong answers to the same question.">
                     <div class="density-depth-heading">
                       <h5>1 pass</h5>
                       <span class="density-change">Change <strong>+76</strong></span>
@@ -1461,20 +1470,24 @@
                         <div class="density-field">
                           <img src="figures/responses/chartqa-base-1.webp?v=25" width="1920" height="960"
                             loading="lazy" decoding="async" alt="Three-dimensional ChartQA response density for Base at 1 pass." />
+                          <img class="mesh-surface" src="figures/responses/chartqa-base-1-mesh.webp" width="1920" height="960" loading="lazy" decoding="async" alt="" aria-hidden="true" />
                         </div>
-                        <p><b data-correct>5</b> / <span data-total>96</span> correct</p>
+                        <p class="reward-tally"><b data-correct>5</b> / <span data-total>96</span> correct</p>
+                        <p class="sample-tally"><b data-sampled>96</b> sampled</p>
                       </figure>
                       <figure class="density-map" data-counts="2 5 7 9 12 15 18 21 23 25 28 30 33 35 38 41 43 46 48 51 54 57 59 61 64 66 68 71 74 76 79 81">
                         <figcaption>Shallow</figcaption>
                         <div class="density-field">
                           <img src="figures/responses/chartqa-shallow-1.webp?v=25" width="1920" height="960"
                             loading="lazy" decoding="async" alt="Three-dimensional ChartQA response density for Shallow at 1 pass." />
+                          <img class="mesh-surface" src="figures/responses/chartqa-shallow-1-mesh.webp" width="1920" height="960" loading="lazy" decoding="async" alt="" aria-hidden="true" />
                         </div>
-                        <p><b data-correct>81</b> / <span data-total>96</span> correct</p>
+                        <p class="reward-tally"><b data-correct>81</b> / <span data-total>96</span> correct</p>
+                        <p class="sample-tally"><b data-sampled>96</b> sampled</p>
                       </figure>
                     </div>
                   </section>
-                  <section class="density-depth" aria-label="2 passes">
+                  <section class="density-depth" aria-label="2 passes" data-reward-cue="At two passes, the rewarded count rises from 44 to 80. The gain carries over to deeper inference on these chart questions.">
                     <div class="density-depth-heading">
                       <h5>2 passes</h5>
                       <span class="density-change">Change <strong>+36</strong></span>
@@ -1485,27 +1498,25 @@
                         <div class="density-field">
                           <img src="figures/responses/chartqa-base-2.webp?v=25" width="1920" height="960"
                             loading="lazy" decoding="async" alt="Three-dimensional ChartQA response density for Base at 2 passes." />
+                          <img class="mesh-surface" src="figures/responses/chartqa-base-2-mesh.webp" width="1920" height="960" loading="lazy" decoding="async" alt="" aria-hidden="true" />
                         </div>
-                        <p><b data-correct>44</b> / <span data-total>96</span> correct</p>
+                        <p class="reward-tally"><b data-correct>44</b> / <span data-total>96</span> correct</p>
+                        <p class="sample-tally"><b data-sampled>96</b> sampled</p>
                       </figure>
                       <figure class="density-map" data-counts="1 4 7 10 13 15 17 19 22 25 27 28 31 33 36 39 42 45 46 47 50 53 55 58 60 62 65 68 71 74 77 80">
                         <figcaption>Shallow</figcaption>
                         <div class="density-field">
                           <img src="figures/responses/chartqa-shallow-2.webp?v=25" width="1920" height="960"
                             loading="lazy" decoding="async" alt="Three-dimensional ChartQA response density for Shallow at 2 passes." />
+                          <img class="mesh-surface" src="figures/responses/chartqa-shallow-2-mesh.webp" width="1920" height="960" loading="lazy" decoding="async" alt="" aria-hidden="true" />
                         </div>
-                        <p><b data-correct>80</b> / <span data-total>96</span> correct</p>
+                        <p class="reward-tally"><b data-correct>80</b> / <span data-total>96</span> correct</p>
+                        <p class="sample-tally"><b data-sampled>96</b> sampled</p>
                       </figure>
                     </div>
                   </section>
                 </div>
-                <div class="sampling-controls" hidden>
-                  <button type="button" disabled class="sampling-play"><span aria-hidden="true"></span><b>Replay</b></button>
-                  <label for="chartqa-sample-count">Responses shown</label>
-                  <input id="chartqa-sample-count" type="range" min="3" max="96" step="3" value="96" disabled>
-                  <output for="chartqa-sample-count" aria-live="off">96 / 96</output>
-                </div>
-                <p class="density-note">Each frame adds one answer per question. Similar responses lie near each other on the horizontal axes.
+                <p class="density-note">During sampling, each step adds one answer per question. The blue layer then reveals which of the same 96 answers earned reward. Similar texts lie near each other on the horizontal axes.
                   Height shows density on a common scale, with all 96 samples as the denominator.</p>
               </figure>
             </section>
@@ -1597,15 +1608,24 @@
               <figure class="response-density" id="geo3k-distribution" aria-labelledby="geo3k-density-title">
                 <figcaption>
                   <h4 id="geo3k-density-title">Geometry3K 3D response densities</h4>
-                  <p>All 96 one-pass Base answers earn 0. The gray peaks are clusters of wrong answers that receive the
+                  <div class="reward-narration">
+                    <p>All 96 one-pass Base answers earn 0. The gray peaks are clusters of wrong answers that receive the
                     same reward. After training, 13 answers earn 1 at one pass, while the two-pass count falls from 66 to 48.</p>
+                    <p class="reward-cue" hidden></p>
+                  </div>
                 </figcaption>
                 <div class="density-key">
                   <span class="all-response-key">All responses · gray mesh</span>
                   <span class="correct-response-key">Reward 1 (correct) · blue surface</span>
                 </div>
+                <div class="sampling-controls" hidden>
+                  <button type="button" disabled class="sampling-play"><span aria-hidden="true"></span><b>Replay animation</b></button>
+                  <label for="geo3k-sample-count">Inspect samples</label>
+                  <input id="geo3k-sample-count" type="range" min="3" max="96" step="3" value="96" disabled>
+                  <output for="geo3k-sample-count" aria-live="off">96 / 96</output>
+                </div>
                 <div class="density-depths">
-                  <section class="density-depth" aria-label="1 pass">
+                  <section class="density-depth" aria-label="1 pass" data-reward-cue="At one pass, Base earns 0 on every answer, so its gray peaks have no blue surface. After shallow training, 13 answers earn 1.">
                     <div class="density-depth-heading">
                       <h5>1 pass</h5>
                       <span class="density-change">Change <strong>+13</strong></span>
@@ -1616,20 +1636,24 @@
                         <div class="density-field">
                           <img src="figures/responses/geo3k-base-1.webp?v=25" width="1920" height="960"
                             loading="lazy" decoding="async" alt="Three-dimensional Geometry3K response density for Base at 1 pass." />
+                          <img class="mesh-surface" src="figures/responses/geo3k-base-1-mesh.webp" width="1920" height="960" loading="lazy" decoding="async" alt="" aria-hidden="true" />
                         </div>
-                        <p><b data-correct>0</b> / <span data-total>96</span> correct</p>
+                        <p class="reward-tally"><b data-correct>0</b> / <span data-total>96</span> correct</p>
+                        <p class="sample-tally"><b data-sampled>96</b> sampled</p>
                       </figure>
                       <figure class="density-map" data-counts="1 1 1 2 2 3 4 4 4 4 5 6 6 6 6 6 6 6 7 7 8 9 9 10 10 10 10 11 12 12 12 13">
                         <figcaption>Shallow</figcaption>
                         <div class="density-field">
                           <img src="figures/responses/geo3k-shallow-1.webp?v=25" width="1920" height="960"
                             loading="lazy" decoding="async" alt="Three-dimensional Geometry3K response density for Shallow at 1 pass." />
+                          <img class="mesh-surface" src="figures/responses/geo3k-shallow-1-mesh.webp" width="1920" height="960" loading="lazy" decoding="async" alt="" aria-hidden="true" />
                         </div>
-                        <p><b data-correct>13</b> / <span data-total>96</span> correct</p>
+                        <p class="reward-tally"><b data-correct>13</b> / <span data-total>96</span> correct</p>
+                        <p class="sample-tally"><b data-sampled>96</b> sampled</p>
                       </figure>
                     </div>
                   </section>
-                  <section class="density-depth" aria-label="2 passes">
+                  <section class="density-depth" aria-label="2 passes" data-reward-cue="At two passes, Base earns 1 on 66 answers and Shallow on 48. Shallow training gains 13 correct answers at one pass but loses 18 at two.">
                     <div class="density-depth-heading">
                       <h5>2 passes</h5>
                       <span class="density-change">Change <strong>−18</strong></span>
@@ -1640,27 +1664,25 @@
                         <div class="density-field">
                           <img src="figures/responses/geo3k-base-2.webp?v=25" width="1920" height="960"
                             loading="lazy" decoding="async" alt="Three-dimensional Geometry3K response density for Base at 2 passes." />
+                          <img class="mesh-surface" src="figures/responses/geo3k-base-2-mesh.webp" width="1920" height="960" loading="lazy" decoding="async" alt="" aria-hidden="true" />
                         </div>
-                        <p><b data-correct>66</b> / <span data-total>96</span> correct</p>
+                        <p class="reward-tally"><b data-correct>66</b> / <span data-total>96</span> correct</p>
+                        <p class="sample-tally"><b data-sampled>96</b> sampled</p>
                       </figure>
                       <figure class="density-map" data-counts="1 1 4 5 8 9 12 14 15 16 18 20 21 24 26 27 27 29 31 31 32 32 32 34 35 37 39 41 43 45 46 48">
                         <figcaption>Shallow</figcaption>
                         <div class="density-field">
                           <img src="figures/responses/geo3k-shallow-2.webp?v=25" width="1920" height="960"
                             loading="lazy" decoding="async" alt="Three-dimensional Geometry3K response density for Shallow at 2 passes." />
+                          <img class="mesh-surface" src="figures/responses/geo3k-shallow-2-mesh.webp" width="1920" height="960" loading="lazy" decoding="async" alt="" aria-hidden="true" />
                         </div>
-                        <p><b data-correct>48</b> / <span data-total>96</span> correct</p>
+                        <p class="reward-tally"><b data-correct>48</b> / <span data-total>96</span> correct</p>
+                        <p class="sample-tally"><b data-sampled>96</b> sampled</p>
                       </figure>
                     </div>
                   </section>
                 </div>
-                <div class="sampling-controls" hidden>
-                  <button type="button" disabled class="sampling-play"><span aria-hidden="true"></span><b>Replay</b></button>
-                  <label for="geo3k-sample-count">Responses shown</label>
-                  <input id="geo3k-sample-count" type="range" min="3" max="96" step="3" value="96" disabled>
-                  <output for="geo3k-sample-count" aria-live="off">96 / 96</output>
-                </div>
-                <p class="density-note">Each frame adds one answer per question. Similar responses lie near each other on the horizontal axes.
+                <p class="density-note">During sampling, each step adds one answer per question. The blue layer then reveals which of the same 96 answers earned reward. Similar texts lie near each other on the horizontal axes.
                   Height shows density on a common scale, with all 96 samples as the denominator.</p>
               </figure>
             </section>

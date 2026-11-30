@@ -251,26 +251,44 @@
     const toggle = controls.querySelector("button");
     const slider = controls.querySelector("input");
     const output = controls.querySelector("output");
+    const cue = figure.querySelector(".reward-cue");
     const groups = Array.from(figure.querySelectorAll(".density-depth"), panel => ({
+      explanation: panel.dataset.rewardCue,
       change: panel.querySelector(".density-change strong"),
       maps: Array.from(panel.querySelectorAll(".density-map"), map => ({
         counts: map.dataset.counts.split(" ").map(Number),
         correct: map.querySelector("[data-correct]"),
         total: map.querySelector("[data-total]"),
-        img: map.querySelector("img")
+        sampled: map.querySelector("[data-sampled]")
       }))
     }));
     const batchSize = Number(slider.step);
     const total = Number(slider.max);
+    const captions = {
+      sampling: "Each gray mesh gathers the answers sampled for three questions. Next, the verifier picks out the answers that earned 1.",
+      one: groups[0].explanation,
+      two: groups[1].explanation
+    };
+    let stage = "complete";
     let shown = total;
     let timer = null;
+    let due = 0;
+    let remaining = 0;
     let requested = false;
     let ready = false;
     let started = false;
     let inView = false;
 
+    function setStage(next) {
+      stage = next;
+      figure.dataset.rewardStage = next;
+      cue.textContent = captions[next] || "";
+      cue.hidden = !cue.textContent;
+    }
+
     function updateButton() {
-      const label = timer !== null ? "Pause" : shown === total ? "Replay" : "Play";
+      const label = timer !== null ? "Pause animation" :
+        stage === "complete" || (stage === "inspect" && shown === total) ? "Replay animation" : "Play animation";
       toggle.querySelector("b").textContent = label;
       toggle.classList.toggle("is-playing", timer !== null);
     }
@@ -278,13 +296,14 @@
     function show(sampleCount) {
       shown = sampleCount;
       const frame = shown / batchSize - 1;
-      // Every atlas has eight columns and four rows in sample order.
+      // Both layers use the same eight-by-four atlas and sample ordering.
       figure.style.setProperty("--sampling-x", (-12.5 * (frame % 8)) + "%");
       figure.style.setProperty("--sampling-y", (-25 * Math.floor(frame / 8)) + "%");
       for (const group of groups) {
         for (const map of group.maps) {
           map.correct.textContent = map.counts[frame];
           map.total.textContent = shown;
+          map.sampled.textContent = shown;
         }
         const delta = group.maps[1].counts[frame] - group.maps[0].counts[frame];
         group.change.textContent = (delta > 0 ? "+" : delta < 0 ? "−" : "") + Math.abs(delta);
@@ -292,22 +311,48 @@
       slider.value = shown;
       slider.setAttribute("aria-valuetext", shown + " of " + total + " responses per condition");
       output.value = shown + " / " + total;
+    }
+
+    function later(delay) {
+      due = performance.now() + delay;
+      timer = window.setTimeout(advance, delay);
       updateButton();
     }
 
+    function advance() {
+      timer = null;
+      if (stage === "sampling" && shown < total) {
+        show(shown + batchSize);
+        later(shown === total ? 1200 : 120);
+      } else if (stage === "sampling") {
+        setStage("one");
+        later(3200);
+      } else if (stage === "one") {
+        setStage("two");
+        later(3400);
+      } else {
+        setStage("complete");
+        updateButton();
+      }
+    }
+
     function stop() {
-      window.clearInterval(timer);
+      if (timer !== null) {
+        remaining = Math.max(0, due - performance.now());
+        window.clearTimeout(timer);
+      }
       timer = null;
       updateButton();
     }
 
     function play() {
-      if (shown === total) show(batchSize);
-      timer = window.setInterval(() => {
-        show(shown + batchSize);
-        if (shown === total) stop();
-      }, 175);
-      updateButton();
+      if (stage === "complete" || stage === "inspect") {
+        setStage("sampling");
+        if (shown === total) show(batchSize);
+        remaining = 120;
+      }
+      later(remaining);
+      remaining = 0;
     }
 
     toggle.addEventListener("click", () => {
@@ -318,7 +363,9 @@
     slider.addEventListener("input", () => {
       started = true;
       stop();
+      setStage("inspect");
       show(Number(slider.value));
+      updateButton();
     });
 
     function autoPlay() {
@@ -339,16 +386,18 @@
         return;
       }
       requested = true;
-      const images = groups.flatMap(group => group.maps.map(map => map.img));
+      const images = Array.from(figure.querySelectorAll(".density-field img"));
       Promise.all(images.map(img => img.decode())).then(() => {
         ready = true;
         controls.hidden = false;
         toggle.disabled = false;
         slider.disabled = false;
         show(total);
+        setStage("complete");
+        updateButton();
         autoPlay();
       }).catch(() => {
-        // The printed totals remain available if an image fails to load.
+        // Static reward surfaces and final counts remain available.
         requested = false;
       });
     }, { threshold: [0, .30] });
@@ -360,7 +409,9 @@
     motion.addEventListener("change", () => {
       if (motion.matches) {
         stop();
+        setStage("complete");
         show(total);
+        updateButton();
       }
     });
   }
