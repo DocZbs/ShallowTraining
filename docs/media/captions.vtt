@@ -1,0 +1,132 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:01.204
+Count the dogs.
+
+00:00:01.204 --> 00:00:02.208
+There are five.
+
+00:00:02.208 --> 00:00:03.881
+The prompt asked for four.
+
+00:00:03.881 --> 00:00:07.227
+Now look at this picture, made from the same
+noise.
+
+00:00:07.227 --> 00:00:07.896
+Four dogs.
+
+00:00:08.176 --> 00:00:10.712
+Both pictures took four passes to generate.
+
+00:00:10.712 --> 00:00:14.335
+The difference is how deep each model went
+during training.
+
+00:00:15.055 --> 00:00:18.604
+A looped model uses the same weights at every
+pass.
+
+00:00:18.604 --> 00:00:23.217
+Usually, we run all four passes, score the
+image, and update the weights.
+
+00:00:23.497 --> 00:00:25.809
+What if we stop after one pass?
+
+00:00:25.809 --> 00:00:30.432
+We score that image, update the weights, then
+use them four times at deployment.
+
+00:00:31.152 --> 00:00:33.719
+Follow the two models from left to right.
+
+00:00:33.719 --> 00:00:35.323
+Each column adds a pass.
+
+00:00:35.323 --> 00:00:38.853
+At the far right, the little dog in front
+makes five.
+
+00:00:39.133 --> 00:00:46.671
+On GenEval, with equal time to train, one-pass
+training scores 83.6 percent.
+
+00:00:46.671 --> 00:00:49.184
+Four-pass training scores 81.0.
+
+00:00:49.904 --> 00:00:52.023
+A shorter rollout buys more updates.
+
+00:00:52.023 --> 00:00:57.322
+Give each model four hundred updates, and the
+gap shrinks to less than one point.
+
+00:00:57.602 --> 00:00:59.145
+That still leaves a question.
+
+00:00:59.145 --> 00:01:01.921
+Which pass can use what the first pass
+learned?
+
+00:01:02.641 --> 00:01:04.574
+Start with the original model.
+
+00:01:04.574 --> 00:01:08.053
+Swap in the trained weights at just one
+position.
+
+00:01:08.053 --> 00:01:09.986
+Try each position in turn.
+
+00:01:09.986 --> 00:01:11.532
+All four swaps help.
+
+00:01:11.812 --> 00:01:14.759
+The best single swap scores 81.7.
+
+00:01:14.759 --> 00:01:21.143
+Reuse those same weights at every position,
+and the score rises to 83.6.
+
+00:01:21.863 --> 00:01:24.928
+Can we always train at the shallowest depth?
+
+00:01:24.928 --> 00:01:28.376
+Take a language model that runs for thirty-two
+passes.
+
+00:01:28.376 --> 00:01:31.823
+At depth four, it rarely solves a training
+problem.
+
+00:01:32.103 --> 00:01:35.256
+At sixteen passes, it can already earn
+rewards.
+
+00:01:35.256 --> 00:01:39.591
+Training there gives the highest final score
+among the depths tested.
+
+00:01:40.311 --> 00:01:41.541
+Two green briefcases.
+
+00:01:41.541 --> 00:01:43.181
+A brush beside pliers.
+
+00:01:43.181 --> 00:01:45.232
+A helmet and a backpack.
+
+00:01:45.232 --> 00:01:48.103
+These prompts come from a different benchmark.
+
+00:01:48.103 --> 00:01:50.974
+The one-pass image model gains there too.
+
+00:01:51.254 --> 00:01:55.212
+Start where the reward can tell a better
+answer from a worse one.
+
+00:01:55.212 --> 00:01:58.256
+The same update can keep working deeper in the
+loop.

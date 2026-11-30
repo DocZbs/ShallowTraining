@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "Please cite the paper using the details below."
+title: "Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models"
+authors:
+  - family-names: Zhang
+    given-names: Boshi
+    affiliation: "Tsinghua University"
+  - family-names: Ma
+    given-names: SiYuan
+    affiliation: "Tsinghua University"
+  - family-names: Gao
+    given-names: Yudong
+    affiliation: "The Hong Kong University of Science and Technology"
+  - family-names: Zhang
+    given-names: Yutian
+    affiliation: "Zhejiang University"
+  - family-names: Zhang
+    given-names: Fenghua
+    affiliation: "University of Southern California"
+  - family-names: Huang
+    given-names: Xiaojin
+    affiliation: "Tsinghua University"
+  - family-names: Huang
+    given-names: Runhan
+    affiliation: "Tsinghua University"
+preferred-citation:
+  type: article
+  year: 2026
+  title: "Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models"
+  authors:
+    - family-names: Zhang
+      given-names: Boshi
+      affiliation: "Tsinghua University"
+    - family-names: Ma
+      given-names: SiYuan
+      affiliation: "Tsinghua University"
+    - family-names: Gao
+      given-names: Yudong
+      affiliation: "The Hong Kong University of Science and Technology"
+    - family-names: Zhang
+      given-names: Yutian
+      affiliation: "Zhejiang University"
+    - family-names: Zhang
+      given-names: Fenghua
+      affiliation: "University of Southern California"
+    - family-names: Huang
+      given-names: Xiaojin
+      affiliation: "Tsinghua University"
+    - family-names: Huang
+      given-names: Runhan
+      affiliation: "Tsinghua University"

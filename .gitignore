@@ -1,0 +1,7 @@
+.DS_Store
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.pdf
+paper/*.fls
+paper/*.fdb_latexmk
