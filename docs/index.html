@@ -14,7 +14,7 @@
     <meta property="og:description" content="Scaling Reward Fine-Tuning Across Depths in Looped Models" />
     <meta property="og:image" content="https://doczbs.github.io/ShallowTraining/media/poster.jpg" />
     <title>Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models</title>
-    <link rel="stylesheet" href="style.css?v=19" />
+    <link rel="stylesheet" href="style.css?v=20" />
     <link
       rel="preload"
       href="fonts/barlow-condensed-bold.ttf"
@@ -23,7 +23,7 @@
       crossorigin
     />
     <script defer src="page.js?v=19"></script>
-    <script defer src="experiments.js?v=18"></script>
+    <script defer src="experiments.js?v=20"></script>
   </head>
   <body>
     <header class="bar">
@@ -89,16 +89,23 @@
         </div>
       </section>
       <section class="research-layout" id="figures" aria-label="Experiments">
-        <nav class="study-menu" aria-label="Experiment sections">
-          <a href="#depth-run" aria-current="location"><span>Inference </span>depth</a>
-          <a href="#samples"><span>Image </span>samples</a>
-          <a href="#figure-3"><span>Measured </span>gains</a>
+        <nav class="study-menu" aria-label="Table of contents">
+          <span class="contents-label">Contents</span>
+          <button class="contents-toggle" type="button" aria-expanded="false" aria-controls="chapter-list" disabled hidden>Contents <span aria-hidden="true">+</span></button>
+          <ol id="chapter-list">
+            <li><a href="#depth-run" aria-current="location">One training pass, four at inference</a></li>
+            <li><a href="#samples">GenEval samples</a></li>
+            <li><a href="#long-prompts">Following a longer prompt</a></li>
+            <li><a href="#figure-3">Does the gain survive another pass?</a></li>
+            <li><a href="#prediction-change">Where the prediction changes</a></li>
+            <li><a href="#shallow-feedback">When does shallow feedback carry over?</a></li>
+          </ol>
         </nav>
         <div class="story">
-        <div class="depth-run" id="depth-run">
+        <div class="depth-run" id="depth-run" tabindex="-1">
           <div class="depth-stage">
             <div class="study-copy">
-              <h2 id="figures-title">One training pass, four at inference</h2>
+              <h2 id="figures-title" class="chapter-heading" data-chapter="1">One training pass, four at inference</h2>
               <p>
                 Both models use the same recurrent block. Shallow receives its training reward after one pass through it. Full receives its reward after four.
               </p>
@@ -147,9 +154,9 @@
           </div>
         </div>
 
-      <section class="showcase" id="samples" aria-labelledby="samples-heading">
+      <section class="showcase" id="samples" tabindex="-1" aria-labelledby="samples-heading">
         <div class="showcase-heading">
-          <h2 id="samples-heading">GenEval samples</h2>
+          <h2 id="samples-heading" class="chapter-heading" data-chapter="2">GenEval samples</h2>
           <div class="sample-actions">
             <button type="button" id="sample-motion" aria-controls="sample-rail" disabled hidden>Pause</button>
             <a href="figures/figure-2.webp" aria-label="Open full GenEval figure">Fig. 2 ↗</a>
@@ -653,9 +660,9 @@
           </div>
         </div>
       </section>
-        <section class="study long-prompts" id="long-prompts" aria-labelledby="long-prompt-title">
+        <section class="study long-prompts" id="long-prompts" tabindex="-1" aria-labelledby="long-prompt-title">
           <div class="study-copy">
-            <h3 id="long-prompt-title">Following a longer prompt</h3>
+            <h2 id="long-prompt-title" class="chapter-heading" data-chapter="3">Following a longer prompt</h2>
             <p>
               DPG-Bench scores the details of a scene across four samples. In these selected examples, look for
               the requested objects, their colors and their positions.
@@ -724,9 +731,9 @@
           </div>
         </section>
 
-        <section class="study" id="figure-3" aria-labelledby="gain-title">
+        <section class="study" id="figure-3" tabindex="-1" aria-labelledby="gain-title">
           <div class="study-copy">
-            <h3 id="gain-title">Does the gain survive another pass?</h3>
+            <h2 id="gain-title" class="chapter-heading" data-chapter="4">Does the gain survive another pass?</h2>
             <p>
               Across 400 prompts, the median gain over Base stays positive from one to eight passes. HPSv2.1
               finds the same pattern even though the models trained on PickScore.
@@ -811,9 +818,12 @@
               </div>
             </div>
           </figure>
+        </section>
+
+        <section class="map-study" id="prediction-change" tabindex="-1" aria-labelledby="prediction-title">
           <figure class="prediction-sequence">
             <figcaption>
-              <h3>Where the prediction changes</h3>
+              <h2 id="prediction-title" class="chapter-heading" data-chapter="5">Where the prediction changes</h2>
               <p>On the same noisy input, the one-pass update still changes the prediction at four and eight passes. Brighter regions show a larger difference from Base.</p>
             </figcaption>
             <div class="prediction-images">
@@ -841,9 +851,9 @@
           </details>
         </section>
 
-        <section class="study feedback-study" id="shallow-feedback" aria-labelledby="feedback-title">
+        <section class="study feedback-study" id="shallow-feedback" tabindex="-1" aria-labelledby="feedback-title">
           <div class="study-copy">
-            <h3 id="feedback-title">When does shallow feedback carry over?</h3>
+            <h2 id="feedback-title" class="chapter-heading" data-chapter="6">When does shallow feedback carry over?</h2>
             <p>
               On selected ChartQA questions, training improves answers at both depths. On the geometry
               questions, more one-pass answers become correct, yet fewer are correct at two passes.

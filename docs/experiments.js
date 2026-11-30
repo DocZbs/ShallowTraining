@@ -3,9 +3,48 @@
   const status = document.querySelector("#study-status");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const narrow = matchMedia("(max-width: 780px)");
-  const chapterLinks = Array.from(document.querySelectorAll(".study-menu a"));
+  const menu = document.querySelector(".study-menu");
+  const contentsButton = menu.querySelector(".contents-toggle");
+  const contentsList = menu.querySelector("ol");
+  const compactContents = matchMedia("(max-width: 1090px)");
+  const chapterLinks = Array.from(contentsList.querySelectorAll("a"));
   const chapters = chapterLinks.map(link => document.getElementById(link.hash.slice(1)));
   let activeChapter = 0;
+
+  function setContentsOpen(open) {
+    contentsButton.setAttribute("aria-expanded", String(open));
+    contentsList.hidden = compactContents.matches && !open;
+  }
+
+  function layoutContents() {
+    contentsButton.hidden = !compactContents.matches;
+    menu.classList.toggle("compact", compactContents.matches);
+    setContentsOpen(false);
+  }
+
+  contentsButton.addEventListener("click", () => {
+    setContentsOpen(contentsButton.getAttribute("aria-expanded") !== "true");
+  });
+  menu.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (!link || !compactContents.matches) return;
+    setContentsOpen(false);
+    document.getElementById(link.hash.slice(1)).focus({ preventScroll: true });
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || contentsList.hidden || !compactContents.matches) return;
+    setContentsOpen(false);
+    contentsButton.focus({ preventScroll: true });
+  });
+  menu.addEventListener("focusout", event => {
+    if (compactContents.matches && !menu.contains(event.relatedTarget)) setContentsOpen(false);
+  });
+  document.addEventListener("pointerdown", event => {
+    if (compactContents.matches && !menu.contains(event.target)) setContentsOpen(false);
+  });
+  compactContents.addEventListener("change", layoutContents);
+  contentsButton.disabled = false;
+  layoutContents();
 
   function updateChapter() {
     const readingLine = window.innerHeight * .35;
@@ -116,7 +155,7 @@
   function layoutDepth() {
     updateChapter();
     const sticky = narrow.matches ? plate : stage;
-    const inset = narrow.matches ? 12 : Math.max(12, Math.min(48, window.innerHeight * .05));
+    const inset = (narrow.matches ? 12 : Math.max(12, Math.min(48, window.innerHeight * .05))) + contentsButton.offsetHeight;
     pinned = !motion.matches && sticky.offsetHeight + inset + 12 < window.innerHeight;
     run.classList.toggle("is-pinned", pinned);
     cue.hidden = !pinned;
