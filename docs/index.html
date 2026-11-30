@@ -14,7 +14,7 @@
     <meta property="og:description" content="Scaling Reward Fine-Tuning Across Depths in Looped Models" />
     <meta property="og:image" content="https://doczbs.github.io/ShallowTraining/media/poster.jpg" />
     <title>Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models</title>
-    <link rel="stylesheet" href="style.css?v=24" />
+    <link rel="stylesheet" href="style.css?v=25" />
     <link
       rel="preload"
       href="fonts/barlow-condensed-bold.ttf"
@@ -1345,7 +1345,7 @@
               <a href="figures/figure-6.webp"
                 >Questions and response distributions <span aria-hidden="true">↗</span></a
               >
-              <a href="figures/responses/geometry3k-sampling.gif">Geometry3K animation (GIF) <span aria-hidden="true">↗</span></a>
+              <a href="figures/responses/geometry3k-sampling.gif?v=25">Geometry3K 3D animation (GIF) <span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <div class="feedback-evidence">
@@ -1440,13 +1440,13 @@
               </div>
               <figure class="response-density" id="chartqa-distribution" aria-labelledby="chartqa-density-title">
                 <figcaption>
-                  <h4 id="chartqa-density-title">ChartQA response distributions</h4>
+                  <h4 id="chartqa-density-title">ChartQA 3D response densities</h4>
                   <p>Each step adds one answer from each of three questions, up to 32 per question.
-                    Nearby points represent responses with similar text.</p>
+                    The two horizontal axes place responses with similar text near one another. Height shows density.</p>
                 </figcaption>
                 <div class="density-key">
-                  <span class="all-response-key">All responses</span>
-                  <span class="correct-response-key">Correct-answer density</span>
+                  <span class="all-response-key">All responses · gray mesh</span>
+                  <span class="correct-response-key">Correct responses · blue surface</span>
                 </div>
                 <div class="density-depths">
                   <section class="density-depth" aria-label="1 pass">
@@ -1458,16 +1458,16 @@
                       <figure class="density-map" data-counts="1 1 1 1 2 2 2 2 2 2 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 4 4 4 4 4 5 5">
                         <figcaption>Base</figcaption>
                         <div class="density-field">
-                          <img src="figures/responses/chartqa-base-1.webp" width="1920" height="960"
-                            loading="lazy" decoding="async" alt="Projected ChartQA response distribution for Base at 1 pass." />
+                          <img src="figures/responses/chartqa-base-1.webp?v=25" width="1920" height="960"
+                            loading="lazy" decoding="async" alt="Three-dimensional ChartQA response density for Base at 1 pass." />
                         </div>
                         <p><b data-correct>5</b> / <span data-total>96</span> correct</p>
                       </figure>
                       <figure class="density-map" data-counts="2 5 7 9 12 15 18 21 23 25 28 30 33 35 38 41 43 46 48 51 54 57 59 61 64 66 68 71 74 76 79 81">
                         <figcaption>Shallow</figcaption>
                         <div class="density-field">
-                          <img src="figures/responses/chartqa-shallow-1.webp" width="1920" height="960"
-                            loading="lazy" decoding="async" alt="Projected ChartQA response distribution for Shallow at 1 pass." />
+                          <img src="figures/responses/chartqa-shallow-1.webp?v=25" width="1920" height="960"
+                            loading="lazy" decoding="async" alt="Three-dimensional ChartQA response density for Shallow at 1 pass." />
                         </div>
                         <p><b data-correct>81</b> / <span data-total>96</span> correct</p>
                       </figure>
@@ -1482,16 +1482,16 @@
                       <figure class="density-map" data-counts="2 3 5 5 7 9 11 12 13 14 16 19 21 22 23 24 25 27 29 29 32 33 34 35 35 36 38 39 40 40 42 44">
                         <figcaption>Base</figcaption>
                         <div class="density-field">
-                          <img src="figures/responses/chartqa-base-2.webp" width="1920" height="960"
-                            loading="lazy" decoding="async" alt="Projected ChartQA response distribution for Base at 2 passes." />
+                          <img src="figures/responses/chartqa-base-2.webp?v=25" width="1920" height="960"
+                            loading="lazy" decoding="async" alt="Three-dimensional ChartQA response density for Base at 2 passes." />
                         </div>
                         <p><b data-correct>44</b> / <span data-total>96</span> correct</p>
                       </figure>
                       <figure class="density-map" data-counts="1 4 7 10 13 15 17 19 22 25 27 28 31 33 36 39 42 45 46 47 50 53 55 58 60 62 65 68 71 74 77 80">
                         <figcaption>Shallow</figcaption>
                         <div class="density-field">
-                          <img src="figures/responses/chartqa-shallow-2.webp" width="1920" height="960"
-                            loading="lazy" decoding="async" alt="Projected ChartQA response distribution for Shallow at 2 passes." />
+                          <img src="figures/responses/chartqa-shallow-2.webp?v=25" width="1920" height="960"
+                            loading="lazy" decoding="async" alt="Three-dimensional ChartQA response density for Shallow at 2 passes." />
                         </div>
                         <p><b data-correct>80</b> / <span data-total>96</span> correct</p>
                       </figure>
@@ -1504,8 +1504,8 @@
                   <input id="chartqa-sample-count" type="range" min="3" max="96" step="3" value="96" disabled>
                   <output for="chartqa-sample-count" aria-live="off">96 / 96</output>
                 </div>
-                <p class="density-note">Contours trace the distribution of all sampled answers. Darker blue marks a higher
-                  density of correct answers. All four maps share the same projection, bandwidth and color scale.</p>
+                <p class="density-note">The blue surface uses all 96 samples as its denominator. All four panels share a viewing angle,
+                  response space, smoothing bandwidth and height scale.</p>
               </figure>
             </section>
             <section class="response-task">
@@ -1595,13 +1595,13 @@
               </div>
               <figure class="response-density" id="geo3k-distribution" aria-labelledby="geo3k-density-title">
                 <figcaption>
-                  <h4 id="geo3k-density-title">Geometry3K response distributions</h4>
+                  <h4 id="geo3k-density-title">Geometry3K 3D response densities</h4>
                   <p>Each step adds one answer from each of three questions, up to 32 per question.
-                    Nearby points represent responses with similar text.</p>
+                    The two horizontal axes place responses with similar text near one another. Height shows density.</p>
                 </figcaption>
                 <div class="density-key">
-                  <span class="all-response-key">All responses</span>
-                  <span class="correct-response-key">Correct-answer density</span>
+                  <span class="all-response-key">All responses · gray mesh</span>
+                  <span class="correct-response-key">Correct responses · blue surface</span>
                 </div>
                 <div class="density-depths">
                   <section class="density-depth" aria-label="1 pass">
@@ -1613,16 +1613,16 @@
                       <figure class="density-map" data-counts="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0">
                         <figcaption>Base</figcaption>
                         <div class="density-field">
-                          <img src="figures/responses/geo3k-base-1.webp" width="1920" height="960"
-                            loading="lazy" decoding="async" alt="Projected Geometry3K response distribution for Base at 1 pass." />
+                          <img src="figures/responses/geo3k-base-1.webp?v=25" width="1920" height="960"
+                            loading="lazy" decoding="async" alt="Three-dimensional Geometry3K response density for Base at 1 pass." />
                         </div>
                         <p><b data-correct>0</b> / <span data-total>96</span> correct</p>
                       </figure>
                       <figure class="density-map" data-counts="1 1 1 2 2 3 4 4 4 4 5 6 6 6 6 6 6 6 7 7 8 9 9 10 10 10 10 11 12 12 12 13">
                         <figcaption>Shallow</figcaption>
                         <div class="density-field">
-                          <img src="figures/responses/geo3k-shallow-1.webp" width="1920" height="960"
-                            loading="lazy" decoding="async" alt="Projected Geometry3K response distribution for Shallow at 1 pass." />
+                          <img src="figures/responses/geo3k-shallow-1.webp?v=25" width="1920" height="960"
+                            loading="lazy" decoding="async" alt="Three-dimensional Geometry3K response density for Shallow at 1 pass." />
                         </div>
                         <p><b data-correct>13</b> / <span data-total>96</span> correct</p>
                       </figure>
@@ -1637,16 +1637,16 @@
                       <figure class="density-map" data-counts="2 4 6 8 11 12 13 16 18 19 20 22 23 25 28 30 33 34 35 38 40 43 46 49 51 53 55 57 60 62 64 66">
                         <figcaption>Base</figcaption>
                         <div class="density-field">
-                          <img src="figures/responses/geo3k-base-2.webp" width="1920" height="960"
-                            loading="lazy" decoding="async" alt="Projected Geometry3K response distribution for Base at 2 passes." />
+                          <img src="figures/responses/geo3k-base-2.webp?v=25" width="1920" height="960"
+                            loading="lazy" decoding="async" alt="Three-dimensional Geometry3K response density for Base at 2 passes." />
                         </div>
                         <p><b data-correct>66</b> / <span data-total>96</span> correct</p>
                       </figure>
                       <figure class="density-map" data-counts="1 1 4 5 8 9 12 14 15 16 18 20 21 24 26 27 27 29 31 31 32 32 32 34 35 37 39 41 43 45 46 48">
                         <figcaption>Shallow</figcaption>
                         <div class="density-field">
-                          <img src="figures/responses/geo3k-shallow-2.webp" width="1920" height="960"
-                            loading="lazy" decoding="async" alt="Projected Geometry3K response distribution for Shallow at 2 passes." />
+                          <img src="figures/responses/geo3k-shallow-2.webp?v=25" width="1920" height="960"
+                            loading="lazy" decoding="async" alt="Three-dimensional Geometry3K response density for Shallow at 2 passes." />
                         </div>
                         <p><b data-correct>48</b> / <span data-total>96</span> correct</p>
                       </figure>
@@ -1659,8 +1659,8 @@
                   <input id="geo3k-sample-count" type="range" min="3" max="96" step="3" value="96" disabled>
                   <output for="geo3k-sample-count" aria-live="off">96 / 96</output>
                 </div>
-                <p class="density-note">Contours trace the distribution of all sampled answers. Darker blue marks a higher
-                  density of correct answers. All four maps share the same projection, bandwidth and color scale.</p>
+                <p class="density-note">The blue surface uses all 96 samples as its denominator. All four panels share a viewing angle,
+                  response space, smoothing bandwidth and height scale.</p>
               </figure>
             </section>
           </div>
