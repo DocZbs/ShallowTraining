@@ -99,7 +99,7 @@
             <li><a href="#long-prompts">Following a longer prompt</a></li>
             <li><a href="#figure-3">Does the gain survive another pass?</a></li>
             <li><a href="#prediction-change">Where the prediction changes</a></li>
-            <li><a href="#shallow-feedback">When does shallow feedback carry over?</a></li>
+            <li><a href="#shallow-feedback">What can the reward distinguish at one pass?</a></li>
           </ol>
         </nav>
         <div class="story">
@@ -1336,22 +1336,23 @@
 
         <section class="study feedback-study" id="shallow-feedback" tabindex="-1" aria-labelledby="feedback-title">
           <div class="study-copy">
-            <h2 id="feedback-title" class="chapter-heading" data-chapter="6">When does shallow feedback carry over?</h2>
+            <h2 id="feedback-title" class="chapter-heading" data-chapter="6">What can the reward distinguish at one pass?</h2>
             <p>
-              On selected ChartQA questions, training improves answers at both depths. On the geometry questions, more
-              one-pass answers become correct, yet fewer are correct at two passes.
+              Shallow fine-tunes SenseNova on one-pass answers. For the same question, the verifier gives a correct
+              answer 1 and a wrong answer 0. When both appear in a group, the update favors the correct answers.
+              If every answer is wrong, the reward gives the update no preference within that group.
             </p>
             <div class="source-links">
               <a href="figures/figure-6.webp"
                 >Questions and response distributions <span aria-hidden="true">↗</span></a
               >
-              <a href="figures/responses/geometry3k-sampling.gif?v=25">Geometry3K 3D animation (GIF) <span aria-hidden="true">↗</span></a>
+              <a href="figures/responses/geometry3k-sampling.gif?v=26">Geometry3K 3D animation (GIF) <span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <div class="feedback-evidence">
             <p class="plate-deck">
-              The six questions below show greedy answers at two passes. The maps beneath them show how the same
-              models answer these questions under repeated sampling at each inference depth.
+              The examples show greedy answers at two passes. The maps compare Base and Shallow on the same held-out
+              questions, with 32 sampled answers per question at each inference depth.
             </p>
             <section class="response-task">
               <h3>ChartQA</h3>
@@ -1441,12 +1442,12 @@
               <figure class="response-density" id="chartqa-distribution" aria-labelledby="chartqa-density-title">
                 <figcaption>
                   <h4 id="chartqa-density-title">ChartQA 3D response densities</h4>
-                  <p>Each step adds one answer from each of three questions, up to 32 per question.
-                    The two horizontal axes place responses with similar text near one another. Height shows density.</p>
+                  <p>On two of these three chart questions, Base already produces both right and wrong answers in one pass.
+                    Across all three, rewarded answers rise from 5 to 81 at one pass and from 44 to 80 at two passes after training.</p>
                 </figcaption>
                 <div class="density-key">
                   <span class="all-response-key">All responses · gray mesh</span>
-                  <span class="correct-response-key">Correct responses · blue surface</span>
+                  <span class="correct-response-key">Reward 1 (correct) · blue surface</span>
                 </div>
                 <div class="density-depths">
                   <section class="density-depth" aria-label="1 pass">
@@ -1504,8 +1505,8 @@
                   <input id="chartqa-sample-count" type="range" min="3" max="96" step="3" value="96" disabled>
                   <output for="chartqa-sample-count" aria-live="off">96 / 96</output>
                 </div>
-                <p class="density-note">The blue surface uses all 96 samples as its denominator. All four panels share a viewing angle,
-                  response space, smoothing bandwidth and height scale.</p>
+                <p class="density-note">Each frame adds one answer per question. Similar responses lie near each other on the horizontal axes.
+                  Height shows density on a common scale, with all 96 samples as the denominator.</p>
               </figure>
             </section>
             <section class="response-task">
@@ -1596,12 +1597,12 @@
               <figure class="response-density" id="geo3k-distribution" aria-labelledby="geo3k-density-title">
                 <figcaption>
                   <h4 id="geo3k-density-title">Geometry3K 3D response densities</h4>
-                  <p>Each step adds one answer from each of three questions, up to 32 per question.
-                    The two horizontal axes place responses with similar text near one another. Height shows density.</p>
+                  <p>All 96 one-pass Base answers earn 0. The gray peaks are clusters of wrong answers that receive the
+                    same reward. After training, 13 answers earn 1 at one pass, while the two-pass count falls from 66 to 48.</p>
                 </figcaption>
                 <div class="density-key">
                   <span class="all-response-key">All responses · gray mesh</span>
-                  <span class="correct-response-key">Correct responses · blue surface</span>
+                  <span class="correct-response-key">Reward 1 (correct) · blue surface</span>
                 </div>
                 <div class="density-depths">
                   <section class="density-depth" aria-label="1 pass">
@@ -1659,8 +1660,8 @@
                   <input id="geo3k-sample-count" type="range" min="3" max="96" step="3" value="96" disabled>
                   <output for="geo3k-sample-count" aria-live="off">96 / 96</output>
                 </div>
-                <p class="density-note">The blue surface uses all 96 samples as its denominator. All four panels share a viewing angle,
-                  response space, smoothing bandwidth and height scale.</p>
+                <p class="density-note">Each frame adds one answer per question. Similar responses lie near each other on the horizontal axes.
+                  Height shows density on a common scale, with all 96 samples as the denominator.</p>
               </figure>
             </section>
           </div>
