@@ -813,3 +813,77 @@ footer :focus-visible { outline-color: var(--copper); }
 @media (prefers-reduced-motion: reduce) {
   .mesh-surface, .density-depth { transition: none; }
 }
+
+/* Project frontispiece */
+:root {
+  --paper:#faf9f5; --reading-paper:#faf9f5; --ink:#142545;
+  --secondary:#485770; --rule:#d3d9e1; --cover:#122546;
+  --cover-ink:#fffefa; --cover-muted:#c9d5e8; --amber:#ffc783;
+  --copper:#2355ba; --accent:#2355ba;
+}
+.bar,.spread { color:var(--ink); background:var(--paper); }
+.bar { min-height:76px; border-bottom:1px solid var(--rule); }
+.home { width:auto; text-decoration:none; }
+.home i { background:var(--paper); border-color:var(--accent); }
+.home i:last-of-type { background:var(--accent); }
+.home span { margin-left:19px; font:600 19px var(--serif); letter-spacing:-.035em; }
+.bar nav a { font-size:14px; font-weight:500; }
+.bar .paper-link,.film-start { background:var(--ink); color:white; border-radius:100px; min-height:40px; }
+.bar :focus-visible,.spread :focus-visible { outline-color:var(--accent); }
+.spread {
+  grid-template-areas:"heading film" "byline byline";
+  grid-template-columns:1.09fr 1fr; align-items:center;
+  gap:clamp(26px,3vw,48px) 2%;
+  padding-block:clamp(40px,4vw,64px) 30px;
+  border-bottom:1px solid var(--rule);
+}
+.kicker,.contents-label { font: 500 12px/1.4 var(--mono); text-transform:uppercase; letter-spacing:.12em; color:var(--accent); }
+.kicker { margin-bottom:22px; }
+.title-lead,.title-lead em { font:500 12.7cqi/1.02 var(--serif); letter-spacing:-.06em; }
+.title-lead em { font-size:1.19em; font-style:italic; color:var(--accent); }
+.title-subject { color:var(--secondary); font:400 clamp(19px,1.75vw,27px)/1.32 var(--sans); max-width:34ch; letter-spacing:-.026em; }
+.byline { border-top:1px solid var(--rule); padding-top:24px; width:100%; }
+.authors { color:var(--ink); display:flex; flex-wrap:wrap; gap:4px 1.3em; font:500 clamp(17px,1.39vw,21px)/1.5 var(--serif); }
+.authors > div { display:contents; }
+.authors a { text-decoration-color:#8fa9dc; }
+.byline sup { color:var(--accent); }
+.credits { color:var(--secondary); font-size:14px; margin-top:10px; }
+.affiliations { display:flex; flex-wrap:wrap; gap:4px 1.5em; }
+.credits p { font-size:13px; }
+.film { aspect-ratio:640/420; display:grid; align-items:center; }
+.film.is-cover video { display:none; }
+.loops { display:none; position:absolute; inset:0; width:100%; height:94%; fill:none; stroke:var(--accent); stroke-width:.82; }
+.is-cover .loops { display:block; background:var(--paper); }
+.loops g { transform-box:fill-box; transform-origin:center; }
+.loops g:first-child { stroke:#c66b25; }
+.loops g:nth-child(2) { opacity:.52; animation-delay:-2s; }
+.loops g:nth-child(3) { opacity:.75; animation-delay:-4s; }
+.loops g:nth-child(4) { animation-delay:-6s; }
+@media(prefers-reduced-motion:no-preference) {
+  .is-cover .loops g { animation-name:recur; animation-duration:9s; animation-iteration-count:infinite; animation-timing-function:ease-in-out; }
+  @keyframes recur { 0%,100% { transform:rotate(-7deg) scaleX(.96); } 50% { transform:rotate(9deg) scaleX(.83) translateY(6px); } }
+}
+.film-start { font-size:15px; bottom:0; border:none; padding:12px 21px; }
+.film-start:hover { background:var(--accent); color:white; }
+.study-menu { font:400 15px/1.4 var(--sans); }
+.study-menu a[aria-current="location"] { background:#eaf0fc; color:var(--accent); }
+.study-menu a::before { font:12px var(--mono); color:var(--accent); }
+.reading-abstract h2,.story .chapter-heading { font-weight:550; letter-spacing:-.04em; }
+.reading-abstract p { line-height:1.6; color:var(--secondary); }
+#citation pre { font-size:14px; }
+@media(max-width:780px) {
+  .spread { grid-template-areas:"heading" "film" "byline"; grid-template-columns:minmax(0,1fr); padding-block:32px 24px; }
+  .home span { display:none; }
+  .bar { min-height:62px; }
+  .film { width:min(100%,490px); }
+  .kicker { margin-bottom:15px; font-size:11px; }
+  .title-subject { font-size:clamp(18px,4.7vw,23px); }
+  .authors { gap:4px .8em; }
+  .credits { font-size:13px; }
+  .affiliations { display:grid; }
+}
+@media(max-width:540px) {
+  .bar .cite { display:none; }
+  .bar .paper-link { padding-inline:12px; }
+  .film-start { font-size:14px; min-height:36px; padding:10px 16px; }
+}

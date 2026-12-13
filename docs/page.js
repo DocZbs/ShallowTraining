@@ -101,3 +101,22 @@ filmStart.addEventListener("click", () => {
 film.addEventListener("play", () => showFilmCover(false));
 filmStart.disabled = false;
 showFilmCover(film.paused && film.currentTime === 0);
+
+// Four projections of the same loop. Keep the video and its native controls as fallback.
+const loops = document.querySelector(".loops");
+for (let pass = 0; pass < 4; pass++) {
+  const layer = document.createElementNS(loops.namespaceURI, "g");
+  for (let i = 0; i < 31; i++) {
+    const path = document.createElementNS(loops.namespaceURI, "path");
+    const u = i / 30;
+    const x = 176 + 96 * pass;
+    const y = 209 - 18 * pass;
+    const dx = 102 + 42 * u;
+    const dy = 96 + 50 * u;
+    path.setAttribute("d", `M ${x} ${y-dy}
+      C ${x+dx} ${y-dy-30}, ${x+dx+50} ${y+dy-88*u}, ${x} ${y+dy}
+      C ${x-dx-50} ${y+dy+12}, ${x-dx} ${y-dy+125*u}, ${x} ${y-dy} Z`);
+    layer.append(path);
+  }
+  loops.append(layer);
+}
