@@ -14,7 +14,7 @@
     <meta property="og:description" content="Scaling Reward Fine-Tuning Across Depths in Looped Models" />
     <meta property="og:image" content="https://doczbs.github.io/ShallowTraining/media/poster.jpg" />
     <title>Shallow Training, Deep Gains: Scaling Reward Fine-Tuning Across Depths in Looped Models</title>
-    <link rel="stylesheet" href="style.css?v=31" />
+    <link rel="stylesheet" href="style.css?v=32" />
     <link
       rel="preload"
       href="fonts/barlow-condensed-bold.ttf"
@@ -22,7 +22,7 @@
       type="font/ttf"
       crossorigin
     />
-    <script defer src="page.js?v=20"></script>
+    <script defer src="page.js?v=21"></script>
     <script defer src="experiments.js?v=28"></script>
   </head>
   <body>
@@ -33,41 +33,16 @@
       <nav aria-label="Project">
         <a href="#depth-run">Experiments</a>
         <a class="cite" href="#citation">Cite</a>
-        <a class="repo-link" href="https://github.com/DocZbs/ShallowTraining">GitHub <span aria-hidden="true">↗</span></a>
-        <a class="paper-link" href="paper.pdf" aria-label="Read the paper (PDF)">Paper <span class="pdf-label">PDF</span><span aria-hidden="true">↗</span></a>
       </nav>
     </header>
     <main id="top">
       <section class="spread">
         <div class="heading">
-          <div class="kicker">Looped models &nbsp; / &nbsp; 2026</div>
           <h1>
             <span class="title-lead">Shallow Training, <em>Deep Gains<span class="sr-only">:</span></em></span>
             <span class="title-subject">Scaling Reward Fine-Tuning Across Depths in Looped Models</span>
           </h1>
         </div>
-        <section class="film" id="film" aria-label="Research film">
-          <video
-            controls
-            controlslist="nodownload"
-            playsinline
-            preload="metadata"
-            poster="media/poster.jpg?v=plates"
-            aria-label="Two-minute film on learning at shallow depth and reusing the trained weights at deployment"
-          >
-            <source src="media/overview.mp4?v=shared-core-21" type="video/mp4" />
-            <track
-              kind="captions"
-              srclang="en"
-              label="English"
-              src="media/captions.vtt?v=shared-core-21"
-            />
-          </video>
-          <svg class="loops" viewBox="0 0 640 420" aria-hidden="true"></svg>
-          <button class="film-start" type="button" aria-label="Play the research film" disabled hidden>
-            <span class="play-symbol" aria-hidden="true"></span>Play film
-          </button>
-        </section>
         <div class="byline">
           <div class="authors">
             <div>
@@ -90,6 +65,32 @@
             <p>* Equal contribution &nbsp; † Project lead</p>
           </div>
         </div>
+        <nav class="resources" aria-label="Paper and code">
+          <a class="paper-link" href="paper.pdf" aria-label="Read the paper (PDF)">Paper <span class="pdf-label">PDF</span><span aria-hidden="true">↗</span></a>
+          <a class="repo-link" href="https://github.com/DocZbs/ShallowTraining">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+        <section class="film" id="film" aria-label="Research film">
+          <video
+            controls
+            controlslist="nodownload"
+            playsinline
+            preload="metadata"
+            poster="media/poster.jpg?v=plates"
+            aria-label="Two-minute film on learning at shallow depth and reusing the trained weights at deployment"
+          >
+            <source src="media/overview.mp4?v=shared-core-21" type="video/mp4" />
+            <track
+              kind="captions"
+              srclang="en"
+              label="English"
+              src="media/captions.vtt?v=shared-core-21"
+            />
+          </video>
+          <svg class="loops" viewBox="0 0 920 320" aria-hidden="true"></svg>
+          <button class="film-start" type="button" aria-label="Play the research film" disabled hidden>
+            <span class="play-symbol" aria-hidden="true"></span>Play film
+          </button>
+        </section>
       </section>
       <section class="research-layout" id="figures" aria-label="Experiments">
         <nav class="study-menu" aria-label="Table of contents">
@@ -97,12 +98,12 @@
           <button class="contents-toggle" type="button" aria-expanded="false" aria-controls="chapter-list" disabled hidden>Contents <span aria-hidden="true">+</span></button>
           <ol id="chapter-list">
             <li class="abstract-entry"><a href="#abstract" aria-current="location">Abstract</a></li>
-            <li><a href="#depth-run">One training pass, four at inference</a></li>
+            <li><a href="#depth-run">Training vs. inference</a></li>
             <li><a href="#samples">GenEval samples</a></li>
-            <li><a href="#long-prompts">Following a longer prompt</a></li>
-            <li><a href="#figure-3">Does the gain survive another pass?</a></li>
-            <li><a href="#prediction-change">Where the prediction changes</a></li>
-            <li><a href="#shallow-feedback">What can the reward distinguish at one pass?</a></li>
+            <li><a href="#long-prompts">Long prompts</a></li>
+            <li><a href="#figure-3">Additional passes</a></li>
+            <li><a href="#prediction-change">Prediction changes</a></li>
+            <li><a href="#shallow-feedback">Reward signals</a></li>
           </ol>
         </nav>
         <div class="story">

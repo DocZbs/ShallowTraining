@@ -106,13 +106,13 @@ showFilmCover(film.paused && film.currentTime === 0);
 const loops = document.querySelector(".loops");
 for (let pass = 0; pass < 4; pass++) {
   const layer = document.createElementNS(loops.namespaceURI, "g");
-  for (let i = 0; i < 31; i++) {
+  for (let i = 0; i < 23; i++) {
     const path = document.createElementNS(loops.namespaceURI, "path");
-    const u = i / 30;
-    const x = 176 + 96 * pass;
-    const y = 209 - 18 * pass;
-    const dx = 102 + 42 * u;
-    const dy = 96 + 50 * u;
+    const u = i / 22;
+    const x = 202 + 172 * pass;
+    const y = 169 - 8 * pass;
+    const dx = 142 + 56 * u;
+    const dy = 77 + 39 * u;
     path.setAttribute("d", `M ${x} ${y-dy}
       C ${x+dx} ${y-dy-30}, ${x+dx+50} ${y+dy-88*u}, ${x} ${y+dy}
       C ${x-dx-50} ${y+dy+12}, ${x-dx} ${y-dy+125*u}, ${x} ${y-dy} Z`);
