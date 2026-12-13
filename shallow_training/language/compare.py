@@ -1,6 +1,8 @@
 """Paired comparison of task-level evaluation records."""
 import argparse
 import json
+import math
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -9,15 +11,46 @@ import numpy as np
 
 def records(run, loops):
     path = Path(run) / f"loop{loops}_records.jsonl"
-    return {r["id"]: r for r in map(json.loads, path.read_text().splitlines())} if path.exists() else None
+    rows = {}
+    with path.open() as source:
+        for line, raw in enumerate(source, 1):
+            try:
+                row = json.loads(raw)
+                key, task, score = row["id"], row["task"], row["score"]
+                if not all(isinstance(v, str) and v.strip() for v in (key, task)):
+                    raise ValueError("expected nonempty id and task")
+                if not isinstance(score, (float, int)) or not math.isfinite(score):
+                    raise ValueError("expected a finite score")
+                if key in rows:
+                    raise ValueError(f"duplicate id {key!r}")
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ValueError(f"{path}:{line}: {exc}") from exc
+            rows[key] = row
+    if not rows:
+        raise ValueError(f"No evaluation records in {path}")
+    return rows
+
+
+def reference_depths(run):
+    manifest = Path(run) / "manifest.json"
+    if manifest.exists():
+        depths = json.loads(manifest.read_text())["loops"]
+    else:
+        depths = sorted(int(m[1]) for path in Path(run).glob("loop*_records.jsonl")
+                        if (m := re.fullmatch(r"loop([1-9][0-9]*)_records.jsonl", path.name)))
+    if not depths:
+        raise ValueError(f"No depth records found in {run}")
+    return depths
 
 
 def paired(ref, new, draws=2000, seed=20261031):
     """Per-task and macro paired differences (percentage points) between two record sets."""
-    if sorted(ref) != sorted(new):
+    if ref.keys() != new.keys():
         raise ValueError("Runs do not score the same prompts")
     by = defaultdict(lambda: defaultdict(list))
     for i, r in ref.items():
+        if r["task"] != new[i]["task"]:
+            raise ValueError(f"Task mismatch for {i!r}")
         by[r["task"]][i.split("#")[0]].append(100 * (new[i]["score"] - r["score"]))
     rng = np.random.default_rng(seed)
     tasks, boot = {}, []
@@ -44,16 +77,15 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--ref", required=True)
     p.add_argument("--runs", nargs="+", required=True)
-    p.add_argument("--loops", type=int, nargs="+", default=[1, 2, 3, 4, 5, 6, 7, 8])
+    p.add_argument("--loops", type=int, nargs="+", help="Required depths (default: all depths in --ref)")
     p.add_argument("--out", required=True)
     a = p.parse_args()
+    depths = a.loops or reference_depths(a.ref)
     out = dict(ref=a.ref, runs={})
     for run in a.runs:
         per_depth = {}
-        for loops in a.loops:
+        for loops in depths:
             ref, new = records(a.ref, loops), records(run, loops)
-            if ref is None or new is None:
-                continue
             per_depth[loops] = dict(ref=accuracy(ref), run=accuracy(new), paired=paired(ref, new))
             d = per_depth[loops]["paired"]
             print(f"{Path(run).name} - {Path(a.ref).name} @ {loops} loops: macro {d['macro_delta']:+.2f} "

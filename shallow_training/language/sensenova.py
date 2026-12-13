@@ -14,6 +14,8 @@ Image questions (shallow_training/language/tasks.py VISION) go through the model
 import json
 from pathlib import Path
 
+from .looped import write_depth_view
+
 
 def depth_dir(model_dir, passes, out):
     """`out` = `model_dir` with loop_settings set to `passes` passes (idempotent). Returns `out`."""
@@ -22,12 +24,7 @@ def depth_dir(model_dir, passes, out):
     if config.get("model_type") != "sensenova_loop":
         raise ValueError(f"Not a SenseNova Loop checkpoint: {model_dir}")
     config["loop_settings"] = dict(config["loop_settings"], counts=[int(passes)], eval_count=int(passes))
-    out.mkdir(parents=True, exist_ok=True)
-    for f in model_dir.iterdir():
-        if f.name != "config.json" and not (out / f.name).exists():
-            (out / f.name).symlink_to(f)
-    (out / "config.json").write_text(json.dumps(config, indent=2))
-    return out
+    return write_depth_view(model_dir, out, config)
 
 
 def load(model_dir, device, dtype="bfloat16"):

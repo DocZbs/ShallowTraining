@@ -36,6 +36,15 @@ Install Accelerate, TRL, vLLM, datasets and the model's Transformers runtime in 
 
 For Dory use `configs/dory.json` and evaluate at one and two passes. For Full, copy the corresponding training config and set `loops` to deployment depth while retaining the time budget. The evaluator writes task-level results and individual records for paired comparisons.
 
+### Compare two evaluations
+
+Run the evaluator for both checkpoints with the same prompts and sampling settings, using separate output directories. To compare the four-pass results, run
+
+    python -m shallow_training.language.compare --ref runs/ouro-full-depths \
+      --runs runs/ouro-depths --loops 4 --out runs/ouro-comparison.json
+
+The reported difference is Shallow minus Full in percentage points. Omit `--loops` to require every depth in the reference manifest (or every reference records file for older runs without a manifest). A missing file, duplicate ID or mismatched task stops the comparison. Use a fresh output path so an earlier report cannot be mistaken for a new result.
+
 ## Huginn and SenseNova
 
 Both use the shared LoRA trainer. Huginn controls the number of recurrent steps and how many receive gradients. SenseNova controls the pass count of its shared language block and can train on image questions.
