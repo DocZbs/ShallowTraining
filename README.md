@@ -14,6 +14,12 @@
   <a href="#run-an-experiment">💻&nbsp;<strong>Code</strong></a>&nbsp;&nbsp;&nbsp;<a href="#citation">🔖&nbsp;<strong>Cite</strong></a>
 </p>
 
+<p align="center">
+  <a href=".github/readme/overview.png"><img src=".github/readme/overview.png" width="100%" alt="Full trains the shared block in four passes and Shallow in one. Both run four passes at inference. For prompts requesting three birds, two trucks and four zebras, Full generates two, one and five. Shallow generates three, two and four."></a>
+  <br>
+  <sub>Looped-DiT B/16 · Same prompt and starting noise in each column · <a href="https://doczbs.github.io/ShallowTraining/#samples">More examples</a></sub>
+</p>
+
 **How much depth does reward fine-tuning need?** A looped model applies the same block at every pass. We train that block on shorter rollouts, then reuse it at full depth. On Looped-DiT B/16, reducing training depth from four passes to one raises GenEval from **81.0 to 83.6** at the same training cost.
 
 The useful depth depends on the reward. If every sampled answer is wrong, a binary verifier gives them all the same score. On Ouro, two training passes work better than either one or four. [Explore the reward distributions →](https://doczbs.github.io/ShallowTraining/#shallow-feedback)
@@ -24,7 +30,7 @@ The useful depth depends on the reward. If every sampled answer is wrong, a bina
 
 ### Image generation
 
-Shallow trains at one pass. All models run four passes on GenEval. [Generated samples](https://doczbs.github.io/ShallowTraining/#samples) · [Table 13](https://doczbs.github.io/ShallowTraining/paper.pdf#page=14)
+Shallow trains at one pass. All models run four passes on GenEval. [Table 13](https://doczbs.github.io/ShallowTraining/paper.pdf#page=14)
 
 | Looped-DiT | Full | Shallow | Δ | Base |
 | :--- | ---: | ---: | ---: | ---: |
