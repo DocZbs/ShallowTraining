@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href=".github/readme/overview.png"><img src=".github/readme/overview.png" width="100%" alt="Full trains the shared block in four passes and Shallow in one. Both run four passes at inference. For prompts requesting three birds, two trucks and four zebras, Full generates two, one and five. Shallow generates three, two and four."></a>
+  <a href=".github/readme/overview.png"><img src=".github/readme/overview.png" width="100%" alt="Full trains the shared block in four passes and Shallow in one. Both run four passes at inference. For prompts requesting three birds, three apples and four zebras, Full generates two birds, four apples and five zebras. Shallow matches all three counts."></a>
   <br>
   <sub>Looped-DiT B/16 · Same prompt and starting noise in each column · <a href="https://doczbs.github.io/ShallowTraining/#samples">More examples</a></sub>
 </p>
