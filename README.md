@@ -8,11 +8,10 @@
 </p>
 
 <p align="center">
-  <a href="https://doczbs.github.io/ShallowTraining/paper.pdf"><strong>Paper</strong></a> &nbsp;
-  <a href="https://doczbs.github.io/ShallowTraining/"><strong>Project page</strong></a> &nbsp;
-  <a href="https://doczbs.github.io/ShallowTraining/#film"><strong>Video</strong></a> &nbsp;
-  <a href="#run-an-experiment"><strong>Code</strong></a> &nbsp;
-  <a href="#citation"><strong>Cite</strong></a>
+  <a href="https://doczbs.github.io/ShallowTraining/paper.pdf">📄&nbsp;<strong>Paper</strong></a> &nbsp;
+  <a href="https://doczbs.github.io/ShallowTraining/">🌐&nbsp;<strong>Project&nbsp;page</strong></a> &nbsp;
+  <a href="https://doczbs.github.io/ShallowTraining/#film">🎬&nbsp;<strong>Video</strong></a> &nbsp;
+  <a href="#run-an-experiment">💻&nbsp;<strong>Code</strong></a>&nbsp;&nbsp;&nbsp;<a href="#citation">🔖&nbsp;<strong>Cite</strong></a>
 </p>
 
 **How much depth does reward fine-tuning need?** A looped model applies the same block at every pass. We train that block on shorter rollouts, then reuse it at full depth. On Looped-DiT B/16, reducing training depth from four passes to one raises GenEval from **81.0 to 83.6** at the same training cost.
