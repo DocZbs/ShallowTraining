@@ -157,6 +157,16 @@ Each model runs four passes. We choose the pretrained block (`B`) or the shallow
 
 DiT reports GenEval and Ouro reports seven-task mean accuracy. This experiment has its own Base evaluation. Ouro’s mixed patterns also use trained weights outside the recurrent block. [Interactive comparison](https://doczbs.github.io/ShallowTraining/#reuse-caption) · [Table 7a](https://doczbs.github.io/ShallowTraining/paper.pdf#page=7)
 
+### Where does the denoising prediction change?
+
+We give each model the same noisy input and compare its prediction with Base at the same inference depth. In the last row, the model trained with one pass still changes its prediction around the giraffe’s head after four and eight passes.
+
+<p align="center">
+  <a href=".github/readme/figure-4.webp"><img src=".github/readme/figure-4.webp" width="100%" alt="Figure 4. Each reference scene is followed by two sets of heatmaps for one-pass and eight-pass training. Each set shows differences from Base at one, four and eight inference passes."></a>
+</p>
+
+**Figure 4.** The left group shows one-pass training and the right group shows eight-pass training. Brighter areas indicate larger changes from Base. [Explore the heatmaps](https://doczbs.github.io/ShallowTraining/#prediction-change)
+
 ## Run an experiment
 
 Use Python 3.10+ and run commands from the repository root. Each guide covers the model weights, data and CUDA environment.
