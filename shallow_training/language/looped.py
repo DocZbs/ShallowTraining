@@ -20,18 +20,32 @@ def family(model_dir):
     return kind
 
 
+def write_depth_view(model_dir, out, config):
+    """Reuse a view only if its links still point to the requested checkpoint."""
+    if out.is_symlink() or out.resolve().is_relative_to(model_dir):
+        raise ValueError(f"Choose a separate depth directory outside {model_dir}")
+    sources = {f.name: f for f in model_dir.iterdir() if f.name != "config.json"}
+    out.mkdir(parents=True, exist_ok=True)
+    # Validate the entire destination before creating links or replacing its config.
+    for entry in out.iterdir():
+        if entry.name == "config.json" and entry.is_file() and not entry.is_symlink() and entry.stat().st_nlink == 1:
+            continue
+        if not entry.is_symlink() or entry.readlink() != sources.get(entry.name):
+            raise ValueError(f"Conflicting checkpoint file {entry}; choose a fresh directory")
+    for name, source in sources.items():
+        if not (out / name).is_symlink():
+            (out / name).symlink_to(source)
+    (out / "config.json").write_text(json.dumps(config, indent=2))
+    return out
+
+
 def depth_dir(model_dir, loops, out):
     """`out` = `model_dir` with config.json set to `loops` loops (idempotent). Returns `out`."""
     model_dir, out = Path(model_dir).resolve(), Path(out)
     kind = family(model_dir)
     config = json.loads((model_dir / "config.json").read_text())
     config.update({LOOP_KEYS[kind]: int(loops)}, **EXTRA[kind])
-    out.mkdir(parents=True, exist_ok=True)
-    for f in model_dir.iterdir():
-        if f.name != "config.json" and not (out / f.name).exists():
-            (out / f.name).symlink_to(f)
-    (out / "config.json").write_text(json.dumps(config, indent=2))
-    return out
+    return write_depth_view(model_dir, out, config)
 
 
 def loops_of(model_dir):

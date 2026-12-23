@@ -11,6 +11,8 @@ import torch
 import torch.distributed as dist
 from torch import nn
 
+from shallow_training.language.adapter_progress import AdapterProgress
+
 LORA_SKIP = ("mhc_attn", "mhc_ffn")
 
 
@@ -141,9 +143,10 @@ def main():
     opt = torch.optim.AdamW(params, lr=c["lr"], betas=(0.9, 0.99), weight_decay=0.0)
     trainable = sum(q.numel() for q in params)
     P, G, mb = c["prompts_per_rank"], c["group_size"], c["microbatch"]
-    started, step, cursor = time.time(), 0, 0
+    progress = AdapterProgress(run, trainable, c["hours"], c.get("max_steps", 10**9))
+    step, cursor = 0, 0
     while True:
-        t0 = time.time()
+        t0 = time.monotonic()
         batch = [rows[(cursor + rank * P + i) % len(rows)] for i in range(P)]
         cursor += world * P
         model.eval()
@@ -162,7 +165,7 @@ def main():
             texts = [chat(tok, r["question"]) for r in batch for _ in range(G)]
             outs, lengths, cut, completion_ids = generate(model, tok, texts, c["max_new_tokens"], sample=True,
                                                           temperature=c.get("temperature", 1.0))
-        t1 = time.time()
+        t1 = time.monotonic()
         rewards = torch.tensor([score(r["task"], o, r["meta"]) for r, o in zip([r for r in batch for _ in range(G)], outs)],
                                dtype=torch.float32).view(P, G)
         adv = (rewards - rewards.mean(1, keepdim=True)) / (rewards.std(1, keepdim=True, unbiased=False) + 1e-4)
@@ -192,38 +195,14 @@ def main():
         grad = torch.nn.utils.clip_grad_norm_(params, c["max_grad_norm"])
         opt.step()
         step += 1
-        stats = torch.tensor([rewards.mean().item(), float(live.float().mean()), sum(lengths) / len(lengths),
-                              sum(cut) / len(cut), loss_sum], device=model.device)
-        dist.all_reduce(stats)
-        stats /= world
-        elapsed = torch.tensor([time.time() - started], device=model.device)
-        dist.all_reduce(elapsed, op=dist.ReduceOp.MAX)
-        by_task = {}
-        for r, x in zip([r for r in batch for _ in range(G)], rewards.view(-1).tolist()):
-            by_task.setdefault(r["task"], []).append(x)
-        gathered = [None] * world
-        dist.all_gather_object(gathered, by_task)
-        if rank == 0:
-            merged = {}
-            for part in gathered:
-                for k, v in part.items():
-                    merged.setdefault(k, []).extend(v)
-            record = dict(step=step, reward=stats[0].item(), live_groups=stats[1].item(), mean_tokens=stats[2].item(),
-                          truncated=stats[3].item(), loss=stats[4].item(), grad_norm=grad.item(),
-                          reward_by_task={k: sum(v) / len(v) for k, v in sorted(merged.items())},
-                          seconds=dict(generate=t1 - t0, step=time.time() - t0), hours=elapsed.item() / 3600,
-                          peak_gb=torch.cuda.max_memory_allocated() / 2**30)
-            with (run / "metrics.jsonl").open("a") as f:
-                f.write(json.dumps(record) + "\n")
-            (run / "status.json").write_text(json.dumps(dict(state="running", step=step, hours=elapsed.item() / 3600,
-                                                             budget_hours=c["hours"], trainable_params=trainable, utc=time.time())))
-            print("GRPO", json.dumps(record), flush=True)
-        if elapsed.item() >= c["hours"] * 3600 or step >= c.get("max_steps", 10**9):
+        metrics = dict(reward=rewards.mean().item(), live_groups=float(live.float().mean()),
+                       mean_tokens=sum(lengths) / len(lengths), truncated=sum(cut) / len(cut), loss=loss_sum)
+        if progress.finish_step(step, batch=batch, rewards=rewards.view(-1).tolist(), group_size=G,
+                                metrics=metrics, device=model.device, grad=grad, start=t0, generated=t1):
             break
     if rank == 0:
         torch.save(lora_state(model), run / "lora_final.pt")
-        (run / "status.json").write_text(json.dumps(dict(state="complete", steps=step, hours=(time.time() - started) / 3600,
-                                                         budget_hours=c["hours"], trainable_params=trainable, utc=time.time()), indent=2))
+        progress.complete(step)
     dist.barrier()
     dist.destroy_process_group()
 
