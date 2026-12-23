@@ -1,0 +1,9 @@
+\subsection{Additional Training Controls}
+\label{sec:equal-update-controls}
+The GenEval Full models continue from their original final models (249 updates for B/16 and 283 for B/32) to 400 updates on A800 GPUs. We restore the recurrent parameters and AdamW state, retaining the original learning rate, training seed, and absolute-update sampling schedule. Base, Full, and Shallow are evaluated together at $D=4$, CFG 1, using 100 Euler steps and four images per prompt. We use one training seed per backbone.
+
+\paragraph{Additional dense-reward evaluations.}
+\label{sec:dense-independent}
+Table~\ref{tab:dense-ablation}(b) reports the B/16 VQAScore-trained final models across seven metrics. T2I-CoReBench uses four images for each of 1,080 prompts; Qwen3-VL judges all four images from each of the 553 GenEval prompts. BLIP-VQA evaluates attribute binding on the same 400 held-out captions used for the caption evaluations; these caption scores are separate from the benchmark used in Table~\ref{tab:reward-depth}.
+
+All methods use the same completion rule for unresolved T2I-CoReBench answers. Changing every affected answer can shift an overall score by at most 0.024 points.

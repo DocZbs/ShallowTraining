@@ -1,0 +1,3 @@
+\section{Conclusion}
+\label{sec:conclusion}
+Full-depth deployment does not always require full-depth reward fine-tuning. When shallow outputs provide informative reward differences, updating shared weights can improve deeper computation. These gains extend beyond the training depth. Shallow competence guides the choice of training depth. At fixed deployment depth, reusing the trained core across more passes further improves performance. No architectural changes or extra objectives are required. Together, these results support a plug-and-play approach to depth scaling: learn from informative shallow rewards, then reuse the updated core across recurrent passes at the intended deployment depth.
