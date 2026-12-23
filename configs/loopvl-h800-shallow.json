@@ -1,0 +1,23 @@
+{
+  "model": "assets/loopvl-1b",
+  "data_root": "data/llm",
+  "tasks": [
+    "chartqa"
+  ],
+  "prompts_per_task": 16000,
+  "seed": 20261110,
+  "schedule": "H2L2",
+  "lora_rank": 32,
+  "lora_alpha": 64,
+  "lr": 5e-05,
+  "max_grad_norm": 1.0,
+  "prompts_per_rank": 16,
+  "group_size": 16,
+  "microbatch": 4,
+  "max_new_tokens": 768,
+  "temperature": 1.0,
+  "dev_rows": 300,
+  "dev_max_new_tokens": 64,
+  "hours": 48.0,
+  "max_steps": 200
+}

@@ -1,0 +1,18 @@
+{
+  "data_root": "data/llm",
+  "tasks": [
+    "gsm8k",
+    "math",
+    "countdown",
+    "knk",
+    "arc",
+    "code",
+    "ifeval"
+  ],
+  "max_per_task": 500,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "max_tokens": 4096,
+  "max_prompt_tokens": 1536,
+  "memory": 0.85
+}

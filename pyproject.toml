@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shallow-training"
+version = "0.1.0"
+description = "Reward fine-tuning at shallow recurrent depth"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+image = ["torch>=2.1", "transformers>=4.44,<5", "pillow", "numpy", "PyYAML", "sentencepiece", "protobuf"]
+data = ["huggingface_hub", "pandas", "pyarrow", "pillow", "numpy"]
+test = ["pytest", "numpy"]
+
+[tool.setuptools.packages.find]
+include = ["shallow_training*"]

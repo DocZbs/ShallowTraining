@@ -1,0 +1,31 @@
+{
+  "data_root": "data/llm",
+  "tasks": [
+    "gsm8k",
+    "math",
+    "countdown",
+    "knk",
+    "arc",
+    "code",
+    "ifeval"
+  ],
+  "prompts_per_task": 3000,
+  "seed": 20261030,
+  "lr": 1e-06,
+  "kl": 0.0,
+  "loss_type": "dapo",
+  "group_size": 8,
+  "per_device_batch": 4,
+  "grad_accum": 16,
+  "max_completion_tokens": 2048,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "vllm_memory": 0.35,
+  "save_steps": 100000,
+  "keep_checkpoints": 1,
+  "hours": 5.0,
+  "model": "assets/dory",
+  "loops": 1,
+  "vllm_max_model_length": 4096,
+  "train_scope": "looped"
+}

@@ -1,0 +1,23 @@
+{
+  "model": "assets/sensenova",
+  "data_root": "data/llm",
+  "tasks": [
+    "geo3k",
+    "chartqa"
+  ],
+  "prompts_per_task": 3000,
+  "seed": 20261105,
+  "lora_rank": 32,
+  "lora_alpha": 64,
+  "loop_start": 4,
+  "loop_end": 28,
+  "lr": 5e-05,
+  "max_grad_norm": 1.0,
+  "prompts_per_rank": 8,
+  "group_size": 8,
+  "microbatch": 4,
+  "max_new_tokens": 768,
+  "temperature": 0.6,
+  "hours": 4.0,
+  "passes": 1
+}
